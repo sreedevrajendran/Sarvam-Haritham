@@ -327,32 +327,54 @@ export function ReportPage() {
 
       const trackingCode = formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, maxSeq + 1);
 
-      const { data: inserted, error: insertErr } = await supabase
+      const reportPayload = {
+        tracking_code: trackingCode,
+        local_body_id: lbData.id,
+        taluk_id: lbData.taluk_id,
+        district_id: lbData.district_id,
+        location: `POINT(${coords.lng} ${coords.lat})`,
+        lat: coords.lat,
+        lng: coords.lng,
+        address_text: addressText,
+        photo_url: photoUrl,
+        photo_path: filePath,
+        category,
+        severity,
+        description: description.trim() || null,
+        status: 'active',
+        verified_ist_timestamp: timeToken.ist_string,
+        token_jti: timeToken.jti,
+        reporter_session_id: sessionId,
+        reporter_user_id: user?.id ?? null,
+        reporter_name: userName,
+        reporter_email: userEmail,
+      };
+
+      let { data: inserted, error: insertErr } = await supabase
         .from('waste_reports')
-        .insert({
-          tracking_code: trackingCode,
-          local_body_id: lbData.id,
-          taluk_id: lbData.taluk_id,
-          district_id: lbData.district_id,
-          location: `POINT(${coords.lng} ${coords.lat})`,
-          lat: coords.lat,
-          lng: coords.lng,
-          address_text: addressText,
-          photo_url: photoUrl,
-          photo_path: filePath,
-          category,
-          severity,
-          description: description.trim() || null,
-          status: 'active',
-          verified_ist_timestamp: timeToken.ist_string,
-          token_jti: timeToken.jti,
-          reporter_session_id: sessionId,
-          reporter_user_id: user?.id ?? null,
-          reporter_name: userName,
-          reporter_email: userEmail,
-        })
+        .insert(reportPayload)
         .select('id')
         .single();
+
+      // Fallback if reporter_user_id violates FK (23503) or tracking_code collides (23505)
+      if (insertErr && insertErr.code === '23503') {
+        const retry = await supabase
+          .from('waste_reports')
+          .insert({ ...reportPayload, reporter_user_id: null })
+          .select('id')
+          .single();
+        inserted = retry.data;
+        insertErr = retry.error;
+      } else if (insertErr && insertErr.code === '23505') {
+        const nextCode = formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, maxSeq + 2);
+        const retry = await supabase
+          .from('waste_reports')
+          .insert({ ...reportPayload, tracking_code: nextCode })
+          .select('id')
+          .single();
+        inserted = retry.data;
+        insertErr = retry.error;
+      }
 
       if (insertErr || !inserted) throw insertErr || new Error('Failed to save report');
 
@@ -360,7 +382,11 @@ export function ReportPage() {
       await logTelemetryEvent('report_submitted', '/report', lbData.id, { severity, category });
       setSubmittedId(inserted.id);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Submission failed');
+      const msg =
+        err && typeof err === 'object' && 'message' in err
+          ? String((err as { message: unknown }).message)
+          : 'Submission failed';
+      setErrorMsg(msg);
     } finally {
       setSubmitting(false);
     }
