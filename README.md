@@ -1,36 +1,23 @@
-# Sarvam Haritham — Solid Waste Hotspot Tracker
+# Sarvam Haritham (സർവ്വം ഹരിതം)
 
-100% free-tier monorepo containing two mobile-first React applications sharing one Supabase backend:
+**Sarvam Haritham** is a civic solid waste hotspot reporting and tracking platform built for **Chengannur Taluk, Alappuzha District, Kerala** (covering Chengannur Municipality and 11 Grama Panchayats).
 
-- **`apps/public-pwa`**: Kerala Solid Waste Hotspot Tracker & AI Waste Segregator (Beta live for **Chengannur Taluk, Alappuzha District**).
-- **`apps/admin-dashboard`**: Standalone Admin-Only Monitoring & Control Portal.
-- **`supabase/`**: PostgreSQL + PostGIS schema, RLS policies, RPCs, seed data, and Edge Functions (`time-token`, `notify-authority`).
-- **`packages/shared`**: Shared TypeScript types and Kerala District → Taluk → Local Body hierarchy.
+## Key Features
+- **Live Camera & GPS Evidence:** Captures waste dump photos directly through the live rear camera with verified IST timestamps and live browser GPS coordinates watermarked onto the image.
+- **Interactive Hotspot Map:** Visualizes active and cleaned waste hotspots on OpenStreetMap with marker clustering and time/status filters.
+- **Civic Rankings:** Highlights the daily most-reported district (IST) and the Top 3 Panchayats/Municipalities or Taluks by active and cleaned reports.
+- **Location Auto-Detect & Kerala Directory:** Auto-detects the user's local body and provides a District → Taluk → Local Body directory across all 14 districts of Kerala.
+- **Bilingual Support:** Full **English** and **മലയാളം (Malayalam)** interface.
+- **Google Sign-In & Cleanup Tracking:** Citizens sign in with Google to track their submitted reports, while local civic administrators verify and mark hotspots as cleaned.
 
-## Quick Start
-
-1. **Install dependencies**
+## Local Development
+1. Install dependencies:
    ```bash
    npm install
    ```
-
-2. **Configure Supabase**
-   - Create a free-tier project at [supabase.com](https://supabase.com).
-   - Run `supabase/migrations/20261212000001_initial_schema.sql` and `supabase/seed.sql` in the SQL Editor (or via `supabase db push`).
-   - Create an admin user in Supabase Auth matching the email in `public.admin_users` (e.g., `admin@keralacivic.org`).
-   - Set Edge Function secrets:
-     ```bash
-     supabase secrets set RESEND_API_KEY=... RESEND_FROM_EMAIL="GoKeralaGreen <onboarding@resend.dev>" TIME_TOKEN_SECRET=... TELEGRAM_BOT_TOKEN=...
-     ```
-   - Deploy Edge Functions:
-     ```bash
-     supabase functions deploy time-token notify-authority
-     ```
-
-3. **Run Locally**
-   - Copy `.env.example` to `.env` in both `apps/public-pwa` and `apps/admin-dashboard`.
-   - `npm run dev:public` (http://localhost:5173)
-   - `npm run dev:admin` (http://localhost:5174)
-
-4. **GitHub Keep-Alive**
-   - Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to GitHub repository Secrets for `.github/workflows/keep-alive.yml`.
+2. Configure `.env` in `apps/public-pwa` and `apps/admin-dashboard` using `.env.example`.
+3. Run locally:
+   ```bash
+   npm run dev:public
+   npm run dev:admin
+   ```
