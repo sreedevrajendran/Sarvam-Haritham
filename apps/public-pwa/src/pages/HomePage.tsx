@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Globe2,
   Clock,
+  LogIn,
 } from 'lucide-react';
 import {
   MOCK_DAILY_TOP_DISTRICT,
@@ -20,6 +21,7 @@ import {
 } from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
+import { useAuth } from '../lib/auth';
 
 function formatRelativeTime(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -32,6 +34,7 @@ function formatRelativeTime(iso: string): string {
 
 export function HomePage() {
   const { lang, t } = useLanguage();
+  const { user, loading: authLoading, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [dailyTop, setDailyTop] = useState<DailyTopDistrict | null>(null);
   const [scope, setScope] = useState<'local_body' | 'taluk'>('local_body');
@@ -110,6 +113,34 @@ export function HomePage() {
 
   return (
     <div className="space-y-5">
+      {/* Citizen Google OAuth Sign-In Banner when logged out */}
+      {!authLoading && !user && (
+        <div className="bg-white border border-slate-200 border-l-4 border-l-[#0F766E] rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold text-[#0F172A]">
+              {lang === 'ml'
+                ? 'നിങ്ങളുടെ പേര് രേഖപ്പെടുത്താൻ സൈൻ ഇൻ ചെയ്യുക'
+                : 'Sign in to verify your name on reports'}
+            </div>
+            <div className="text-[11px] text-slate-600">
+              {lang === 'ml'
+                ? 'ഒരിക്കൽ Google വഴി സൈൻ ഇൻ ചെയ്താൽ ദീർഘകാലം ലോഗിൻ ആയി തുടരും.'
+                : 'One-tap Google Sign-In — stays logged in on this device.'}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={signInWithGoogle}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold transition"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Continue with Google</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Row: Civic Command Card + Daily Most Polluted District */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Civic Command & Resolution Card */}
