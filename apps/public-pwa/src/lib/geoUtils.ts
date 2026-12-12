@@ -4,6 +4,8 @@ export interface ReverseGeoResult {
   displayName: string;
   matchedLocalBodySlug: string;
   matchedLocalBodyName: string;
+  isWithinLiveZone: boolean;
+  detectedDistrictName: string | null;
 }
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -16,7 +18,10 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function findNearestChengannurLocalBody(lat: number, lng: number): StaticLocalBody {
+export function findNearestChengannurLocalBody(lat: number, lng: number): {
+  localBody: StaticLocalBody;
+  distanceKm: number;
+} {
   let best = CHENGANNUR_LOCAL_BODIES[0];
   let bestDist = Infinity;
   for (const lb of CHENGANNUR_LOCAL_BODIES) {
@@ -26,11 +31,12 @@ export function findNearestChengannurLocalBody(lat: number, lng: number): Static
       best = lb;
     }
   }
-  return best;
+  return { localBody: best, distanceKm: bestDist };
 }
 
 export async function reverseGeocodeNominatim(lat: number, lng: number): Promise<ReverseGeoResult> {
-  const nearest = findNearestChengannurLocalBody(lat, lng);
+  const { localBody: nearest, distanceKm } = findNearestChengannurLocalBody(lat, lng);
+  const isWithinLiveZone = distanceKm <= 20;
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16&addressdetails=1`,
@@ -60,13 +66,21 @@ export async function reverseGeocodeNominatim(lat: number, lng: number): Promise
     return {
       displayName: data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
       matchedLocalBodySlug: matched.slug,
-      matchedLocalBodyName: matched.name,
+      matchedLocalBodyName: isWithinLiveZone
+        ? matched.name
+        : addr.city || addr.town || addr.village || addr.state_district || 'Outside Live Zone',
+      isWithinLiveZone,
+      detectedDistrictName: addr.state_district || addr.county || null,
     };
   } catch {
     return {
-      displayName: `Near ${nearest.name}, Chengannur Taluk (${lat.toFixed(5)}, ${lng.toFixed(5)})`,
+      displayName: isWithinLiveZone
+        ? `Near ${nearest.name}, Chengannur Taluk (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+        : `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
       matchedLocalBodySlug: nearest.slug,
-      matchedLocalBodyName: nearest.name,
+      matchedLocalBodyName: isWithinLiveZone ? nearest.name : 'Outside Live Zone',
+      isWithinLiveZone,
+      detectedDistrictName: null,
     };
   }
 }

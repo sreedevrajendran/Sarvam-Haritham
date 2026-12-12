@@ -31,6 +31,7 @@ export function MyReportsPage() {
   const { user } = useAuth();
   const [reports, setReports] = useState<WasteReport[]>([]);
   const [removalFeedback, setRemovalFeedback] = useState<ReportRemovalRequest[]>([]);
+  const [openedRegions, setOpenedRegions] = useState<string[]>([]);
   const [requestedIds, setRequestedIds] = useState<string[]>(() => getRemovalRequestedIds());
   const [modalTarget, setModalTarget] = useState<{ id: string; code: string } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -85,6 +86,18 @@ export function MyReportsPage() {
       if (reqData) setRemovalFeedback(reqData as ReportRemovalRequest[]);
     }
 
+    // Load newly opened regions for this user
+    if (user) {
+      const { data: eaData } = await supabase
+        .from('early_access_subscribers')
+        .select('target_name')
+        .eq('user_id', user.id)
+        .eq('status', 'notified');
+      if (eaData) {
+        setOpenedRegions(eaData.map((r: { target_name: string }) => r.target_name));
+      }
+    }
+
     setLoading(false);
   };
 
@@ -98,6 +111,17 @@ export function MyReportsPage() {
         <FileText className="w-5 h-5 text-[#0F766E]" />
         <h1 className="text-base font-bold text-[#0F172A]">{t('myReports')}</h1>
       </div>
+
+      {/* Newly Opened Areas Notification */}
+      {openedRegions.length > 0 && (
+        <div className="bg-emerald-50 border border-emerald-300 rounded-lg p-3.5 flex items-start gap-2.5">
+          <Bell className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+          <div className="text-xs text-[#0F172A]">
+            <strong className="text-[#15803D]">Requested Area Now Live!</strong>{' '}
+            {openedRegions.join(', ')} is now open for waste reporting.
+          </div>
+        </div>
+      )}
 
       {/* Removal Request Status & Admin Feedback Notifications */}
       {removalFeedback.length > 0 && (

@@ -203,6 +203,13 @@ export function ReportPage() {
 
       // 2. Reverse-geocode via OpenStreetMap Nominatim
       const geo = await reverseGeocodeNominatim(lat, lng);
+      if (!geo.isWithinLiveZone) {
+        stopCamera();
+        setErrorMsg(
+          `Reporting is not open yet in ${geo.detectedDistrictName || geo.matchedLocalBodyName}. Please request early access on the Regions page.`
+        );
+        return;
+      }
       setAddressText(geo.displayName);
       setLocalBodySlug(geo.matchedLocalBodySlug);
       setAreaCode(detectSubAreaCode(geo.matchedLocalBodySlug, geo.displayName));
@@ -417,6 +424,44 @@ export function ReportPage() {
         </div>
         <div className="flex justify-center">
           <GoogleSignInButton fullWidth />
+        </div>
+      </div>
+    );
+  }
+
+  if (savedLocation && savedLocation.isWithinLiveZone === false) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-lg p-6 text-center space-y-4 max-w-md mx-auto">
+        <div className="w-11 h-11 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center mx-auto border border-amber-200">
+          <MapPin className="w-5 h-5" />
+        </div>
+        <div>
+          <h1 className="text-base font-bold text-[#0F172A]">
+            {lang === 'ml'
+              ? 'ഈ പ്രദേശത്ത് റിപ്പോർട്ടിംഗ് ഇതുവരെ ആരംഭിച്ചിട്ടില്ല'
+              : 'Reporting Not Open in Your Area Yet'}
+          </h1>
+          <p className="text-xs text-slate-600 mt-1">
+            Detected location: <strong>{savedLocation.localBodyName}</strong>
+            {savedLocation.detectedDistrictName ? ` (${savedLocation.detectedDistrictName})` : ''}.
+            Currently live in <strong>Chengannur Taluk, Alappuzha</strong>.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2 justify-center">
+          <button
+            type="button"
+            onClick={() => navigate('/regions')}
+            className="px-4 py-2.5 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold"
+          >
+            Request Early Access & Get Notified
+          </button>
+          <button
+            type="button"
+            onClick={openLocationModal}
+            className="px-4 py-2.5 rounded-md border border-slate-300 bg-white text-xs font-semibold text-slate-700"
+          >
+            Change Location
+          </button>
         </div>
       </div>
     );

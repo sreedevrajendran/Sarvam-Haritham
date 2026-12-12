@@ -14,6 +14,8 @@ export interface SavedLocation {
   lat: number;
   lng: number;
   isAutoDetected: boolean;
+  isWithinLiveZone?: boolean;
+  detectedDistrictName?: string | null;
 }
 
 interface LocationContextValue {
@@ -74,12 +76,14 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
       const nextLoc: SavedLocation = {
         localBodySlug: matched.slug,
-        localBodyName: matched.name,
-        localBodyNameMl: matched.name_ml,
+        localBodyName: geo.isWithinLiveZone ? matched.name : geo.matchedLocalBodyName,
+        localBodyNameMl: geo.isWithinLiveZone ? matched.name_ml : geo.matchedLocalBodyName,
         addressText: geo.displayName,
         lat,
         lng,
         isAutoDetected: true,
+        isWithinLiveZone: geo.isWithinLiveZone,
+        detectedDistrictName: geo.detectedDistrictName,
       };
       persistLocation(nextLoc);
       setModalOpen(false);
@@ -106,6 +110,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       lat: lb.lat,
       lng: lb.lng,
       isAutoDetected: false,
+      isWithinLiveZone: true,
     });
     setDetectError(null);
     setModalOpen(false);

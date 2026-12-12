@@ -89,7 +89,15 @@ export function AuthoritiesPage() {
     id: string,
     currentLive: boolean
   ) => {
-    await supabase.from(table).update({ is_live: !currentLive }).eq('id', id);
+    const nextLive = !currentLive;
+    await supabase.from(table).update({ is_live: nextLive }).eq('id', id);
+    if (nextLive && (table === 'districts' || table === 'taluks')) {
+      await supabase
+        .from('early_access_subscribers')
+        .update({ status: 'notified', notified_at: new Date().toISOString() })
+        .eq('target_id', id)
+        .eq('status', 'waiting');
+    }
     await loadAll();
   };
 

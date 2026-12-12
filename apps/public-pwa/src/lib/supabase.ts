@@ -25,6 +25,23 @@ const SESSION_KEY = 'kl_civic_session_id';
 const MY_REPORTS_KEY = 'kl_civic_my_reports';
 const REMOVAL_REQ_KEY = 'gkg_removal_requested';
 const REMOVAL_REQ_IDS_KEY = 'gkg_removal_request_ids';
+const EARLY_ACCESS_KEY = 'gkg_early_access_targets';
+
+export function getSavedEarlyAccessTargets(): string[] {
+  try {
+    const raw = localStorage.getItem(EARLY_ACCESS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveEarlyAccessTargetLocally(targetId: string): void {
+  const existing = getSavedEarlyAccessTargets();
+  if (!existing.includes(targetId)) {
+    localStorage.setItem(EARLY_ACCESS_KEY, JSON.stringify([targetId, ...existing]));
+  }
+}
 
 export function getRemovalRequestedIds(): string[] {
   try {
