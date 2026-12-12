@@ -7,16 +7,16 @@ import {
   FileText,
   ArrowUpRight,
   UserCheck,
-  LogIn,
   LogOut,
 } from 'lucide-react';
 import { LSGD_WHATSAPP_DISPLAY, LSGD_WHATSAPP_NUMBER } from '@kerala-civic/shared';
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 
 export function SettingsPage() {
   const { lang, setLang, t } = useLanguage();
-  const { user, userName, userEmail, signInWithGoogle, signOut } = useAuth();
+  const { user, userName, userEmail, signOut } = useAuth();
 
   return (
     <div className="space-y-4">
@@ -50,14 +50,7 @@ export function SettingsPage() {
                 ? 'റിപ്പോർട്ടുകളിൽ നിങ്ങളുടെ പേര് രേഖപ്പെടുത്താൻ Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.'
                 : 'Sign in with Google so your verified name is attached to your civic reports.'}
             </p>
-            <button
-              type="button"
-              onClick={signInWithGoogle}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold shrink-0"
-            >
-              <LogIn className="w-4 h-4" />
-              <span>Continue with Google</span>
-            </button>
+            <GoogleSignInButton />
           </div>
         )}
       </div>

@@ -26,6 +26,7 @@ import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { useLocationContext } from '../lib/location';
 import { logTelemetryEvent } from '../hooks/usePresenceAndTelemetry';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 
 interface TimeTokenData {
   token: string;
@@ -36,7 +37,7 @@ interface TimeTokenData {
 
 export function ReportPage() {
   const { lang, t } = useLanguage();
-  const { user, userName, userEmail, loading: authLoading, signInWithGoogle } = useAuth();
+  const { user, userName, userEmail, loading: authLoading } = useAuth();
   const {
     location: savedLocation,
     openLocationModal,
@@ -389,14 +390,9 @@ export function ReportPage() {
               : 'Please sign in with Google so your name is verified with your civic report.'}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={signInWithGoogle}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold transition"
-        >
-          <LogIn className="w-4 h-4" />
-          <span>Continue with Google</span>
-        </button>
+        <div className="flex justify-center">
+          <GoogleSignInButton fullWidth />
+        </div>
       </div>
     );
   }

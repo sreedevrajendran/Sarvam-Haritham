@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ShieldCheck, LogIn, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 
 export function LoginPage() {
   const { lang } = useLanguage();
-  const { user, loading, signInWithGoogle } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: string } | null)?.from || '/';
@@ -55,14 +56,9 @@ export function LoginPage() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={signInWithGoogle}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#0F766E] hover:bg-teal-800 text-white text-sm font-semibold transition"
-        >
-          <LogIn className="w-4 h-4" />
-          <span>{lang === 'ml' ? 'Google ഉപയോഗിച്ച് തുടരുക' : 'Continue with Google'}</span>
-        </button>
+        <div className="flex justify-center">
+          <GoogleSignInButton fullWidth />
+        </div>
       </div>
     </div>
   );

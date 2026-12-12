@@ -8,7 +8,9 @@ interface AuthContextValue {
   userEmail: string | null;
   avatarUrl: string | null;
   loading: boolean;
+  authError: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithGoogleToken: (idToken: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -17,6 +19,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -40,12 +43,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = async () => {
     if (!isSupabaseConfigured) return;
+    setAuthError(null);
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}${window.location.pathname}`,
       },
     });
+  };
+
+  const signInWithGoogleToken = async (idToken: string) => {
+    if (!isSupabaseConfigured) return;
+    setAuthError(null);
+    const { error } = await supabase.auth.signInWithIdToken({
+      provider: 'google',
+      token: idToken,
+    });
+    if (error) {
+      setAuthError(error.message);
+    }
   };
 
   const signOut = async () => {
@@ -64,7 +80,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, userName, userEmail, avatarUrl, loading, signInWithGoogle, signOut }}
+      value={{
+        user,
+        userName,
+        userEmail,
+        avatarUrl,
+        loading,
+        authError,
+        signInWithGoogle,
+        signInWithGoogleToken,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>

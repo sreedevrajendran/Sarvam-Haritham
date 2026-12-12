@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Globe2,
   Clock,
-  LogIn,
 } from 'lucide-react';
 import {
   MOCK_DAILY_TOP_DISTRICT,
@@ -22,6 +21,7 @@ import {
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 
 function formatRelativeTime(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -34,7 +34,7 @@ function formatRelativeTime(iso: string): string {
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const { user, loading: authLoading, signInWithGoogle } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [dailyTop, setDailyTop] = useState<DailyTopDistrict | null>(null);
   const [scope, setScope] = useState<'local_body' | 'taluk'>('local_body');
@@ -129,14 +129,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={signInWithGoogle}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold transition"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Continue with Google</span>
-            </button>
+            <GoogleSignInButton />
           </div>
         </div>
       )}
