@@ -14,6 +14,7 @@ import {
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { useLocationContext } from '../lib/location';
+import { NotificationBell } from './NotificationBell';
 import { supabase, isSupabaseConfigured, getSavedRemovalRequestIds } from '../lib/supabase';
 import { usePresenceAndTelemetry } from '../hooks/usePresenceAndTelemetry';
 
@@ -131,8 +132,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Right Controls: OAuth User + Language Switch */}
+          {/* Right Controls: Notification Bell + OAuth User + Language Switch */}
           <div className="flex items-center gap-2 shrink-0">
+            <NotificationBell />
             {user ? (
               <Link
                 to="/settings"
