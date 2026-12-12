@@ -1,4 +1,5 @@
 export type ReportStatus = 'active' | 'cleaned' | 'spam';
+export type RemovalRequestStatus = 'pending' | 'approved' | 'rejected';
 export type ReportSeverity = 'low' | 'medium' | 'high' | 'critical';
 export type WasteCategory = 'Wet' | 'Dry' | 'Hazardous' | 'Mixed' | 'Construction' | 'E-Waste';
 export type LocalBodyType = 'municipality' | 'grama_panchayat' | 'corporation';
@@ -124,6 +125,22 @@ export interface AuthorityNotification {
   last_attempt_at: string;
   report?: Pick<WasteReport, 'id' | 'tracking_code' | 'lat' | 'lng' | 'severity' | 'verified_ist_timestamp'>;
   authority?: Pick<LocalBodyAuthority, 'id' | 'authority_name' | 'email'>;
+}
+
+export interface ReportRemovalRequest {
+  id: string;
+  report_id: string;
+  reporter_user_id: string | null;
+  reporter_name: string | null;
+  reporter_email: string | null;
+  reason: string;
+  status: RemovalRequestStatus;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  created_at: string;
+  report?: Pick<WasteReport, 'id' | 'tracking_code' | 'photo_url' | 'lat' | 'lng' | 'verified_ist_timestamp'> & {
+    local_body?: { name: string } | null;
+  };
 }
 
 export interface AdminMetrics {

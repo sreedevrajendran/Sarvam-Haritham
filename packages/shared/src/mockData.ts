@@ -6,6 +6,7 @@ import type {
   District,
   LocalBody,
   LocalBodyAuthority,
+  ReportRemovalRequest,
   Taluk,
   TopReportedArea,
   WasteReport,
@@ -403,3 +404,27 @@ export const MOCK_ADMIN_METRICS: AdminMetrics = {
     requests: hr >= 7 && hr <= 21 ? 15 + ((hr * 13) % 45) : 3 + (hr % 5),
   })),
 };
+
+export const MOCK_REMOVAL_REQUESTS: ReportRemovalRequest[] = [
+  {
+    id: 'mock-rem-1',
+    report_id: 'mock-rep-2',
+    reporter_user_id: null,
+    reporter_name: 'Arun Kumar',
+    reporter_email: 'arun@example.com',
+    reason: 'Accidentally submitted twice while testing camera.',
+    status: 'pending',
+    reviewed_by: null,
+    reviewed_at: null,
+    created_at: new Date(nowIso - 30 * 60 * 1000).toISOString(),
+    report: {
+      id: 'mock-rep-2',
+      tracking_code: 'KLR-MNNR4109',
+      photo_url: MOCK_WASTE_REPORTS[1].photo_url,
+      lat: MOCK_WASTE_REPORTS[1].lat,
+      lng: MOCK_WASTE_REPORTS[1].lng,
+      verified_ist_timestamp: MOCK_WASTE_REPORTS[1].verified_ist_timestamp,
+      local_body: { name: 'Mannar Grama Panchayat' },
+    },
+  },
+];

@@ -1,20 +1,32 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, MapPin, Clock, ExternalLink, MessageCircle } from 'lucide-react';
+import { ArrowLeft, MapPin, Clock, ExternalLink, MessageCircle, Trash2 } from 'lucide-react';
 import {
   LSGD_WHATSAPP_DISPLAY,
   LSGD_WHATSAPP_NUMBER,
   MOCK_WASTE_REPORTS,
   type WasteReport,
 } from '@kerala-civic/shared';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import {
+  supabase,
+  isSupabaseConfigured,
+  getSavedReportIds,
+  getRemovalRequestedIds,
+} from '../lib/supabase';
+import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
+import { RequestRemovalModal } from '../components/RequestRemovalModal';
 
 export function ReportDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { lang } = useLanguage();
+  const { user } = useAuth();
   const [report, setReport] = useState<WasteReport | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showRemovalModal, setShowRemovalModal] = useState(false);
+  const [removalRequested, setRemovalRequested] = useState(() =>
+    id ? getRemovalRequestedIds().includes(id) : false
+  );
 
   useEffect(() => {
     async function load() {
@@ -144,8 +156,38 @@ export function ReportDetailPage() {
               <span>LSGD WhatsApp ({LSGD_WHATSAPP_DISPLAY})</span>
             </a>
           </div>
+
+          {(getSavedReportIds().includes(report.id) ||
+            (user && report.reporter_user_id === user.id)) && (
+            <div className="pt-2 border-t border-slate-100">
+              {removalRequested ? (
+                <div className="text-xs font-semibold text-amber-700 inline-flex items-center gap-1.5">
+                  <Clock className="w-4 h-4" />
+                  <span>Removal Requested (Pending Admin Review)</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowRemovalModal(true)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:underline"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  <span>Accidental submit? Request Removal</span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
+
+      {showRemovalModal && (
+        <RequestRemovalModal
+          reportId={report.id}
+          trackingCode={report.tracking_code}
+          onClose={() => setShowRemovalModal(false)}
+          onSubmitted={() => setRemovalRequested(true)}
+        />
+      )}
     </div>
   );
 }

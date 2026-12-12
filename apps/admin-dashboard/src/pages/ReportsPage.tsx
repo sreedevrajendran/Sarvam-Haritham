@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Search, Trash2, Eye, X } from 'lucide-react';
-import { MOCK_WASTE_REPORTS, type ReportStatus, type WasteReport } from '@kerala-civic/shared';
+import { Search, Trash2, Eye, X, AlertTriangle, Check, Ban } from 'lucide-react';
+import {
+  MOCK_REMOVAL_REQUESTS,
+  MOCK_WASTE_REPORTS,
+  type ReportRemovalRequest,
+  type ReportStatus,
+  type WasteReport,
+} from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 export function ReportsPage() {
   const [reports, setReports] = useState<WasteReport[]>([]);
+  const [removalRequests, setRemovalRequests] = useState<ReportRemovalRequest[]>([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ReportStatus>('all');
   const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
@@ -18,9 +25,11 @@ export function ReportsPage() {
           ? MOCK_WASTE_REPORTS
           : MOCK_WASTE_REPORTS.filter((r) => r.status === statusFilter);
       setReports(rows);
+      setRemovalRequests(MOCK_REMOVAL_REQUESTS.filter((req) => req.status === 'pending'));
       setLoading(false);
       return;
     }
+
     let query = supabase
       .from('waste_reports')
       .select(`
@@ -35,8 +44,20 @@ export function ReportsPage() {
       query = query.eq('status', statusFilter);
     }
 
-    const { data } = await query;
-    if (data) setReports(data as WasteReport[]);
+    const [repRes, remRes] = await Promise.all([
+      query,
+      supabase
+        .from('report_removal_requests')
+        .select(`
+          *,
+          report:waste_reports(id, tracking_code, photo_url, lat, lng, verified_ist_timestamp, local_body:local_bodies(name))
+        `)
+        .eq('status', 'pending')
+        .order('created_at', { ascending: false }),
+    ]);
+
+    if (repRes.data) setReports(repRes.data as WasteReport[]);
+    if (remRes.data) setRemovalRequests(remRes.data as ReportRemovalRequest[]);
     setLoading(false);
   };
 
@@ -60,10 +81,34 @@ export function ReportsPage() {
 
   const deleteReport = async (id: string) => {
     if (!window.confirm('Permanently delete this report?')) return;
-    const { error } = await supabase.from('waste_reports').delete().eq('id', id);
-    if (!error) {
-      setReports((prev) => prev.filter((r) => r.id !== id));
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('waste_reports').delete().eq('id', id);
+      if (error) return;
     }
+    setReports((prev) => prev.filter((r) => r.id !== id));
+    setRemovalRequests((prev) => prev.filter((req) => req.report_id !== id));
+  };
+
+  const approveRemoval = async (req: ReportRemovalRequest) => {
+    if (!window.confirm(`Approve removal & delete report ${req.report?.tracking_code || ''}?`)) {
+      return;
+    }
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('waste_reports').delete().eq('id', req.report_id);
+      if (error) return;
+    }
+    setReports((prev) => prev.filter((r) => r.id !== req.report_id));
+    setRemovalRequests((prev) => prev.filter((item) => item.id !== req.id));
+  };
+
+  const rejectRemoval = async (req: ReportRemovalRequest) => {
+    if (isSupabaseConfigured) {
+      await supabase
+        .from('report_removal_requests')
+        .update({ status: 'rejected', reviewed_at: new Date().toISOString() })
+        .eq('id', req.id);
+    }
+    setRemovalRequests((prev) => prev.filter((item) => item.id !== req.id));
   };
 
   const filtered = reports.filter((r) => {
@@ -72,13 +117,86 @@ export function ReportsPage() {
     return (
       r.tracking_code.toLowerCase().includes(q) ||
       (r.local_body?.name || '').toLowerCase().includes(q) ||
+      (r.reporter_name || '').toLowerCase().includes(q) ||
       (r.address_text || '').toLowerCase().includes(q) ||
       r.category.toLowerCase().includes(q)
     );
   });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      {/* Citizen Removal Requests Review Queue */}
+      {removalRequests.length > 0 && (
+        <section className="bg-amber-50 border border-amber-300 rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 text-amber-700" />
+            <h2 className="text-sm font-bold text-[#0F172A]">
+              Pending Citizen Removal Requests ({removalRequests.length})
+            </h2>
+          </div>
+
+          <div className="space-y-2">
+            {removalRequests.map((req) => (
+              <div
+                key={req.id}
+                className="bg-white border border-amber-200 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  {req.report?.photo_url && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewPhoto(req.report!.photo_url)}
+                      className="shrink-0"
+                    >
+                      <img
+                        src={req.report.photo_url}
+                        alt={req.report.tracking_code}
+                        className="w-12 h-12 rounded object-cover border border-slate-200"
+                      />
+                    </button>
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-[#0F766E]">
+                        {req.report?.tracking_code || req.report_id.slice(0, 8)}
+                      </span>
+                      <span className="text-xs font-semibold text-[#0F172A]">
+                        by {req.reporter_name || 'Citizen'}
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-700 mt-1">
+                      <strong>Reason:</strong> {req.reason}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">
+                      {req.report?.local_body?.name || ''} • {req.report?.verified_ist_timestamp || ''}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => approveRemoval(req)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-700 text-white text-xs font-semibold"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Approve & Delete</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rejectRemoval(req)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700"
+                  >
+                    <Ban className="w-3.5 h-3.5" />
+                    <span>Reject</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-xl font-bold text-[#0F172A]">All Waste Reports</h1>
         <div className="flex items-center gap-2">
@@ -88,7 +206,7 @@ export function ReportsPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search code, area, category..."
+              placeholder="Search code, reporter, area..."
               className="pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg bg-white w-56"
             />
           </div>
@@ -122,13 +240,13 @@ export function ReportsPage() {
           <tbody className="divide-y divide-slate-200">
             {loading ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-slate-500">
+                <td colSpan={8} className="p-6 text-center text-slate-500">
                   Loading reports...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-6 text-center text-slate-500">
+                <td colSpan={8} className="p-6 text-center text-slate-500">
                   No reports match the current filter.
                 </td>
               </tr>

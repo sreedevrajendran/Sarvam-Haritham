@@ -1,38 +1,59 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, ChevronRight, Camera } from 'lucide-react';
+import { FileText, ChevronRight, Camera, Trash2, Clock } from 'lucide-react';
 import { MOCK_WASTE_REPORTS, type WasteReport } from '@kerala-civic/shared';
-import { supabase, isSupabaseConfigured, getSavedReportIds } from '../lib/supabase';
+import {
+  supabase,
+  isSupabaseConfigured,
+  getSavedReportIds,
+  getRemovalRequestedIds,
+} from '../lib/supabase';
+import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
+import { RequestRemovalModal } from '../components/RequestRemovalModal';
 
 export function MyReportsPage() {
   const { lang, t } = useLanguage();
+  const { user } = useAuth();
   const [reports, setReports] = useState<WasteReport[]>([]);
+  const [requestedIds, setRequestedIds] = useState<string[]>(() => getRemovalRequestedIds());
+  const [modalTarget, setModalTarget] = useState<{ id: string; code: string } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function load() {
-      const ids = getSavedReportIds();
-      if (ids.length === 0) {
+      const localIds = getSavedReportIds();
+      if (!isSupabaseConfigured) {
+        setReports(MOCK_WASTE_REPORTS.filter((r) => localIds.includes(r.id)));
+        setLoading(false);
+        return;
+      }
+
+      if (!user && localIds.length === 0) {
         setReports([]);
         setLoading(false);
         return;
       }
-      if (!isSupabaseConfigured) {
-        setReports(MOCK_WASTE_REPORTS.filter((r) => ids.includes(r.id)));
-        setLoading(false);
-        return;
-      }
-      const { data } = await supabase
+
+      let query = supabase
         .from('waste_reports')
         .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
-        .in('id', ids)
         .order('created_at', { ascending: false });
+
+      if (user && localIds.length > 0) {
+        query = query.or(`reporter_user_id.eq.${user.id},id.in.(${localIds.join(',')})`);
+      } else if (user) {
+        query = query.eq('reporter_user_id', user.id);
+      } else {
+        query = query.in('id', localIds);
+      }
+
+      const { data } = await query;
       if (data) setReports(data as WasteReport[]);
       setLoading(false);
     }
     load();
-  }, []);
+  }, [user]);
 
   return (
     <div className="space-y-4">
@@ -58,43 +79,77 @@ export function MyReportsPage() {
         </div>
       ) : (
         <div className="space-y-2.5">
-          {reports.map((rep) => (
-            <Link
-              key={rep.id}
-              to={`/report/${rep.id}`}
-              className="flex items-center justify-between gap-3 p-3 bg-white border border-slate-200 rounded-lg hover:border-[#0F766E] transition"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={rep.photo_url}
-                  alt={rep.tracking_code}
-                  className="w-14 h-14 rounded object-cover border border-slate-200 shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="font-mono text-xs font-bold text-[#0F766E]">
-                    {rep.tracking_code}
+          {reports.map((rep) => {
+            const isRequested = requestedIds.includes(rep.id);
+            return (
+              <div
+                key={rep.id}
+                className="bg-white border border-slate-200 rounded-lg p-3 space-y-2.5"
+              >
+                <Link
+                  to={`/report/${rep.id}`}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img
+                      src={rep.photo_url}
+                      alt={rep.tracking_code}
+                      className="w-14 h-14 rounded object-cover border border-slate-200 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <div className="font-mono text-xs font-bold text-[#0F766E]">
+                        {rep.tracking_code}
+                      </div>
+                      <div className="text-sm font-semibold text-[#0F172A] truncate">
+                        {rep.local_body?.name || 'Chengannur'}
+                      </div>
+                      <div className="text-[11px] text-slate-500">{rep.verified_ist_timestamp}</div>
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold text-[#0F172A] truncate">
-                    {rep.local_body?.name || 'Chengannur'}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        rep.status === 'cleaned'
+                          ? 'bg-emerald-100 text-[#15803D]'
+                          : 'bg-red-100 text-red-700'
+                      }`}
+                    >
+                      {rep.status}
+                    </span>
+                    <ChevronRight className="w-4 h-4 text-slate-400" />
                   </div>
-                  <div className="text-[11px] text-slate-500">{rep.verified_ist_timestamp}</div>
+                </Link>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                  {isRequested ? (
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>Removal Requested (Pending Admin Review)</span>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setModalTarget({ id: rep.id, code: rep.tracking_code })}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-red-600 hover:underline"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Request Removal</span>
+                    </button>
+                  )}
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                    rep.status === 'cleaned'
-                      ? 'bg-emerald-100 text-[#15803D]'
-                      : 'bg-red-100 text-red-700'
-                  }`}
-                >
-                  {rep.status}
-                </span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
-              </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
+      )}
+
+      {modalTarget && (
+        <RequestRemovalModal
+          reportId={modalTarget.id}
+          trackingCode={modalTarget.code}
+          onClose={() => setModalTarget(null)}
+          onSubmitted={(id) => setRequestedIds((prev) => [...prev, id])}
+        />
       )}
     </div>
   );
