@@ -297,6 +297,492 @@ export const KERALA_MASTER_CODES: MasterDistrictCode[] = KERALA_DISTRICTS.map((d
   })),
 }));
 
+export const TALUK_SUBAREAS: Record<string, Array<{ code: string; name: string }>> = {
+  // Thiruvananthapuram
+  'thiruvananthapuram-taluk': [
+    { code: 'TMP', name: 'Thampanoor' },
+    { code: 'KZK', name: 'Kazhakkoottam' },
+    { code: 'KVL', name: 'Kovalam' },
+    { code: 'PTM', name: 'Pattom' },
+  ],
+  chirayinkeezhu: [
+    { code: 'ATG', name: 'Attingal' },
+    { code: 'CRZ', name: 'Chirayinkeezhu' },
+    { code: 'KDK', name: 'Kadakkavoor' },
+    { code: 'VKM', name: 'Vakkom' },
+  ],
+  neyyattinkara: [
+    { code: 'NYT', name: 'Neyyattinkara' },
+    { code: 'PRS', name: 'Parassala' },
+    { code: 'BLR', name: 'Balaramapuram' },
+    { code: 'VZN', name: 'Vizhinjam' },
+  ],
+  nedumangad: [
+    { code: 'NDM', name: 'Nedumangad' },
+    { code: 'VRD', name: 'Vithura' },
+    { code: 'ARY', name: 'Aryanad' },
+    { code: 'PLK', name: 'Palode' },
+  ],
+  varkala: [
+    { code: 'VRK', name: 'Varkala' },
+    { code: 'SVN', name: 'Sivagiri' },
+    { code: 'EDV', name: 'Edava' },
+    { code: 'KLM', name: 'Kilimanoor' },
+  ],
+  kattakada: [
+    { code: 'KTK', name: 'Kattakada' },
+    { code: 'MLY', name: 'Malayinkeezh' },
+    { code: 'VLR', name: 'Vellarada' },
+    { code: 'PRG', name: 'Poovachal' },
+  ],
+  // Kollam
+  'kollam-taluk': [
+    { code: 'CNE', name: 'Chinnakada' },
+    { code: 'KND', name: 'Kundara' },
+    { code: 'PRV', name: 'Paravur' },
+    { code: 'CHV', name: 'Chavara' },
+  ],
+  karunagappally: [
+    { code: 'KGP', name: 'Karunagappally' },
+    { code: 'OCH', name: 'Oachira' },
+    { code: 'KLS', name: 'Kulasekharapuram' },
+    { code: 'TDV', name: 'Thazhava' },
+  ],
+  kunnathur: [
+    { code: 'KNT', name: 'Kunnathur' },
+    { code: 'SHT', name: 'Sasthamkotta' },
+    { code: 'BHR', name: 'Bharanikkavu' },
+    { code: 'MYG', name: 'Mynagappally' },
+  ],
+  kottarakkara: [
+    { code: 'KTR', name: 'Kottarakkara' },
+    { code: 'CDK', name: 'Chadayamangalam' },
+    { code: 'EZK', name: 'Ezhukone' },
+    { code: 'VLC', name: 'Veliyam' },
+  ],
+  pathanapuram: [
+    { code: 'PTP', name: 'Pathanapuram' },
+    { code: 'KLR', name: 'Kunnicode' },
+    { code: 'PRL', name: 'Pattazhy' },
+    { code: 'TLV', name: 'Thalavoor' },
+  ],
+  punalur: [
+    { code: 'PNL', name: 'Punalur' },
+    { code: 'ACL', name: 'Anchal' },
+    { code: 'KLT', name: 'Kulathupuzha' },
+    { code: 'TML', name: 'Thenmala' },
+  ],
+  // Pathanamthitta
+  adoor: [
+    { code: 'ADR', name: 'Adoor' },
+    { code: 'PDM', name: 'Pandalam' },
+    { code: 'KDM', name: 'Kadampanad' },
+    { code: 'EZH', name: 'Ezhamkulam' },
+  ],
+  kozhencherry: [
+    { code: 'PTA', name: 'Pathanamthitta' },
+    { code: 'KZC', name: 'Kozhencherry' },
+    { code: 'ARM', name: 'Aranmula' },
+    { code: 'ELN', name: 'Elanthoor' },
+  ],
+  mallappally: [
+    { code: 'MLP', name: 'Mallappally' },
+    { code: 'KTG', name: 'Kottangal' },
+    { code: 'EZM', name: 'Ezhumattoor' },
+    { code: 'KNM', name: 'Kunnamthanam' },
+  ],
+  ranni: [
+    { code: 'RNN', name: 'Ranni' },
+    { code: 'VDK', name: 'Vadasserikkara' },
+    { code: 'PRN', name: 'Perunad' },
+    { code: 'ANG', name: 'Angadi' },
+  ],
+  thiruvalla: [
+    { code: 'TVL', name: 'Thiruvalla' },
+    { code: 'KMB', name: 'Kumbanad' },
+    { code: 'KPR', name: 'Kadapra' },
+    { code: 'NRM', name: 'Niranam' },
+  ],
+  konni: [
+    { code: 'KNI', name: 'Konni' },
+    { code: 'MLY', name: 'Malayalapuzha' },
+    { code: 'PRG', name: 'Pramadom' },
+    { code: 'TNZ', name: 'Thannithodu' },
+  ],
+  // Alappuzha
+  chengannur: [
+    { code: 'KTD', name: 'Kurattikadu (Mannar)' },
+    { code: 'TWN', name: 'Chengannur Town' },
+    { code: 'MLK', name: 'Mulakuzha' },
+    { code: 'PDN', name: 'Pandanad' },
+    { code: 'VNM', name: 'Venmony' },
+  ],
+  ambalappuzha: [
+    { code: 'ALP', name: 'Alappuzha Town' },
+    { code: 'AMP', name: 'Ambalappuzha' },
+    { code: 'PKD', name: 'Punnapra' },
+    { code: 'MRK', name: 'Mararikulam' },
+  ],
+  cherthala: [
+    { code: 'CTL', name: 'Cherthala' },
+    { code: 'ARO', name: 'Aroor' },
+    { code: 'PTC', name: 'Pattanakkad' },
+    { code: 'KUT', name: 'Kuthiathode' },
+  ],
+  karthikappally: [
+    { code: 'KYM', name: 'Kayamkulam' },
+    { code: 'HRP', name: 'Haripad' },
+    { code: 'KRG', name: 'Karthikappally' },
+    { code: 'KDM', name: 'Kandalloor' },
+  ],
+  kuttanad: [
+    { code: 'MKT', name: 'Mankombu' },
+    { code: 'EDV', name: 'Edathua' },
+    { code: 'RMP', name: 'Ramankary' },
+    { code: 'CMK', name: 'Champakulam' },
+  ],
+  mavelikkara: [
+    { code: 'MVK', name: 'Mavelikkara' },
+    { code: 'CHR', name: 'Charummoodu' },
+    { code: 'NRA', name: 'Nooranad' },
+    { code: 'TLK', name: 'Thazhakara' },
+  ],
+  // Kottayam
+  'kottayam-taluk': [
+    { code: 'KTM', name: 'Kottayam Town' },
+    { code: 'ETR', name: 'Ettumanoor' },
+    { code: 'KMR', name: 'Kumarakom' },
+    { code: 'PMD', name: 'Pampady' },
+  ],
+  changanassery: [
+    { code: 'CGY', name: 'Changanassery' },
+    { code: 'KRK', name: 'Karukachal' },
+    { code: 'VKZ', name: 'Vakathanam' },
+    { code: 'MDM', name: 'Madappally' },
+  ],
+  kanjirappally: [
+    { code: 'KJP', name: 'Kanjirappally' },
+    { code: 'ERT', name: 'Erattupetta' },
+    { code: 'PND', name: 'Ponkunnam' },
+    { code: 'MND', name: 'Mundakayam' },
+  ],
+  meenachil: [
+    { code: 'PLA', name: 'Pala' },
+    { code: 'BDG', name: 'Bharananganam' },
+    { code: 'KDR', name: 'Kidangoor' },
+    { code: 'RMP', name: 'Ramapuram' },
+  ],
+  vaikom: [
+    { code: 'VKM', name: 'Vaikom' },
+    { code: 'KDT', name: 'Kaduthuruthy' },
+    { code: 'TLV', name: 'Thalayolaparambu' },
+    { code: 'TVR', name: 'TV Puram' },
+  ],
+  // Idukki
+  devikulam: [
+    { code: 'MNR', name: 'Munnar' },
+    { code: 'DVK', name: 'Devikulam' },
+    { code: 'ADM', name: 'Adimali' },
+    { code: 'MRY', name: 'Marayoor' },
+  ],
+  peermade: [
+    { code: 'PMD', name: 'Peermade' },
+    { code: 'KML', name: 'Kumily' },
+    { code: 'VND', name: 'Vandiperiyar' },
+    { code: 'ELP', name: 'Elappara' },
+  ],
+  thodupuzha: [
+    { code: 'TDP', name: 'Thodupuzha' },
+    { code: 'MLM', name: 'Moolamattom' },
+    { code: 'KRM', name: 'Karimannoor' },
+    { code: 'VZK', name: 'Vazhakulam' },
+  ],
+  udumbanchola: [
+    { code: 'KTP', name: 'Kattappana' },
+    { code: 'NDK', name: 'Nedumkandam' },
+    { code: 'RJN', name: 'Rajakkad' },
+    { code: 'VND', name: 'Vandanmedu' },
+  ],
+  'idukki-taluk': [
+    { code: 'CRT', name: 'Cheruthoni' },
+    { code: 'PNV', name: 'Painavu' },
+    { code: 'MRK', name: 'Murickassery' },
+    { code: 'KMP', name: 'Kamakshy' },
+  ],
+  // Ernakulam
+  aluva: [
+    { code: 'ALV', name: 'Aluva' },
+    { code: 'ANG', name: 'Angamaly' },
+    { code: 'NDM', name: 'Nedumbassery' },
+    { code: 'KLD', name: 'Kalady' },
+  ],
+  kanayannur: [
+    { code: 'ERN', name: 'Ernakulam South' },
+    { code: 'EDP', name: 'Edappally' },
+    { code: 'TRP', name: 'Thrippunithura' },
+    { code: 'KKD', name: 'Kakkanad' },
+  ],
+  kochi: [
+    { code: 'FTK', name: 'Fort Kochi' },
+    { code: 'MTC', name: 'Mattancherry' },
+    { code: 'VYP', name: 'Vypin' },
+    { code: 'PLR', name: 'Palluruthy' },
+  ],
+  kothamangalam: [
+    { code: 'KMG', name: 'Kothamangalam' },
+    { code: 'NLZ', name: 'Nellimattom' },
+    { code: 'OTH', name: 'Oonnukal' },
+    { code: 'KRM', name: 'Keerampara' },
+  ],
+  kunnathunad: [
+    { code: 'PRB', name: 'Perumbavoor' },
+    { code: 'KLC', name: 'Kolenchery' },
+    { code: 'PTG', name: 'Pattimattom' },
+    { code: 'KZN', name: 'Kizhakkambalam' },
+  ],
+  muvattupuzha: [
+    { code: 'MVP', name: 'Muvattupuzha' },
+    { code: 'PRV', name: 'Piravom' },
+    { code: 'KTD', name: 'Koothattukulam' },
+    { code: 'VZK', name: 'Vazhakulam' },
+  ],
+  paravur: [
+    { code: 'NPR', name: 'North Paravur' },
+    { code: 'ELR', name: 'Eloor' },
+    { code: 'VRP', name: 'Varapuzha' },
+    { code: 'CND', name: 'Chendamangalam' },
+  ],
+  // Thrissur
+  'thrissur-taluk': [
+    { code: 'SWJ', name: 'Swaraj Round' },
+    { code: 'OLR', name: 'Ollur' },
+    { code: 'MNT', name: 'Mannuthy' },
+    { code: 'PRL', name: 'Puranattukara' },
+  ],
+  chalakudy: [
+    { code: 'CLD', name: 'Chalakudy' },
+    { code: 'KRT', name: 'Koratty' },
+    { code: 'MLL', name: 'Mala' },
+    { code: 'ATR', name: 'Athirappilly' },
+  ],
+  chavakkad: [
+    { code: 'CVK', name: 'Chavakkad' },
+    { code: 'GVR', name: 'Guruvayur' },
+    { code: 'PVD', name: 'Pavaratty' },
+    { code: 'BLG', name: 'Blangad' },
+  ],
+  kodungallur: [
+    { code: 'KDG', name: 'Kodungallur' },
+    { code: 'MTK', name: 'Mathilakam' },
+    { code: 'SNK', name: 'Sringapuram' },
+    { code: 'AZK', name: 'Azhikode' },
+  ],
+  kunnamkulam: [
+    { code: 'KNK', name: 'Kunnamkulam' },
+    { code: 'KCV', name: 'Kechery' },
+    { code: 'PRK', name: 'Porkulam' },
+    { code: 'CHV', name: 'Chowannur' },
+  ],
+  mukundapuram: [
+    { code: 'IJK', name: 'Irinjalakuda' },
+    { code: 'PDK', name: 'Pudukkad' },
+    { code: 'KDL', name: 'Kodakara' },
+    { code: 'MRM', name: 'Muriyad' },
+  ],
+  thalapilly: [
+    { code: 'WDK', name: 'Wadakkanchery' },
+    { code: 'CLG', name: 'Chelakkara' },
+    { code: 'PZN', name: 'Pazhayannur' },
+    { code: 'TRM', name: 'Thiruvilwamala' },
+  ],
+  // Palakkad
+  'palakkad-taluk': [
+    { code: 'PKD', name: 'Palakkad Town' },
+    { code: 'OLV', name: 'Olavakkode' },
+    { code: 'KLT', name: 'Kalpathy' },
+    { code: 'MLP', name: 'Malampuzha' },
+  ],
+  alathur: [
+    { code: 'ALT', name: 'Alathur' },
+    { code: 'VDK', name: 'Vadakkencherry' },
+    { code: 'KZJ', name: 'Kizhakkencherry' },
+    { code: 'MYP', name: 'Mangalam Dam' },
+  ],
+  chittur: [
+    { code: 'CTR', name: 'Chittur' },
+    { code: 'KLG', name: 'Kollengode' },
+    { code: 'NMR', name: 'Nemmara' },
+    { code: 'KZN', name: 'Kozhinjampara' },
+  ],
+  mannarkkad: [
+    { code: 'MNK', name: 'Mannarkkad' },
+    { code: 'KMR', name: 'Kumaramputhur' },
+    { code: 'KNG', name: 'Kongad' },
+    { code: 'SLV', name: 'Silent Valley Gate' },
+  ],
+  ottappalam: [
+    { code: 'OTP', name: 'Ottappalam' },
+    { code: 'SRR', name: 'Shoranur' },
+    { code: 'LKD', name: 'Lakkidi' },
+    { code: 'VNM', name: 'Vaniyamkulam' },
+  ],
+  pattambi: [
+    { code: 'PTB', name: 'Pattambi' },
+    { code: 'CRP', name: 'Cherpulassery' },
+    { code: 'TRP', name: 'Thrithala' },
+    { code: 'KPL', name: 'Koppam' },
+  ],
+  attappadi: [
+    { code: 'AGL', name: 'Agali' },
+    { code: 'SHL', name: 'Sholayur' },
+    { code: 'PDP', name: 'Pudur' },
+    { code: 'ANK', name: 'Anakkatti' },
+  ],
+  // Malappuram
+  eranad: [
+    { code: 'MJR', name: 'Manjeri' },
+    { code: 'MLP', name: 'Malappuram' },
+    { code: 'ARV', name: 'Areekode' },
+    { code: 'PDK', name: 'Pandikkad' },
+  ],
+  kondotty: [
+    { code: 'KDT', name: 'Kondotty' },
+    { code: 'KPR', name: 'Karipur Airport' },
+    { code: 'PLK', name: 'Pulikkal' },
+    { code: 'VZM', name: 'Vazhayoor' },
+  ],
+  nilambur: [
+    { code: 'NLB', name: 'Nilambur' },
+    { code: 'WND', name: 'Wandoor' },
+    { code: 'EDK', name: 'Edakkara' },
+    { code: 'KLK', name: 'Kalikavu' },
+  ],
+  perinthalmanna: [
+    { code: 'PTM', name: 'Perinthalmanna' },
+    { code: 'MLT', name: 'Melattur' },
+    { code: 'MKR', name: 'Mankada' },
+    { code: 'ANG', name: 'Angadipuram' },
+  ],
+  ponnani: [
+    { code: 'PNN', name: 'Ponnani' },
+    { code: 'VLN', name: 'Valanchery' },
+    { code: 'EDP', name: 'Edappal' },
+    { code: 'MRN', name: 'Maranchery' },
+  ],
+  tirur: [
+    { code: 'TRR', name: 'Tirur' },
+    { code: 'KTK', name: 'Kottakkal' },
+    { code: 'TNR', name: 'Tanur' },
+    { code: 'TPV', name: 'Tirunavaya' },
+  ],
+  tirurangadi: [
+    { code: 'TRG', name: 'Tirurangadi' },
+    { code: 'PRP', name: 'Parappanangadi' },
+    { code: 'VGR', name: 'Vengara' },
+    { code: 'CLD', name: 'Chelembra' },
+  ],
+  // Kozhikode
+  'kozhikode-taluk': [
+    { code: 'SMR', name: 'SM Street / Kozhikode' },
+    { code: 'BYP', name: 'Beypore' },
+    { code: 'FRK', name: 'Feroke' },
+    { code: 'KNR', name: 'Kunnamangalam' },
+  ],
+  koyilandy: [
+    { code: 'KYL', name: 'Koyilandy' },
+    { code: 'PYL', name: 'Payyoli' },
+    { code: 'BLR', name: 'Balussery' },
+    { code: 'PRB', name: 'Perambra' },
+  ],
+  thamarassery: [
+    { code: 'TMS', name: 'Thamarassery' },
+    { code: 'KDL', name: 'Koduvally' },
+    { code: 'MKM', name: 'Mukkam' },
+    { code: 'ODN', name: 'Omassery' },
+  ],
+  vatakara: [
+    { code: 'VTK', name: 'Vatakara' },
+    { code: 'NDM', name: 'Nadapuram' },
+    { code: 'KTY', name: 'Kuttiady' },
+    { code: 'ORC', name: 'Orkkatteri' },
+  ],
+  // Wayanad
+  mananthavady: [
+    { code: 'MNV', name: 'Mananthavady' },
+    { code: 'PRY', name: 'Panamaram' },
+    { code: 'TRN', name: 'Thirunelli' },
+    { code: 'VLM', name: 'Vellamunda' },
+  ],
+  'sulthan-bathery': [
+    { code: 'SBT', name: 'Sulthan Bathery' },
+    { code: 'MLP', name: 'Meenangadi' },
+    { code: 'PLP', name: 'Pulpally' },
+    { code: 'AMB', name: 'Ambalavayal' },
+  ],
+  vythiri: [
+    { code: 'KLP', name: 'Kalpetta' },
+    { code: 'VTR', name: 'Vythiri' },
+    { code: 'MPD', name: 'Meppadi' },
+    { code: 'PDG', name: 'Padinharathara' },
+  ],
+  // Kannur
+  'kannur-taluk': [
+    { code: 'KNR', name: 'Kannur Town' },
+    { code: 'ANT', name: 'Anthoor' },
+    { code: 'AZK', name: 'Azhikode' },
+    { code: 'CHK', name: 'Chakkarakkal' },
+  ],
+  iritty: [
+    { code: 'IRT', name: 'Iritty' },
+    { code: 'MTN', name: 'Mattannur' },
+    { code: 'PRV', name: 'Peravoor' },
+    { code: 'ULK', name: 'Ulikkal' },
+  ],
+  payyanur: [
+    { code: 'PYN', name: 'Payyanur' },
+    { code: 'PRG', name: 'Peringome' },
+    { code: 'KRN', name: 'Karivellur' },
+    { code: 'RMT', name: 'Ramanthali' },
+  ],
+  taliparamba: [
+    { code: 'TLB', name: 'Taliparamba' },
+    { code: 'SRK', name: 'Sreekandapuram' },
+    { code: 'ALR', name: 'Alakode' },
+    { code: 'PRY', name: 'Pariyaram' },
+  ],
+  thalassery: [
+    { code: 'TLS', name: 'Thalassery' },
+    { code: 'KTP', name: 'Koothuparamba' },
+    { code: 'PNR', name: 'Panoor' },
+    { code: 'DRM', name: 'Dharmadam' },
+  ],
+  // Kasaragod
+  'kasaragod-taluk': [
+    { code: 'KGD', name: 'Kasaragod Town' },
+    { code: 'CMN', name: 'Chemnad' },
+    { code: 'BDK', name: 'Badiadka' },
+    { code: 'KMB', name: 'Kumbala' },
+  ],
+  hosdurg: [
+    { code: 'KHG', name: 'Kanhangad' },
+    { code: 'NLS', name: 'Nileshwaram' },
+    { code: 'TRK', name: 'Trikaripur' },
+    { code: 'BKL', name: 'Bekal' },
+  ],
+  manjeshwaram: [
+    { code: 'MJS', name: 'Manjeshwaram' },
+    { code: 'UPL', name: 'Uppala' },
+    { code: 'PVL', name: 'Paivalike' },
+    { code: 'ENK', name: 'Enmakaje' },
+  ],
+  vellarikundu: [
+    { code: 'VLK', name: 'Vellarikundu' },
+    { code: 'BLR', name: 'Balal' },
+    { code: 'KDN', name: 'Kodom Belur' },
+    { code: 'PNT', name: 'Panathady' },
+  ],
+};
+
 export const AREA_CODE_REGISTRY: LocalBodyCodeConfig[] = [
   {
     slug: 'chengannur-municipality',
