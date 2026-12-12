@@ -1,0 +1,238 @@
+export interface StaticLocalBody {
+  name: string;
+  name_ml: string;
+  slug: string;
+  type: 'municipality' | 'grama_panchayat';
+  lat: number;
+  lng: number;
+}
+
+export interface StaticTaluk {
+  name: string;
+  name_ml: string;
+  slug: string;
+  is_live: boolean;
+  local_bodies?: StaticLocalBody[];
+}
+
+export interface StaticDistrict {
+  name: string;
+  name_ml: string;
+  slug: string;
+  is_live: boolean;
+  taluks: StaticTaluk[];
+}
+
+export const CHENGANNUR_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Chengannur Municipality', name_ml: 'ചെങ്ങന്നൂർ നഗരസഭ', slug: 'chengannur-municipality', type: 'municipality', lat: 9.3186, lng: 76.6152 },
+  { name: 'Ala Grama Panchayat', name_ml: 'ആല ഗ്രാമപഞ്ചായത്ത്', slug: 'ala-gp', type: 'grama_panchayat', lat: 9.2981, lng: 76.6285 },
+  { name: 'Budhanoor Grama Panchayat', name_ml: 'ബുധനൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'budhanoor-gp', type: 'grama_panchayat', lat: 9.2894, lng: 76.5783 },
+  { name: 'Cheriyanad Grama Panchayat', name_ml: 'ചെറിയനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'cheriyanad-gp', type: 'grama_panchayat', lat: 9.2867, lng: 76.6189 },
+  { name: 'Ennakkad Grama Panchayat', name_ml: 'എണ്ണയ്ക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'ennakkad-gp', type: 'grama_panchayat', lat: 9.2775, lng: 76.5642 },
+  { name: 'Kurattissery Grama Panchayat', name_ml: 'കുരട്ടിശ്ശേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'kurattissery-gp', type: 'grama_panchayat', lat: 9.3278, lng: 76.5514 },
+  { name: 'Mannar Grama Panchayat', name_ml: 'മാന്നാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'mannar-gp', type: 'grama_panchayat', lat: 9.3172, lng: 76.5356 },
+  { name: 'Mulakuzha Grama Panchayat', name_ml: 'മുളക്കുഴ ഗ്രാമപഞ്ചായത്ത്', slug: 'mulakuzha-gp', type: 'grama_panchayat', lat: 9.2724, lng: 76.6478 },
+  { name: 'Pandanad Grama Panchayat', name_ml: 'പാണ്ടനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'pandanad-gp', type: 'grama_panchayat', lat: 9.3358, lng: 76.5822 },
+  { name: 'Puliyoor Grama Panchayat', name_ml: 'പുലിയൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'puliyoor-gp', type: 'grama_panchayat', lat: 9.2932, lng: 76.5978 },
+  { name: 'Thiruvanvandoor Grama Panchayat', name_ml: 'തിരുവൻവണ്ടൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'thiruvanvandoor-gp', type: 'grama_panchayat', lat: 9.3492, lng: 76.5994 },
+  { name: 'Venmony Grama Panchayat', name_ml: 'വെണ്മണി ഗ്രാമപഞ്ചായത്ത്', slug: 'venmony-gp', type: 'grama_panchayat', lat: 9.2564, lng: 76.6392 },
+];
+
+export const KERALA_DISTRICTS: StaticDistrict[] = [
+  {
+    name: 'Thiruvananthapuram',
+    name_ml: 'തിരുവനന്തപുരം',
+    slug: 'thiruvananthapuram',
+    is_live: false,
+    taluks: [
+      { name: 'Thiruvananthapuram', name_ml: 'തിരുവനന്തപുരം', slug: 'thiruvananthapuram-taluk', is_live: false },
+      { name: 'Chirayinkeezhu', name_ml: 'ചിറയിൻകീഴ്', slug: 'chirayinkeezhu', is_live: false },
+      { name: 'Neyyattinkara', name_ml: 'നെയ്യാറ്റിൻകര', slug: 'neyyattinkara', is_live: false },
+      { name: 'Nedumangad', name_ml: 'നെടുമങ്ങാട്', slug: 'nedumangad', is_live: false },
+      { name: 'Varkala', name_ml: 'വർക്കല', slug: 'varkala', is_live: false },
+      { name: 'Kattakada', name_ml: 'കാട്ടാക്കട', slug: 'kattakada', is_live: false },
+    ],
+  },
+  {
+    name: 'Kollam',
+    name_ml: 'കൊല്ലം',
+    slug: 'kollam',
+    is_live: false,
+    taluks: [
+      { name: 'Kollam', name_ml: 'കൊല്ലം', slug: 'kollam-taluk', is_live: false },
+      { name: 'Karunagappally', name_ml: 'കരുനാഗപ്പള്ളി', slug: 'karunagappally', is_live: false },
+      { name: 'Kunnathur', name_ml: 'കുന്നത്തൂർ', slug: 'kunnathur', is_live: false },
+      { name: 'Kottarakkara', name_ml: 'കൊട്ടാരക്കര', slug: 'kottarakkara', is_live: false },
+      { name: 'Pathanapuram', name_ml: 'പത്തനാപുരം', slug: 'pathanapuram', is_live: false },
+      { name: 'Punalur', name_ml: 'പുനലൂർ', slug: 'punalur', is_live: false },
+    ],
+  },
+  {
+    name: 'Pathanamthitta',
+    name_ml: 'പത്തനംതിട്ട',
+    slug: 'pathanamthitta',
+    is_live: false,
+    taluks: [
+      { name: 'Adoor', name_ml: 'അടൂർ', slug: 'adoor', is_live: false },
+      { name: 'Kozhencherry', name_ml: 'കോഴഞ്ചേരി', slug: 'kozhencherry', is_live: false },
+      { name: 'Mallappally', name_ml: 'മല്ലപ്പള്ളി', slug: 'mallappally', is_live: false },
+      { name: 'Ranni', name_ml: 'റാന്നി', slug: 'ranni', is_live: false },
+      { name: 'Thiruvalla', name_ml: 'തിരുവല്ല', slug: 'thiruvalla', is_live: false },
+      { name: 'Konni', name_ml: 'കോന്നി', slug: 'konni', is_live: false },
+    ],
+  },
+  {
+    name: 'Alappuzha',
+    name_ml: 'ആലപ്പുഴ',
+    slug: 'alappuzha',
+    is_live: true,
+    taluks: [
+      {
+        name: 'Chengannur',
+        name_ml: 'ചെങ്ങന്നൂർ',
+        slug: 'chengannur',
+        is_live: true,
+        local_bodies: CHENGANNUR_LOCAL_BODIES,
+      },
+      { name: 'Ambalappuzha', name_ml: 'അമ്പലപ്പുഴ', slug: 'ambalappuzha', is_live: false },
+      { name: 'Cherthala', name_ml: 'ചേർത്തല', slug: 'cherthala', is_live: false },
+      { name: 'Karthikappally', name_ml: 'കാർത്തികപ്പള്ളി', slug: 'karthikappally', is_live: false },
+      { name: 'Kuttanad', name_ml: 'കുട്ടനാട്', slug: 'kuttanad', is_live: false },
+      { name: 'Mavelikkara', name_ml: 'മാവേലിക്കര', slug: 'mavelikkara', is_live: false },
+    ],
+  },
+  {
+    name: 'Kottayam',
+    name_ml: 'കോട്ടയം',
+    slug: 'kottayam',
+    is_live: false,
+    taluks: [
+      { name: 'Kottayam', name_ml: 'കോട്ടയം', slug: 'kottayam-taluk', is_live: false },
+      { name: 'Changanassery', name_ml: 'ചങ്ങനാശ്ശേരി', slug: 'changanassery', is_live: false },
+      { name: 'Kanjirappally', name_ml: 'കാഞ്ഞിരപ്പള്ളി', slug: 'kanjirappally', is_live: false },
+      { name: 'Meenachil', name_ml: 'മീനച്ചിൽ', slug: 'meenachil', is_live: false },
+      { name: 'Vaikom', name_ml: 'വൈക്കം', slug: 'vaikom', is_live: false },
+    ],
+  },
+  {
+    name: 'Idukki',
+    name_ml: 'ഇടുക്കി',
+    slug: 'idukki',
+    is_live: false,
+    taluks: [
+      { name: 'Devikulam', name_ml: 'ദേവികുളം', slug: 'devikulam', is_live: false },
+      { name: 'Peermade', name_ml: 'പീരുമേട്', slug: 'peermade', is_live: false },
+      { name: 'Thodupuzha', name_ml: 'തൊടുപുഴ', slug: 'thodupuzha', is_live: false },
+      { name: 'Udumbanchola', name_ml: 'ഉടുമ്പൻചോല', slug: 'udumbanchola', is_live: false },
+      { name: 'Idukki', name_ml: 'ഇടുക്കി', slug: 'idukki-taluk', is_live: false },
+    ],
+  },
+  {
+    name: 'Ernakulam',
+    name_ml: 'എറണാകുളം',
+    slug: 'ernakulam',
+    is_live: false,
+    taluks: [
+      { name: 'Aluva', name_ml: 'ആലുവ', slug: 'aluva', is_live: false },
+      { name: 'Kanayannur', name_ml: 'കണയന്നൂർ', slug: 'kanayannur', is_live: false },
+      { name: 'Kochi', name_ml: 'കൊച്ചി', slug: 'kochi', is_live: false },
+      { name: 'Kothamangalam', name_ml: 'കോതമംഗലം', slug: 'kothamangalam', is_live: false },
+      { name: 'Kunnathunad', name_ml: 'കുന്നത്തുനാട്', slug: 'kunnathunad', is_live: false },
+      { name: 'Muvattupuzha', name_ml: 'മൂവാറ്റുപുഴ', slug: 'muvattupuzha', is_live: false },
+      { name: 'Paravur', name_ml: 'പറവൂർ', slug: 'paravur', is_live: false },
+    ],
+  },
+  {
+    name: 'Thrissur',
+    name_ml: 'തൃശ്ശൂർ',
+    slug: 'thrissur',
+    is_live: false,
+    taluks: [
+      { name: 'Thrissur', name_ml: 'തൃശ്ശൂർ', slug: 'thrissur-taluk', is_live: false },
+      { name: 'Chalakudy', name_ml: 'ചാലക്കുടി', slug: 'chalakudy', is_live: false },
+      { name: 'Chavakkad', name_ml: 'ചാവക്കാട്', slug: 'chavakkad', is_live: false },
+      { name: 'Kodungallur', name_ml: 'കൊടുങ്ങല്ലൂർ', slug: 'kodungallur', is_live: false },
+      { name: 'Kunnamkulam', name_ml: 'കുന്നംകുളം', slug: 'kunnamkulam', is_live: false },
+      { name: 'Mukundapuram', name_ml: 'മുകുന്ദപുരം', slug: 'mukundapuram', is_live: false },
+      { name: 'Thalapilly', name_ml: 'തലപ്പിള്ളി', slug: 'thalapilly', is_live: false },
+    ],
+  },
+  {
+    name: 'Palakkad',
+    name_ml: 'പാലക്കാട്',
+    slug: 'palakkad',
+    is_live: false,
+    taluks: [
+      { name: 'Palakkad', name_ml: 'പാലക്കാട്', slug: 'palakkad-taluk', is_live: false },
+      { name: 'Alathur', name_ml: 'ആലത്തൂർ', slug: 'alathur', is_live: false },
+      { name: 'Chittur', name_ml: 'ചിറ്റൂർ', slug: 'chittur', is_live: false },
+      { name: 'Mannarkkad', name_ml: 'മണ്ണാർക്കാട്', slug: 'mannarkkad', is_live: false },
+      { name: 'Ottappalam', name_ml: 'ഒറ്റപ്പാലം', slug: 'ottappalam', is_live: false },
+      { name: 'Pattambi', name_ml: 'പട്ടാമ്പി', slug: 'pattambi', is_live: false },
+      { name: 'Attappadi', name_ml: 'അട്ടപ്പാടി', slug: 'attappadi', is_live: false },
+    ],
+  },
+  {
+    name: 'Malappuram',
+    name_ml: 'മലപ്പുറം',
+    slug: 'malappuram',
+    is_live: false,
+    taluks: [
+      { name: 'Eranad', name_ml: 'ഏറനാട്', slug: 'eranad', is_live: false },
+      { name: 'Kondotty', name_ml: 'കൊണ്ടോട്ടി', slug: 'kondotty', is_live: false },
+      { name: 'Nilambur', name_ml: 'നിലമ്പൂർ', slug: 'nilambur', is_live: false },
+      { name: 'Perinthalmanna', name_ml: 'പെരിന്തൽമണ്ണ', slug: 'perinthalmanna', is_live: false },
+      { name: 'Ponnani', name_ml: 'പൊന്നാനി', slug: 'ponnani', is_live: false },
+      { name: 'Tirur', name_ml: 'തിരൂർ', slug: 'tirur', is_live: false },
+      { name: 'Tirurangadi', name_ml: 'തിരൂരങ്ങാടി', slug: 'tirurangadi', is_live: false },
+    ],
+  },
+  {
+    name: 'Kozhikode',
+    name_ml: 'കോഴിക്കോട്',
+    slug: 'kozhikode',
+    is_live: false,
+    taluks: [
+      { name: 'Kozhikode', name_ml: 'കോഴിക്കോട്', slug: 'kozhikode-taluk', is_live: false },
+      { name: 'Koyilandy', name_ml: 'കൊയിലാണ്ടി', slug: 'koyilandy', is_live: false },
+      { name: 'Thamarassery', name_ml: 'താമരശ്ശേരി', slug: 'thamarassery', is_live: false },
+      { name: 'Vatakara', name_ml: 'വടകര', slug: 'vatakara', is_live: false },
+    ],
+  },
+  {
+    name: 'Wayanad',
+    name_ml: 'വയനാട്',
+    slug: 'wayanad',
+    is_live: false,
+    taluks: [
+      { name: 'Mananthavady', name_ml: 'മാനന്തവാടി', slug: 'mananthavady', is_live: false },
+      { name: 'Sulthan Bathery', name_ml: 'സുൽത്താൻ ബത്തേരി', slug: 'sulthan-bathery', is_live: false },
+      { name: 'Vythiri', name_ml: 'വൈത്തിരി', slug: 'vythiri', is_live: false },
+    ],
+  },
+  {
+    name: 'Kannur',
+    name_ml: 'കണ്ണൂർ',
+    slug: 'kannur',
+    is_live: false,
+    taluks: [
+      { name: 'Kannur', name_ml: 'കണ്ണൂർ', slug: 'kannur-taluk', is_live: false },
+      { name: 'Iritty', name_ml: 'ഇരിട്ടി', slug: 'iritty', is_live: false },
+      { name: 'Payyanur', name_ml: 'പയ്യന്നൂർ', slug: 'payyanur', is_live: false },
+      { name: 'Taliparamba', name_ml: 'തളിപ്പറമ്പ്', slug: 'taliparamba', is_live: false },
+      { name: 'Thalassery', name_ml: 'തലശ്ശേരി', slug: 'thalassery', is_live: false },
+    ],
+  },
+  {
+    name: 'Kasaragod',
+    name_ml: 'കാസർഗോഡ്',
+    slug: 'kasaragod',
+    is_live: false,
+    taluks: [
+      { name: 'Kasaragod', name_ml: 'കാസർഗോഡ്', slug: 'kasaragod-taluk', is_live: false },
+      { name: 'Hosdurg', name_ml: 'ഹോസ്ദുർഗ്', slug: 'hosdurg', is_live: false },
+      { name: 'Manjeshwaram', name_ml: 'മഞ്ചേശ്വരം', slug: 'manjeshwaram', is_live: false },
+      { name: 'Vellarikundu', name_ml: 'വെള്ളരിക്കുണ്ട്', slug: 'vellarikundu', is_live: false },
+    ],
+  },
+];

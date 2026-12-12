@@ -1,0 +1,17 @@
+{
+  "name": "kerala-waste-civic-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:public": "npm run dev --workspace=apps/public-pwa",
+    "dev:admin": "npm run dev --workspace=apps/admin-dashboard",
+    "build:public": "npm run build --workspace=apps/public-pwa",
+    "build:admin": "npm run build --workspace=apps/admin-dashboard",
+    "build": "npm run build:public && npm run build:admin",
+    "typecheck": "npm run typecheck --workspace=apps/public-pwa && npm run typecheck --workspace=apps/admin-dashboard"
+  }
+}

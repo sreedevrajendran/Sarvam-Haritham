@@ -1,0 +1,22 @@
+name: Supabase Free-Tier Keep-Alive
+
+on:
+  schedule:
+    # Runs every 4 days at 00:00 UTC to prevent Supabase free-tier inactivity pausing
+    - cron: '0 0 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/districts?select=id&limit=1")
+          echo "Supabase ping HTTP status: $status"
+          if [ "$status" -ge 400 ]; then
+            exit 1
+          fi
