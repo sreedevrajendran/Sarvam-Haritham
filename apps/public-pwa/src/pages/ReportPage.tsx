@@ -18,6 +18,9 @@ import {
   CHENGANNUR_LOCAL_BODIES,
   LSGD_WHATSAPP_DISPLAY,
   LSGD_WHATSAPP_NUMBER,
+  detectSubAreaCode,
+  formatTrackingCode,
+  getLocalBodyCodeConfig,
   type ReportSeverity,
 } from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured, getOrCreateSessionId, saveReportIdLocally } from '../lib/supabase';
@@ -62,6 +65,14 @@ export function ReportPage() {
   const [localBodySlug, setLocalBodySlug] = useState<string>(
     savedLocation?.localBodySlug || CHENGANNUR_LOCAL_BODIES[0].slug
   );
+  const [areaCode, setAreaCode] = useState<string>(() =>
+    detectSubAreaCode(
+      savedLocation?.localBodySlug || CHENGANNUR_LOCAL_BODIES[0].slug,
+      savedLocation?.addressText
+    )
+  );
+
+  const lbCodeConfig = getLocalBodyCodeConfig(localBodySlug);
 
   // When user opens /report without a detected location, prompt BookMyShow-style auto-detect modal
   useEffect(() => {
@@ -73,6 +84,7 @@ export function ReportPage() {
   useEffect(() => {
     if (savedLocation) {
       setLocalBodySlug(savedLocation.localBodySlug);
+      setAreaCode(detectSubAreaCode(savedLocation.localBodySlug, savedLocation.addressText));
       setCoords({ lat: savedLocation.lat, lng: savedLocation.lng });
       if (savedLocation.addressText) setAddressText(savedLocation.addressText);
     }
@@ -193,6 +205,7 @@ export function ReportPage() {
       const geo = await reverseGeocodeNominatim(lat, lng);
       setAddressText(geo.displayName);
       setLocalBodySlug(geo.matchedLocalBodySlug);
+      setAreaCode(detectSubAreaCode(geo.matchedLocalBodySlug, geo.displayName));
 
       // 3. Draw video frame onto <canvas> and burn verified watermark
       const video = videoRef.current;
@@ -294,10 +307,22 @@ export function ReportPage() {
       const { data: publicUrlData } = supabase.storage.from('waste-photos').getPublicUrl(filePath);
       const photoUrl = publicUrlData.publicUrl;
       const sessionId = getOrCreateSessionId();
+      const prefix = `${lbCodeConfig.localBodyCode}-${areaCode}`;
+      const { count: existingCount } = await supabase
+        .from('waste_reports')
+        .select('id', { count: 'exact', head: true })
+        .like('tracking_code', `${prefix}%`);
+
+      const trackingCode = formatTrackingCode(
+        lbCodeConfig.localBodyCode,
+        areaCode,
+        (existingCount ?? 0) + 1
+      );
 
       const { data: inserted, error: insertErr } = await supabase
         .from('waste_reports')
         .insert({
+          tracking_code: trackingCode,
           local_body_id: lbData.id,
           taluk_id: lbData.taluk_id,
           district_id: lbData.district_id,
@@ -513,11 +538,15 @@ export function ReportPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Local Body (Chengannur Beta)
+                  Local Body
                 </label>
                 <select
                   value={localBodySlug}
-                  onChange={(e) => setLocalBodySlug(e.target.value)}
+                  onChange={(e) => {
+                    const nextSlug = e.target.value;
+                    setLocalBodySlug(nextSlug);
+                    setAreaCode(detectSubAreaCode(nextSlug, addressText));
+                  }}
                   className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"
                 >
                   {CHENGANNUR_LOCAL_BODIES.map((lb) => (
@@ -528,6 +557,25 @@ export function ReportPage() {
                 </select>
               </div>
 
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Area / Locality ({lbCodeConfig.localBodyCode}-{areaCode})
+                </label>
+                <select
+                  value={areaCode}
+                  onChange={(e) => setAreaCode(e.target.value)}
+                  className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                >
+                  {lbCodeConfig.areas.map((a) => (
+                    <option key={a.code} value={a.code}>
+                      {lang === 'ml' ? `${a.name_ml} (${a.code})` : `${a.name} (${a.code})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Severity</label>
                 <select
@@ -540,6 +588,15 @@ export function ReportPage() {
                   <option value="high">High — Large Illegal Dump</option>
                   <option value="critical">Critical — Hazardous / Waterbody</option>
                 </select>
+              </div>
+
+              <div className="flex items-end">
+                <div className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs flex items-center justify-between">
+                  <span className="text-slate-500">Code Format:</span>
+                  <span className="font-mono font-bold text-[#0F766E]">
+                    {formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, 1)}
+                  </span>
+                </div>
               </div>
             </div>
 
