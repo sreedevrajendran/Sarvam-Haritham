@@ -21,6 +21,7 @@ import {
   detectSubAreaCode,
   formatTrackingCode,
   getLocalBodyCodeConfig,
+  parseTrackingCodeSequence,
   type ReportSeverity,
 } from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured, getOrCreateSessionId, saveReportIdLocally } from '../lib/supabase';
@@ -315,16 +316,16 @@ export function ReportPage() {
       const photoUrl = publicUrlData.publicUrl;
       const sessionId = getOrCreateSessionId();
       const prefix = `${lbCodeConfig.localBodyCode}-${areaCode}`;
-      const { count: existingCount } = await supabase
+      const { data: existingCodes } = await supabase
         .from('waste_reports')
-        .select('id', { count: 'exact', head: true })
+        .select('tracking_code')
         .like('tracking_code', `${prefix}%`);
 
-      const trackingCode = formatTrackingCode(
-        lbCodeConfig.localBodyCode,
-        areaCode,
-        (existingCount ?? 0) + 1
-      );
+      const maxSeq = (existingCodes || []).reduce((max, row: { tracking_code: string }) => {
+        return Math.max(max, parseTrackingCodeSequence(row.tracking_code));
+      }, 0);
+
+      const trackingCode = formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, maxSeq + 1);
 
       const { data: inserted, error: insertErr } = await supabase
         .from('waste_reports')

@@ -1,3 +1,5 @@
+import { KERALA_DISTRICTS } from './keralaGeo';
+
 export interface SubAreaEntry {
   code: string;
   name: string;
@@ -11,6 +13,289 @@ export interface LocalBodyCodeConfig {
   localBodyCode: string;
   areas: SubAreaEntry[];
 }
+
+export interface MasterDistrictCode {
+  districtCode: string;
+  districtName: string;
+  districtNameMl: string;
+  slug: string;
+  isLive: boolean;
+  taluks: Array<{
+    talukCode: string;
+    talukName: string;
+    talukNameMl: string;
+    slug: string;
+    isLive: boolean;
+    municipalities: Array<{ code: string; name: string; type: 'Corporation' | 'Municipality' }>;
+  }>;
+}
+
+export const DISTRICT_CODES: Record<string, string> = {
+  thiruvananthapuram: 'TVM',
+  kollam: 'KLM',
+  pathanamthitta: 'PTA',
+  alappuzha: 'ALP',
+  kottayam: 'KTM',
+  idukki: 'IDK',
+  ernakulam: 'EKM',
+  thrissur: 'TSR',
+  palakkad: 'PKD',
+  malappuram: 'MPM',
+  kozhikode: 'KKD',
+  wayanad: 'WYD',
+  kannur: 'KNR',
+  kasaragod: 'KGD',
+};
+
+export const TALUK_CODES: Record<string, string> = {
+  // Thiruvananthapuram
+  'thiruvananthapuram-taluk': 'TVT',
+  chirayinkeezhu: 'CRZ',
+  neyyattinkara: 'NYT',
+  nedumangad: 'NDM',
+  varkala: 'VRK',
+  kattakada: 'KTK',
+  // Kollam
+  'kollam-taluk': 'KLT',
+  karunagappally: 'KGP',
+  kunnathur: 'KNT',
+  kottarakkara: 'KTR',
+  pathanapuram: 'PTP',
+  punalur: 'PNL',
+  // Pathanamthitta
+  adoor: 'ADR',
+  kozhencherry: 'KZC',
+  mallappally: 'MLP',
+  ranni: 'RNN',
+  thiruvalla: 'TVL',
+  konni: 'KNI',
+  // Alappuzha
+  chengannur: 'CGN',
+  ambalappuzha: 'AMP',
+  cherthala: 'CTL',
+  karthikappally: 'KTP',
+  kuttanad: 'KTN',
+  mavelikkara: 'MVK',
+  // Kottayam
+  'kottayam-taluk': 'KTT',
+  changanassery: 'CGY',
+  kanjirappally: 'KJP',
+  meenachil: 'MNC',
+  vaikom: 'VKM',
+  // Idukki
+  devikulam: 'DVK',
+  peermade: 'PMD',
+  thodupuzha: 'TDP',
+  udumbanchola: 'UDC',
+  'idukki-taluk': 'IDT',
+  // Ernakulam
+  aluva: 'ALV',
+  kanayannur: 'KNY',
+  kochi: 'KCH',
+  kothamangalam: 'KTM',
+  kunnathunad: 'KND',
+  muvattupuzha: 'MVP',
+  paravur: 'PRV',
+  // Thrissur
+  'thrissur-taluk': 'TST',
+  chalakudy: 'CLD',
+  chavakkad: 'CVK',
+  kodungallur: 'KDG',
+  kunnamkulam: 'KNK',
+  mukundapuram: 'MKP',
+  thalapilly: 'TLP',
+  // Palakkad
+  'palakkad-taluk': 'PKT',
+  alathur: 'ALT',
+  chittur: 'CTR',
+  mannarkkad: 'MNK',
+  ottappalam: 'OTP',
+  pattambi: 'PTB',
+  attappadi: 'ATP',
+  // Malappuram
+  eranad: 'ERN',
+  kondotty: 'KDT',
+  nilambur: 'NLB',
+  perinthalmanna: 'PTM',
+  ponnani: 'PNN',
+  tirur: 'TRR',
+  tirurangadi: 'TRG',
+  // Kozhikode
+  'kozhikode-taluk': 'KKT',
+  koyilandy: 'KYL',
+  thamarassery: 'TMS',
+  vatakara: 'VTK',
+  // Wayanad
+  mananthavady: 'MNV',
+  'sulthan-bathery': 'SBT',
+  vythiri: 'VTR',
+  // Kannur
+  'kannur-taluk': 'KRT',
+  iritty: 'IRT',
+  payyanur: 'PYN',
+  taliparamba: 'TLB',
+  thalassery: 'TLS',
+  // Kasaragod
+  'kasaragod-taluk': 'KGT',
+  hosdurg: 'HSD',
+  manjeshwaram: 'MJS',
+  vellarikundu: 'VLK',
+};
+
+const MUNICIPALITIES_BY_TALUK: Record<
+  string,
+  Array<{ code: string; name: string; type: 'Corporation' | 'Municipality' }>
+> = {
+  'thiruvananthapuram-taluk': [{ code: 'TVC', name: 'Thiruvananthapuram Corporation', type: 'Corporation' }],
+  chirayinkeezhu: [{ code: 'ATG', name: 'Attingal Municipality', type: 'Municipality' }],
+  neyyattinkara: [{ code: 'NYT', name: 'Neyyattinkara Municipality', type: 'Municipality' }],
+  nedumangad: [{ code: 'NDM', name: 'Nedumangad Municipality', type: 'Municipality' }],
+  varkala: [{ code: 'VRK', name: 'Varkala Municipality', type: 'Municipality' }],
+  'kollam-taluk': [
+    { code: 'KLC', name: 'Kollam Corporation', type: 'Corporation' },
+    { code: 'PRV', name: 'Paravur Municipality', type: 'Municipality' },
+  ],
+  karunagappally: [{ code: 'KGP', name: 'Karunagappally Municipality', type: 'Municipality' }],
+  kottarakkara: [{ code: 'KTR', name: 'Kottarakkara Municipality', type: 'Municipality' }],
+  punalur: [{ code: 'PNL', name: 'Punalur Municipality', type: 'Municipality' }],
+  adoor: [
+    { code: 'ADR', name: 'Adoor Municipality', type: 'Municipality' },
+    { code: 'PDM', name: 'Pandalam Municipality', type: 'Municipality' },
+  ],
+  kozhencherry: [{ code: 'PTA', name: 'Pathanamthitta Municipality', type: 'Municipality' }],
+  thiruvalla: [{ code: 'TVL', name: 'Thiruvalla Municipality', type: 'Municipality' }],
+  chengannur: [{ code: 'CGN', name: 'Chengannur Municipality', type: 'Municipality' }],
+  ambalappuzha: [{ code: 'ALP', name: 'Alappuzha Municipality', type: 'Municipality' }],
+  cherthala: [{ code: 'CTL', name: 'Cherthala Municipality', type: 'Municipality' }],
+  karthikappally: [
+    { code: 'KYM', name: 'Kayamkulam Municipality', type: 'Municipality' },
+    { code: 'HRP', name: 'Haripad Municipality', type: 'Municipality' },
+  ],
+  mavelikkara: [{ code: 'MVK', name: 'Mavelikkara Municipality', type: 'Municipality' }],
+  'kottayam-taluk': [{ code: 'KTM', name: 'Kottayam Municipality', type: 'Municipality' }],
+  changanassery: [{ code: 'CGY', name: 'Changanassery Municipality', type: 'Municipality' }],
+  kanjirappally: [{ code: 'ERT', name: 'Erattupetta Municipality', type: 'Municipality' }],
+  meenachil: [{ code: 'PLA', name: 'Pala Municipality', type: 'Municipality' }],
+  vaikom: [{ code: 'VKM', name: 'Vaikom Municipality', type: 'Municipality' }],
+  thodupuzha: [{ code: 'TDP', name: 'Thodupuzha Municipality', type: 'Municipality' }],
+  udumbanchola: [{ code: 'KTP', name: 'Kattappana Municipality', type: 'Municipality' }],
+  aluva: [
+    { code: 'ALV', name: 'Aluva Municipality', type: 'Municipality' },
+    { code: 'ANG', name: 'Angamaly Municipality', type: 'Municipality' },
+  ],
+  kanayannur: [
+    { code: 'KCC', name: 'Kochi Corporation', type: 'Corporation' },
+    { code: 'TRP', name: 'Thrippunithura Municipality', type: 'Municipality' },
+    { code: 'TRK', name: 'Thrikkakara Municipality', type: 'Municipality' },
+    { code: 'MRD', name: 'Maradu Municipality', type: 'Municipality' },
+    { code: 'KMS', name: 'Kalamassery Municipality', type: 'Municipality' },
+  ],
+  kochi: [{ code: 'KCC', name: 'Kochi Corporation (West)', type: 'Corporation' }],
+  kothamangalam: [{ code: 'KMG', name: 'Kothamangalam Municipality', type: 'Municipality' }],
+  kunnathunad: [{ code: 'PRB', name: 'Perumbavoor Municipality', type: 'Municipality' }],
+  muvattupuzha: [{ code: 'MVP', name: 'Muvattupuzha Municipality', type: 'Municipality' }],
+  paravur: [
+    { code: 'NPR', name: 'North Paravur Municipality', type: 'Municipality' },
+    { code: 'ELR', name: 'Eloor Municipality', type: 'Municipality' },
+  ],
+  'thrissur-taluk': [{ code: 'TSC', name: 'Thrissur Corporation', type: 'Corporation' }],
+  chalakudy: [{ code: 'CLD', name: 'Chalakudy Municipality', type: 'Municipality' }],
+  chavakkad: [
+    { code: 'CVK', name: 'Chavakkad Municipality', type: 'Municipality' },
+    { code: 'GVR', name: 'Guruvayur Municipality', type: 'Municipality' },
+  ],
+  kodungallur: [{ code: 'KDG', name: 'Kodungallur Municipality', type: 'Municipality' }],
+  kunnamkulam: [{ code: 'KNK', name: 'Kunnamkulam Municipality', type: 'Municipality' }],
+  mukundapuram: [{ code: 'IJK', name: 'Irinjalakuda Municipality', type: 'Municipality' }],
+  thalapilly: [{ code: 'WDK', name: 'Wadakkanchery Municipality', type: 'Municipality' }],
+  'palakkad-taluk': [{ code: 'PKD', name: 'Palakkad Municipality', type: 'Municipality' }],
+  chittur: [{ code: 'CTR', name: 'Chittur-Thathamangalam Municipality', type: 'Municipality' }],
+  mannarkkad: [{ code: 'MNK', name: 'Mannarkkad Municipality', type: 'Municipality' }],
+  ottappalam: [
+    { code: 'OTP', name: 'Ottappalam Municipality', type: 'Municipality' },
+    { code: 'SRR', name: 'Shoranur Municipality', type: 'Municipality' },
+  ],
+  pattambi: [
+    { code: 'PTB', name: 'Pattambi Municipality', type: 'Municipality' },
+    { code: 'CRP', name: 'Cherpulassery Municipality', type: 'Municipality' },
+  ],
+  eranad: [
+    { code: 'MJR', name: 'Manjeri Municipality', type: 'Municipality' },
+    { code: 'MLP', name: 'Malappuram Municipality', type: 'Municipality' },
+  ],
+  kondotty: [{ code: 'KDT', name: 'Kondotty Municipality', type: 'Municipality' }],
+  nilambur: [{ code: 'NLB', name: 'Nilambur Municipality', type: 'Municipality' }],
+  perinthalmanna: [{ code: 'PTM', name: 'Perinthalmanna Municipality', type: 'Municipality' }],
+  ponnani: [
+    { code: 'PNN', name: 'Ponnani Municipality', type: 'Municipality' },
+    { code: 'VLN', name: 'Valanchery Municipality', type: 'Municipality' },
+  ],
+  tirur: [
+    { code: 'TRR', name: 'Tirur Municipality', type: 'Municipality' },
+    { code: 'KTK', name: 'Kottakkal Municipality', type: 'Municipality' },
+    { code: 'TNR', name: 'Tanur Municipality', type: 'Municipality' },
+  ],
+  tirurangadi: [
+    { code: 'TRG', name: 'Tirurangadi Municipality', type: 'Municipality' },
+    { code: 'PRP', name: 'Parappanangadi Municipality', type: 'Municipality' },
+  ],
+  'kozhikode-taluk': [
+    { code: 'KKC', name: 'Kozhikode Corporation', type: 'Corporation' },
+    { code: 'FRK', name: 'Feroke Municipality', type: 'Municipality' },
+    { code: 'RMN', name: 'Ramanattukara Municipality', type: 'Municipality' },
+  ],
+  koyilandy: [
+    { code: 'KYL', name: 'Koyilandy Municipality', type: 'Municipality' },
+    { code: 'PYL', name: 'Payyoli Municipality', type: 'Municipality' },
+  ],
+  thamarassery: [
+    { code: 'KDL', name: 'Koduvally Municipality', type: 'Municipality' },
+    { code: 'MKM', name: 'Mukkam Municipality', type: 'Municipality' },
+  ],
+  vatakara: [{ code: 'VTK', name: 'Vatakara Municipality', type: 'Municipality' }],
+  mananthavady: [{ code: 'MNV', name: 'Mananthavady Municipality', type: 'Municipality' }],
+  'sulthan-bathery': [{ code: 'SBT', name: 'Sulthan Bathery Municipality', type: 'Municipality' }],
+  vythiri: [{ code: 'KLP', name: 'Kalpetta Municipality', type: 'Municipality' }],
+  'kannur-taluk': [
+    { code: 'KNC', name: 'Kannur Corporation', type: 'Corporation' },
+    { code: 'ANT', name: 'Anthoor Municipality', type: 'Municipality' },
+  ],
+  iritty: [
+    { code: 'IRT', name: 'Iritty Municipality', type: 'Municipality' },
+    { code: 'MTN', name: 'Mattannur Municipality', type: 'Municipality' },
+  ],
+  payyanur: [{ code: 'PYN', name: 'Payyanur Municipality', type: 'Municipality' }],
+  taliparamba: [
+    { code: 'TLB', name: 'Taliparamba Municipality', type: 'Municipality' },
+    { code: 'SRK', name: 'Sreekandapuram Municipality', type: 'Municipality' },
+  ],
+  thalassery: [
+    { code: 'TLS', name: 'Thalassery Municipality', type: 'Municipality' },
+    { code: 'KTP', name: 'Koothuparamba Municipality', type: 'Municipality' },
+    { code: 'PNR', name: 'Panoor Municipality', type: 'Municipality' },
+  ],
+  'kasaragod-taluk': [{ code: 'KGD', name: 'Kasaragod Municipality', type: 'Municipality' }],
+  hosdurg: [
+    { code: 'KHG', name: 'Kanhangad Municipality', type: 'Municipality' },
+    { code: 'NLS', name: 'Nileshwaram Municipality', type: 'Municipality' },
+  ],
+};
+
+export const KERALA_MASTER_CODES: MasterDistrictCode[] = KERALA_DISTRICTS.map((d) => ({
+  districtCode: DISTRICT_CODES[d.slug] || d.slug.slice(0, 3).toUpperCase(),
+  districtName: d.name,
+  districtNameMl: d.name_ml,
+  slug: d.slug,
+  isLive: d.is_live,
+  taluks: d.taluks.map((t) => ({
+    talukCode: TALUK_CODES[t.slug] || t.slug.slice(0, 3).toUpperCase(),
+    talukName: t.name,
+    talukNameMl: t.name_ml,
+    slug: t.slug,
+    isLive: t.is_live,
+    municipalities: MUNICIPALITIES_BY_TALUK[t.slug] || [],
+  })),
+}));
 
 export const AREA_CODE_REGISTRY: LocalBodyCodeConfig[] = [
   {
@@ -177,6 +462,14 @@ export function detectSubAreaCode(localBodySlug: string, addressText?: string | 
     if (match) return match.code;
   }
   return config.areas[0].code;
+}
+
+export function parseTrackingCodeSequence(code: string): number {
+  const m = code.match(/(\d{3})([A-Z])$/);
+  if (!m) return 0;
+  const num = parseInt(m[1], 10);
+  const seriesIdx = m[2].charCodeAt(0) - 65;
+  return seriesIdx * 999 + num;
 }
 
 /**
