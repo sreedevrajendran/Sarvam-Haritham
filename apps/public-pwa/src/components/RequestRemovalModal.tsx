@@ -49,7 +49,7 @@ export function RequestRemovalModal({
     try {
       if (isSupabaseConfigured) {
         const reqId = crypto.randomUUID();
-        const { error: insErr } = await supabase.from('report_removal_requests').insert({
+        const payload = {
           id: reqId,
           report_id: reportId,
           tracking_code: trackingCode,
@@ -57,8 +57,16 @@ export function RequestRemovalModal({
           reporter_name: userName,
           reporter_email: userEmail,
           reason: trimmed,
-          status: 'pending',
-        });
+          status: 'pending' as const,
+        };
+
+        let { error: insErr } = await supabase.from('report_removal_requests').insert(payload);
+        if (insErr && insErr.code === '23503') {
+          const retry = await supabase
+            .from('report_removal_requests')
+            .insert({ ...payload, reporter_user_id: null });
+          insErr = retry.error;
+        }
         if (insErr) throw insErr;
         saveRemovalRequestIdLocally(reqId);
       }
@@ -67,7 +75,11 @@ export function RequestRemovalModal({
       onSubmitted(reportId);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to submit removal request');
+      const msg =
+        err && typeof err === 'object' && 'message' in err
+          ? String((err as { message: unknown }).message)
+          : 'Failed to submit removal request';
+      setError(msg);
     } finally {
       setSubmitting(false);
     }
