@@ -24,6 +24,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 const SESSION_KEY = 'kl_civic_session_id';
 const MY_REPORTS_KEY = 'kl_civic_my_reports';
 const REMOVAL_REQ_KEY = 'gkg_removal_requested';
+const REMOVAL_REQ_IDS_KEY = 'gkg_removal_request_ids';
 
 export function getRemovalRequestedIds(): string[] {
   try {
@@ -38,6 +39,22 @@ export function markRemovalRequestedLocally(reportId: string): void {
   const existing = getRemovalRequestedIds();
   if (!existing.includes(reportId)) {
     localStorage.setItem(REMOVAL_REQ_KEY, JSON.stringify([reportId, ...existing]));
+  }
+}
+
+export function getSavedRemovalRequestIds(): string[] {
+  try {
+    const raw = localStorage.getItem(REMOVAL_REQ_IDS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveRemovalRequestIdLocally(requestId: string): void {
+  const existing = getSavedRemovalRequestIds();
+  if (!existing.includes(requestId)) {
+    localStorage.setItem(REMOVAL_REQ_IDS_KEY, JSON.stringify([requestId, ...existing].slice(0, 50)));
   }
 }
 

@@ -1,12 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, ChevronRight, Camera, Trash2, Clock } from 'lucide-react';
-import { MOCK_WASTE_REPORTS, type WasteReport } from '@kerala-civic/shared';
+import {
+  FileText,
+  ChevronRight,
+  Camera,
+  Trash2,
+  Clock,
+  Bell,
+  CheckCircle2,
+  XCircle,
+} from 'lucide-react';
+import {
+  MOCK_WASTE_REPORTS,
+  type ReportRemovalRequest,
+  type WasteReport,
+} from '@kerala-civic/shared';
 import {
   supabase,
   isSupabaseConfigured,
   getSavedReportIds,
   getRemovalRequestedIds,
+  getSavedRemovalRequestIds,
 } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
@@ -16,25 +30,23 @@ export function MyReportsPage() {
   const { lang, t } = useLanguage();
   const { user } = useAuth();
   const [reports, setReports] = useState<WasteReport[]>([]);
+  const [removalFeedback, setRemovalFeedback] = useState<ReportRemovalRequest[]>([]);
   const [requestedIds, setRequestedIds] = useState<string[]>(() => getRemovalRequestedIds());
   const [modalTarget, setModalTarget] = useState<{ id: string; code: string } | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function load() {
-      const localIds = getSavedReportIds();
-      if (!isSupabaseConfigured) {
-        setReports(MOCK_WASTE_REPORTS.filter((r) => localIds.includes(r.id)));
-        setLoading(false);
-        return;
-      }
+  const loadData = async () => {
+    const localIds = getSavedReportIds();
+    const reqIds = getSavedRemovalRequestIds();
 
-      if (!user && localIds.length === 0) {
-        setReports([]);
-        setLoading(false);
-        return;
-      }
+    if (!isSupabaseConfigured) {
+      setReports(MOCK_WASTE_REPORTS.filter((r) => localIds.includes(r.id)));
+      setLoading(false);
+      return;
+    }
 
+    // Load user's reports
+    if (user || localIds.length > 0) {
       let query = supabase
         .from('waste_reports')
         .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
@@ -50,9 +62,34 @@ export function MyReportsPage() {
 
       const { data } = await query;
       if (data) setReports(data as WasteReport[]);
-      setLoading(false);
+    } else {
+      setReports([]);
     }
-    load();
+
+    // Load removal request notifications / feedback
+    if (user || reqIds.length > 0) {
+      let reqQuery = supabase
+        .from('report_removal_requests')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (user && reqIds.length > 0) {
+        reqQuery = reqQuery.or(`reporter_user_id.eq.${user.id},id.in.(${reqIds.join(',')})`);
+      } else if (user) {
+        reqQuery = reqQuery.eq('reporter_user_id', user.id);
+      } else {
+        reqQuery = reqQuery.in('id', reqIds);
+      }
+
+      const { data: reqData } = await reqQuery;
+      if (reqData) setRemovalFeedback(reqData as ReportRemovalRequest[]);
+    }
+
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadData();
   }, [user]);
 
   return (
@@ -61,6 +98,55 @@ export function MyReportsPage() {
         <FileText className="w-5 h-5 text-[#0F766E]" />
         <h1 className="text-base font-bold text-[#0F172A]">{t('myReports')}</h1>
       </div>
+
+      {/* Removal Request Status & Admin Feedback Notifications */}
+      {removalFeedback.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-slate-200 bg-[#F8FAFC] flex items-center gap-2">
+            <Bell className="w-4 h-4 text-[#0F766E]" />
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+              Removal Request Notifications
+            </h2>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {removalFeedback.map((fb) => (
+              <div key={fb.id} className="px-4 py-3 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-[#0F766E]">
+                      {fb.tracking_code || fb.report_id?.slice(0, 8) || 'Report'}
+                    </span>
+                    {fb.status === 'approved' ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-[#15803D]">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Removed by Admin
+                      </span>
+                    ) : fb.status === 'rejected' ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-100 text-red-700">
+                        <XCircle className="w-3 h-3" />
+                        Not Removed (Rejected)
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-800">
+                        <Clock className="w-3 h-3" />
+                        Pending Review
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-slate-600 mt-1">
+                    <strong>Your reason:</strong> {fb.reason}
+                  </div>
+                  {fb.admin_feedback && (
+                    <div className="text-xs text-[#0F172A] mt-0.5 font-medium">
+                      <strong>Admin feedback:</strong> {fb.admin_feedback}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {loading ? (
         <div className="text-center text-sm text-slate-500 py-8">Loading your reports...</div>
@@ -80,7 +166,9 @@ export function MyReportsPage() {
       ) : (
         <div className="space-y-2.5">
           {reports.map((rep) => {
-            const isRequested = requestedIds.includes(rep.id);
+            const isRequested =
+              requestedIds.includes(rep.id) ||
+              removalFeedback.some((fb) => fb.report_id === rep.id);
             return (
               <div
                 key={rep.id}
@@ -124,7 +212,7 @@ export function MyReportsPage() {
                   {isRequested ? (
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700">
                       <Clock className="w-3.5 h-3.5" />
-                      <span>Removal Requested (Pending Admin Review)</span>
+                      <span>Removal Requested (Check notifications above)</span>
                     </span>
                   ) : (
                     <button
@@ -148,7 +236,10 @@ export function MyReportsPage() {
           reportId={modalTarget.id}
           trackingCode={modalTarget.code}
           onClose={() => setModalTarget(null)}
-          onSubmitted={(id) => setRequestedIds((prev) => [...prev, id])}
+          onSubmitted={(id) => {
+            setRequestedIds((prev) => [...prev, id]);
+            loadData();
+          }}
         />
       )}
     </div>

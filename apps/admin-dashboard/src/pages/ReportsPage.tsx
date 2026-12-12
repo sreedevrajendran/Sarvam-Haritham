@@ -93,7 +93,16 @@ export function ReportsPage() {
     if (!window.confirm(`Approve removal & delete report ${req.report?.tracking_code || ''}?`)) {
       return;
     }
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && req.report_id) {
+      await supabase
+        .from('report_removal_requests')
+        .update({
+          status: 'approved',
+          admin_feedback: 'Report verified and removed by admin.',
+          reviewed_at: new Date().toISOString(),
+        })
+        .eq('id', req.id);
+
       const { error } = await supabase.from('waste_reports').delete().eq('id', req.report_id);
       if (error) return;
     }
@@ -105,7 +114,11 @@ export function ReportsPage() {
     if (isSupabaseConfigured) {
       await supabase
         .from('report_removal_requests')
-        .update({ status: 'rejected', reviewed_at: new Date().toISOString() })
+        .update({
+          status: 'rejected',
+          admin_feedback: 'Report was retained after admin review.',
+          reviewed_at: new Date().toISOString(),
+        })
         .eq('id', req.id);
     }
     setRemovalRequests((prev) => prev.filter((item) => item.id !== req.id));
@@ -158,7 +171,7 @@ export function ReportsPage() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-[#0F766E]">
-                        {req.report?.tracking_code || req.report_id.slice(0, 8)}
+                        {req.report?.tracking_code || req.tracking_code || req.report_id?.slice(0, 8) || 'Report'}
                       </span>
                       <span className="text-xs font-semibold text-[#0F172A]">
                         by {req.reporter_name || 'Citizen'}

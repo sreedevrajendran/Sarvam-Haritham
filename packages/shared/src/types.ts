@@ -129,12 +129,15 @@ export interface AuthorityNotification {
 
 export interface ReportRemovalRequest {
   id: string;
-  report_id: string;
+  report_id: string | null;
+  tracking_code?: string | null;
   reporter_user_id: string | null;
   reporter_name: string | null;
   reporter_email: string | null;
   reason: string;
   status: RemovalRequestStatus;
+  admin_feedback?: string | null;
+  user_seen?: boolean;
   reviewed_by: string | null;
   reviewed_at: string | null;
   created_at: string;

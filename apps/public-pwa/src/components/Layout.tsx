@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {
   Home,
@@ -14,13 +14,40 @@ import {
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { useLocationContext } from '../lib/location';
+import { supabase, isSupabaseConfigured, getSavedRemovalRequestIds } from '../lib/supabase';
 import { usePresenceAndTelemetry } from '../hooks/usePresenceAndTelemetry';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { lang, setLang, t } = useLanguage();
   const { user, userName } = useAuth();
   const { location, openLocationModal } = useLocationContext();
+  const [notifCount, setNotifCount] = useState(0);
   usePresenceAndTelemetry();
+
+  useEffect(() => {
+    async function checkFeedback() {
+      if (!isSupabaseConfigured) return;
+      const reqIds = getSavedRemovalRequestIds();
+      if (!user && reqIds.length === 0) return;
+
+      let q = supabase
+        .from('report_removal_requests')
+        .select('id', { count: 'exact', head: true })
+        .in('status', ['approved', 'rejected']);
+
+      if (user && reqIds.length > 0) {
+        q = q.or(`reporter_user_id.eq.${user.id},id.in.(${reqIds.join(',')})`);
+      } else if (user) {
+        q = q.eq('reporter_user_id', user.id);
+      } else {
+        q = q.in('id', reqIds);
+      }
+
+      const { count } = await q;
+      setNotifCount(count ?? 0);
+    }
+    checkFeedback();
+  }, [user]);
 
   const mobileNavItems = [
     { to: '/', label: t('navHome'), icon: Home },
@@ -94,6 +121,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
+                  {item.to === '/my-reports' && notifCount > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[#0F766E] text-white">
+                      {notifCount}
+                    </span>
+                  )}
                 </NavLink>
               );
             })}
@@ -191,7 +223,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     {isActive && (
                       <span className="absolute top-0 inset-x-3 h-0.5 bg-[#0F766E] rounded-b" />
                     )}
-                    <Icon className="w-5 h-5" />
+                    <div className="relative">
+                      <Icon className="w-5 h-5" />
+                      {item.to === '/my-reports' && notifCount > 0 && (
+                        <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#0F766E]" />
+                      )}
+                    </div>
                     <span className="truncate max-w-[68px]">{item.label}</span>
                   </>
                 )}

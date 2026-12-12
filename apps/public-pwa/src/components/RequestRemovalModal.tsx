@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Trash2, X, AlertCircle } from 'lucide-react';
-import { supabase, isSupabaseConfigured, markRemovalRequestedLocally } from '../lib/supabase';
+import {
+  supabase,
+  isSupabaseConfigured,
+  markRemovalRequestedLocally,
+  saveRemovalRequestIdLocally,
+} from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
 
@@ -43,8 +48,11 @@ export function RequestRemovalModal({
 
     try {
       if (isSupabaseConfigured) {
+        const reqId = crypto.randomUUID();
         const { error: insErr } = await supabase.from('report_removal_requests').insert({
+          id: reqId,
           report_id: reportId,
+          tracking_code: trackingCode,
           reporter_user_id: user?.id ?? null,
           reporter_name: userName,
           reporter_email: userEmail,
@@ -52,6 +60,7 @@ export function RequestRemovalModal({
           status: 'pending',
         });
         if (insErr) throw insErr;
+        saveRemovalRequestIdLocally(reqId);
       }
 
       markRemovalRequestedLocally(reportId);
