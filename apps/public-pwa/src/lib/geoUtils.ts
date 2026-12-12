@@ -1,4 +1,4 @@
-import { CHENGANNUR_LOCAL_BODIES, type StaticLocalBody } from '@kerala-civic/shared';
+import { LIVE_LOCAL_BODIES, type StaticLocalBody } from '@kerala-civic/shared';
 
 export interface ReverseGeoResult {
   displayName: string;
@@ -18,13 +18,13 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function findNearestChengannurLocalBody(lat: number, lng: number): {
+export function findNearestLiveLocalBody(lat: number, lng: number): {
   localBody: StaticLocalBody;
   distanceKm: number;
 } {
-  let best = CHENGANNUR_LOCAL_BODIES[0];
+  let best = LIVE_LOCAL_BODIES[0];
   let bestDist = Infinity;
-  for (const lb of CHENGANNUR_LOCAL_BODIES) {
+  for (const lb of LIVE_LOCAL_BODIES) {
     const d = haversineKm(lat, lng, lb.lat, lb.lng);
     if (d < bestDist) {
       bestDist = d;
@@ -35,7 +35,7 @@ export function findNearestChengannurLocalBody(lat: number, lng: number): {
 }
 
 export async function reverseGeocodeNominatim(lat: number, lng: number): Promise<ReverseGeoResult> {
-  const { localBody: nearest, distanceKm } = findNearestChengannurLocalBody(lat, lng);
+  const { localBody: nearest, distanceKm } = findNearestLiveLocalBody(lat, lng);
   const isWithinLiveZone = distanceKm <= 20;
   try {
     const res = await fetch(
@@ -59,7 +59,7 @@ export async function reverseGeocodeNominatim(lat: number, lng: number): Promise
     ).toLowerCase();
 
     const matched =
-      CHENGANNUR_LOCAL_BODIES.find((lb) =>
+      LIVE_LOCAL_BODIES.find((lb) =>
         rawPlace.includes(lb.name.replace(' Grama Panchayat', '').replace(' Municipality', '').toLowerCase())
       ) || nearest;
 
@@ -75,7 +75,7 @@ export async function reverseGeocodeNominatim(lat: number, lng: number): Promise
   } catch {
     return {
       displayName: isWithinLiveZone
-        ? `Near ${nearest.name}, Chengannur Taluk (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+        ? `Near ${nearest.name}, Alappuzha (${lat.toFixed(5)}, ${lng.toFixed(5)})`
         : `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
       matchedLocalBodySlug: nearest.slug,
       matchedLocalBodyName: isWithinLiveZone ? nearest.name : 'Outside Live Zone',

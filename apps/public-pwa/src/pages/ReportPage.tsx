@@ -15,7 +15,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import {
-  CHENGANNUR_LOCAL_BODIES,
+  LIVE_LOCAL_BODIES,
   LSGD_WHATSAPP_DISPLAY,
   LSGD_WHATSAPP_NUMBER,
   detectSubAreaCode,
@@ -64,11 +64,11 @@ export function ReportPage() {
   );
   const [addressText, setAddressText] = useState<string>(savedLocation?.addressText || '');
   const [localBodySlug, setLocalBodySlug] = useState<string>(
-    savedLocation?.localBodySlug || CHENGANNUR_LOCAL_BODIES[0].slug
+    savedLocation?.localBodySlug || LIVE_LOCAL_BODIES[0].slug
   );
   const [areaCode, setAreaCode] = useState<string>(() =>
     detectSubAreaCode(
-      savedLocation?.localBodySlug || CHENGANNUR_LOCAL_BODIES[0].slug,
+      savedLocation?.localBodySlug || LIVE_LOCAL_BODIES[0].slug,
       savedLocation?.addressText
     )
   );
@@ -621,7 +621,7 @@ export function ReportPage() {
                   }}
                   className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"
                 >
-                  {CHENGANNUR_LOCAL_BODIES.map((lb) => (
+                  {LIVE_LOCAL_BODIES.map((lb) => (
                     <option key={lb.slug} value={lb.slug}>
                       {lang === 'ml' ? lb.name_ml : lb.name}
                     </option>

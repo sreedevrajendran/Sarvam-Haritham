@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { MapPin, Crosshair, X, Search, Check, AlertCircle } from 'lucide-react';
-import { CHENGANNUR_LOCAL_BODIES } from '@kerala-civic/shared';
+import { LIVE_LOCAL_BODIES } from '@kerala-civic/shared';
 import { reverseGeocodeNominatim } from './geoUtils';
 import { useLanguage } from './i18n';
 
@@ -71,8 +71,8 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       const lng = pos.coords.longitude;
       const geo = await reverseGeocodeNominatim(lat, lng);
       const matched =
-        CHENGANNUR_LOCAL_BODIES.find((lb) => lb.slug === geo.matchedLocalBodySlug) ||
-        CHENGANNUR_LOCAL_BODIES[0];
+        LIVE_LOCAL_BODIES.find((lb) => lb.slug === geo.matchedLocalBodySlug) ||
+        LIVE_LOCAL_BODIES[0];
 
       const nextLoc: SavedLocation = {
         localBodySlug: matched.slug,
@@ -101,7 +101,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
   };
 
   const selectLocalBody = (slug: string) => {
-    const lb = CHENGANNUR_LOCAL_BODIES.find((item) => item.slug === slug);
+    const lb = LIVE_LOCAL_BODIES.find((item) => item.slug === slug);
     if (!lb) return;
     persistLocation({
       localBodySlug: lb.slug,
@@ -156,7 +156,7 @@ function LocationPickerModal() {
   } = useLocationContext();
   const [query, setQuery] = useState('');
 
-  const filtered = CHENGANNUR_LOCAL_BODIES.filter((lb) => {
+  const filtered = LIVE_LOCAL_BODIES.filter((lb) => {
     if (!query.trim()) return true;
     const q = query.toLowerCase();
     return lb.name.toLowerCase().includes(q) || lb.name_ml.includes(query);
@@ -177,7 +177,7 @@ function LocationPickerModal() {
             <h2 className="text-sm font-bold text-[#0F172A]">
               {lang === 'ml' ? 'നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞെടുക്കുക' : 'Select Your Location'}
             </h2>
-            <p className="text-[11px] text-slate-500">Chengannur Taluk, Alappuzha</p>
+            <p className="text-[11px] text-slate-500">Chengannur & Karthikappally Taluks, Alappuzha</p>
           </div>
           <button
             type="button"

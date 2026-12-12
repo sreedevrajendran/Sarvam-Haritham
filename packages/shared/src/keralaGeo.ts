@@ -38,6 +38,32 @@ export const CHENGANNUR_LOCAL_BODIES: StaticLocalBody[] = [
   { name: 'Venmony Grama Panchayat', name_ml: 'വെണ്മണി ഗ്രാമപഞ്ചായത്ത്', slug: 'venmony-gp', type: 'grama_panchayat', lat: 9.2564, lng: 76.6392 },
 ];
 
+export const KARTHIKAPPALLY_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Haripad Municipality', name_ml: 'ഹരിപ്പാട് നഗരസഭ', slug: 'haripad-municipality', type: 'municipality', lat: 9.2804, lng: 76.4622 },
+  { name: 'Kayamkulam Municipality', name_ml: 'കായംകുളം നഗരസഭ', slug: 'kayamkulam-municipality', type: 'municipality', lat: 9.1748, lng: 76.5015 },
+  { name: 'Arattupuzha Grama Panchayat', name_ml: 'ആറാട്ടുപുഴ ഗ്രാമപഞ്ചായത്ത്', slug: 'arattupuzha-gp', type: 'grama_panchayat', lat: 9.1892, lng: 76.4021 },
+  { name: 'Cheppad Grama Panchayat', name_ml: 'ചേപ്പാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'cheppad-gp', type: 'grama_panchayat', lat: 9.2392, lng: 76.4671 },
+  { name: 'Cheruthana Grama Panchayat', name_ml: 'ചെറുതന ഗ്രാമപഞ്ചായത്ത്', slug: 'cheruthana-gp', type: 'grama_panchayat', lat: 9.3095, lng: 76.4678 },
+  { name: 'Chingoli Grama Panchayat', name_ml: 'ചിങ്ങോലി ഗ്രാമപഞ്ചായത്ത്', slug: 'chingoli-gp', type: 'grama_panchayat', lat: 9.2225, lng: 76.4539 },
+  { name: 'Devikulangara Grama Panchayat', name_ml: 'ദേവികുളങ്ങര ഗ്രാമപഞ്ചായത്ത്', slug: 'devikulangara-gp', type: 'grama_panchayat', lat: 9.1462, lng: 76.4841 },
+  { name: 'Kandalloor Grama Panchayat', name_ml: 'കണ്ടല്ലൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kandalloor-gp', type: 'grama_panchayat', lat: 9.1931, lng: 76.4492 },
+  { name: 'Karthikappally Grama Panchayat', name_ml: 'കാർത്തികപ്പള്ളി ഗ്രാമപഞ്ചായത്ത്', slug: 'karthikappally-gp', type: 'grama_panchayat', lat: 9.2571, lng: 76.4525 },
+  { name: 'Karuvatta Grama Panchayat', name_ml: 'കരുവാറ്റ ഗ്രാമപഞ്ചായത്ത്', slug: 'karuvatta-gp', type: 'grama_panchayat', lat: 9.3075, lng: 76.4375 },
+  { name: 'Keerikkad Grama Panchayat', name_ml: 'കീരിക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'keerikkad-gp', type: 'grama_panchayat', lat: 9.2055, lng: 76.4658 },
+  { name: 'Krishnapuram Grama Panchayat', name_ml: 'കൃഷ്ണപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'krishnapuram-gp', type: 'grama_panchayat', lat: 9.1422, lng: 76.5192 },
+  { name: 'Kumarapuram Grama Panchayat', name_ml: 'കുമാരപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'kumarapuram-gp', type: 'grama_panchayat', lat: 9.2614, lng: 76.4322 },
+  { name: 'Muthukulam Grama Panchayat', name_ml: 'മുതുകുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'muthukulam-gp', type: 'grama_panchayat', lat: 9.2188, lng: 76.4347 },
+  { name: 'Pallipad Grama Panchayat', name_ml: 'പള്ളിപ്പാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'pallipad-gp', type: 'grama_panchayat', lat: 9.2932, lng: 76.4892 },
+  { name: 'Pathiyoor Grama Panchayat', name_ml: 'പത്തിയൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'pathiyoor-gp', type: 'grama_panchayat', lat: 9.2041, lng: 76.4945 },
+  { name: 'Thrikkunnapuzha Grama Panchayat', name_ml: 'തൃക്കുന്നപ്പുഴ ഗ്രാമപഞ്ചായത്ത്', slug: 'thrikkunnapuzha-gp', type: 'grama_panchayat', lat: 9.2535, lng: 76.4045 },
+  { name: 'Veeyapuram Grama Panchayat', name_ml: 'വീയപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'veeyapuram-gp', type: 'grama_panchayat', lat: 9.3214, lng: 76.4912 },
+];
+
+export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
+  ...CHENGANNUR_LOCAL_BODIES,
+  ...KARTHIKAPPALLY_LOCAL_BODIES,
+];
+
 export const KERALA_DISTRICTS: StaticDistrict[] = [
   {
     name: 'Thiruvananthapuram',
@@ -96,7 +122,13 @@ export const KERALA_DISTRICTS: StaticDistrict[] = [
       },
       { name: 'Ambalappuzha', name_ml: 'അമ്പലപ്പുഴ', slug: 'ambalappuzha', is_live: false },
       { name: 'Cherthala', name_ml: 'ചേർത്തല', slug: 'cherthala', is_live: false },
-      { name: 'Karthikappally', name_ml: 'കാർത്തികപ്പള്ളി', slug: 'karthikappally', is_live: false },
+      {
+        name: 'Karthikappally',
+        name_ml: 'കാർത്തികപ്പള്ളി',
+        slug: 'karthikappally',
+        is_live: true,
+        local_bodies: KARTHIKAPPALLY_LOCAL_BODIES,
+      },
       { name: 'Kuttanad', name_ml: 'കുട്ടനാട്', slug: 'kuttanad', is_live: false },
       { name: 'Mavelikkara', name_ml: 'മാവേലിക്കര', slug: 'mavelikkara', is_live: false },
     ],

@@ -929,6 +929,193 @@ export const AREA_CODE_REGISTRY: LocalBodyCodeConfig[] = [
       { code: 'CRK', name: 'Cherickal', name_ml: 'ചെരിക്കൽ' },
     ],
   },
+  // Karthikappally Taluk (18 Live Local Bodies)
+  {
+    slug: 'haripad-municipality',
+    localBodyName: 'Haripad Municipality',
+    localBodyNameMl: 'ഹരിപ്പാട് നഗരസഭ',
+    localBodyCode: 'HPD',
+    areas: [
+      { code: 'HPD', name: 'Haripad Town', name_ml: 'ഹരിപ്പാട് ടൗൺ' },
+      { code: 'NDK', name: 'Nangiarkulangara', name_ml: 'നങ്ങ്യാർകുളങ്ങര' },
+      { code: 'DND', name: 'Danapadi', name_ml: 'ദാനപ്പടി' },
+      { code: 'PYD', name: 'Payipad', name_ml: 'പായിപ്പാട്' },
+    ],
+  },
+  {
+    slug: 'kayamkulam-municipality',
+    localBodyName: 'Kayamkulam Municipality',
+    localBodyNameMl: 'കായംകുളം നഗരസഭ',
+    localBodyCode: 'KYM',
+    areas: [
+      { code: 'KYM', name: 'Kayamkulam Town', name_ml: 'കായംകുളം ടൗൺ' },
+      { code: 'ONK', name: 'Oachira / NH66', name_ml: 'ഓച്ചിറ / NH66' },
+      { code: 'PRG', name: 'Pullukulangara', name_ml: 'പുല്ലുകുളങ്ങര' },
+      { code: 'KRM', name: 'Kareelakulangara', name_ml: 'കരീലക്കുളങ്ങര' },
+    ],
+  },
+  {
+    slug: 'arattupuzha-gp',
+    localBodyName: 'Arattupuzha Grama Panchayat',
+    localBodyNameMl: 'ആറാട്ടുപുഴ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'ARP',
+    areas: [
+      { code: 'ARP', name: 'Arattupuzha Center', name_ml: 'ആറാട്ടുപുഴ സെന്റർ' },
+      { code: 'VLY', name: 'Valiyazheekkal', name_ml: 'വലിയഴീക്കൽ' },
+      { code: 'PRK', name: 'Perumpally', name_ml: 'പെരുമ്പള്ളി' },
+    ],
+  },
+  {
+    slug: 'cheppad-gp',
+    localBodyName: 'Cheppad Grama Panchayat',
+    localBodyNameMl: 'ചേപ്പാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CPD',
+    areas: [
+      { code: 'CPD', name: 'Cheppad Center', name_ml: 'ചേപ്പാട് സെന്റർ' },
+      { code: 'EVR', name: 'Evoor', name_ml: 'ഏവൂർ' },
+      { code: 'KND', name: 'Kanichanalloor', name_ml: 'കണിച്ചനല്ലൂർ' },
+    ],
+  },
+  {
+    slug: 'cheruthana-gp',
+    localBodyName: 'Cheruthana Grama Panchayat',
+    localBodyNameMl: 'ചെറുതന ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CRT',
+    areas: [
+      { code: 'CRT', name: 'Cheruthana Center', name_ml: 'ചെറുതന സെന്റർ' },
+      { code: 'AYP', name: 'Ayaparambu', name_ml: 'ആയാപറമ്പ്' },
+    ],
+  },
+  {
+    slug: 'chingoli-gp',
+    localBodyName: 'Chingoli Grama Panchayat',
+    localBodyNameMl: 'ചിങ്ങോലി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CNG',
+    areas: [
+      { code: 'CNG', name: 'Chingoli Center', name_ml: 'ചിങ്ങോലി സെന്റർ' },
+      { code: 'KRT', name: 'Karthikappally Jn', name_ml: 'കാർത്തികപ്പള്ളി ജംഗ്ഷൻ' },
+    ],
+  },
+  {
+    slug: 'devikulangara-gp',
+    localBodyName: 'Devikulangara Grama Panchayat',
+    localBodyNameMl: 'ദേവികുളങ്ങര ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'DVK',
+    areas: [
+      { code: 'DVK', name: 'Devikulangara Center', name_ml: 'ദേവികുളങ്ങര സെന്റർ' },
+      { code: 'PTG', name: 'Puthuppally', name_ml: 'പുതുപ്പള്ളി' },
+    ],
+  },
+  {
+    slug: 'kandalloor-gp',
+    localBodyName: 'Kandalloor Grama Panchayat',
+    localBodyNameMl: 'കണ്ടല്ലൂർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KDL',
+    areas: [
+      { code: 'KDL', name: 'Kandalloor Center', name_ml: 'കണ്ടല്ലൂർ സെന്റർ' },
+      { code: 'PTK', name: 'Puthiyavila', name_ml: 'പുതിയവിള' },
+    ],
+  },
+  {
+    slug: 'karthikappally-gp',
+    localBodyName: 'Karthikappally Grama Panchayat',
+    localBodyNameMl: 'കാർത്തികപ്പള്ളി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KRG',
+    areas: [
+      { code: 'KRG', name: 'Karthikappally Center', name_ml: 'കാർത്തികപ്പള്ളി സെന്റർ' },
+      { code: 'MLC', name: 'Mahadevikad', name_ml: 'മഹാദേവികാട്' },
+    ],
+  },
+  {
+    slug: 'karuvatta-gp',
+    localBodyName: 'Karuvatta Grama Panchayat',
+    localBodyNameMl: 'കരുവാറ്റ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KRV',
+    areas: [
+      { code: 'KRV', name: 'Karuvatta Center', name_ml: 'കരുവാറ്റ സെന്റർ' },
+      { code: 'KRD', name: 'Karuvatta North', name_ml: 'കരുവാറ്റ നോർത്ത്' },
+    ],
+  },
+  {
+    slug: 'keerikkad-gp',
+    localBodyName: 'Keerikkad Grama Panchayat',
+    localBodyNameMl: 'കീരിക്കാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KRK',
+    areas: [
+      { code: 'KRK', name: 'Keerikkad Center', name_ml: 'കീരിക്കാട് സെന്റർ' },
+      { code: 'KML', name: 'Kallumala', name_ml: 'കല്ലുമല' },
+    ],
+  },
+  {
+    slug: 'krishnapuram-gp',
+    localBodyName: 'Krishnapuram Grama Panchayat',
+    localBodyNameMl: 'കൃഷ്ണപുരം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KSP',
+    areas: [
+      { code: 'KSP', name: 'Krishnapuram Center', name_ml: 'കൃഷ്ണപുരം സെന്റർ' },
+      { code: 'KPK', name: 'Kappil East', name_ml: 'കാപ്പിൽ ഈസ്റ്റ്' },
+    ],
+  },
+  {
+    slug: 'kumarapuram-gp',
+    localBodyName: 'Kumarapuram Grama Panchayat',
+    localBodyNameMl: 'കുമാരപുരം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KMP',
+    areas: [
+      { code: 'KMP', name: 'Kumarapuram Center', name_ml: 'കുമാരപുരം സെന്റർ' },
+      { code: 'ERL', name: 'Eramallikkara', name_ml: 'എരമല്ലിക്കര' },
+    ],
+  },
+  {
+    slug: 'muthukulam-gp',
+    localBodyName: 'Muthukulam Grama Panchayat',
+    localBodyNameMl: 'മുതുകുളം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'MTK',
+    areas: [
+      { code: 'MTK', name: 'Muthukulam Center', name_ml: 'മുതുകുളം സെന്റർ' },
+      { code: 'MTH', name: 'Muthukulam South', name_ml: 'മുതുകുളം സൗത്ത്' },
+    ],
+  },
+  {
+    slug: 'pallipad-gp',
+    localBodyName: 'Pallipad Grama Panchayat',
+    localBodyNameMl: 'പള്ളിപ്പാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PLP',
+    areas: [
+      { code: 'PLP', name: 'Pallipad Center', name_ml: 'പള്ളിപ്പാട് സെന്റർ' },
+      { code: 'NDK', name: 'Neendoor', name_ml: 'നീണ്ടൂർ' },
+    ],
+  },
+  {
+    slug: 'pathiyoor-gp',
+    localBodyName: 'Pathiyoor Grama Panchayat',
+    localBodyNameMl: 'പത്തിയൂർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PTY',
+    areas: [
+      { code: 'PTY', name: 'Pathiyoor Center', name_ml: 'പത്തിയൂർ സെന്റർ' },
+      { code: 'KRD', name: 'Kareelakulangara', name_ml: 'കരീലക്കുളങ്ങര' },
+    ],
+  },
+  {
+    slug: 'thrikkunnapuzha-gp',
+    localBodyName: 'Thrikkunnapuzha Grama Panchayat',
+    localBodyNameMl: 'തൃക്കുന്നപ്പുഴ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TKP',
+    areas: [
+      { code: 'TKP', name: 'Thrikkunnapuzha Center', name_ml: 'തൃക്കുന്നപ്പുഴ സെന്റർ' },
+      { code: 'PRN', name: 'Pallana', name_ml: 'പല്ലന' },
+    ],
+  },
+  {
+    slug: 'veeyapuram-gp',
+    localBodyName: 'Veeyapuram Grama Panchayat',
+    localBodyNameMl: 'വീയപുരം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'VYP',
+    areas: [
+      { code: 'VYP', name: 'Veeyapuram Center', name_ml: 'വീയപുരം സെന്റർ' },
+      { code: 'MLV', name: 'Melpadom', name_ml: 'മേൽപാടം' },
+    ],
+  },
 ];
 
 export function getLocalBodyCodeConfig(slug: string): LocalBodyCodeConfig {
