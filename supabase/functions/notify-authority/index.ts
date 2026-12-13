@@ -302,11 +302,8 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    return jsonResponse({ status: 'processed', results });
-  } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : 'Failed to notify authority' },
-      500
-    );
+    return jsonResponse({ status: 'processed', results }, 200, req);
+  } catch {
+    return jsonResponse({ error: 'Failed to notify authority' }, 500, req);
   }
 });

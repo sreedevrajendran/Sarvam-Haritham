@@ -22,6 +22,8 @@ import {
   formatTrackingCode,
   getLocalBodyCodeConfig,
   parseTrackingCodeSequence,
+  reportSubmissionSchema,
+  toSafeErrorMessage,
   type ReportSeverity,
 } from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured, getOrCreateSessionId, saveReportIdLocally } from '../lib/supabase';
@@ -287,7 +289,20 @@ export function ReportPage() {
     }
 
     if (!isSupabaseConfigured) {
-      setErrorMsg('Supabase environment variables are not configured.');
+      setErrorMsg('Service is currently unavailable. Please try again later.');
+      return;
+    }
+
+    const parsed = reportSubmissionSchema.safeParse({
+      lat: coords.lat,
+      lng: coords.lng,
+      category,
+      severity,
+      description,
+      addressText,
+    });
+    if (!parsed.success) {
+      setErrorMsg(parsed.error.issues[0]?.message || 'Invalid report details.');
       return;
     }
 
@@ -386,11 +401,7 @@ export function ReportPage() {
       setSubmittedCode(finalCode);
       setSubmittedId(inserted.id);
     } catch (err) {
-      const msg =
-        err && typeof err === 'object' && 'message' in err
-          ? String((err as { message: unknown }).message)
-          : 'Submission failed';
-      setErrorMsg(msg);
+      setErrorMsg(toSafeErrorMessage(err, 'Submission failed. Please try again.'));
     } finally {
       setSubmitting(false);
     }

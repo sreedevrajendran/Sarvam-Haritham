@@ -53,15 +53,19 @@ Deno.serve(async (req: Request) => {
     const signature = await signPayload(payloadB64, secret);
     const token = `${payloadB64}.${signature}`;
 
-    return jsonResponse({
-      token,
-      jti,
-      iat,
-      exp,
-      expires_in: 90,
-      ist_string,
-    });
-  } catch (err) {
-    return jsonResponse({ error: err instanceof Error ? err.message : 'Failed to issue time token' }, 500);
+    return jsonResponse(
+      {
+        token,
+        jti,
+        iat,
+        exp,
+        expires_in: 90,
+        ist_string,
+      },
+      200,
+      req
+    );
+  } catch {
+    return jsonResponse({ error: 'Failed to issue time token' }, 500, req);
   }
 });

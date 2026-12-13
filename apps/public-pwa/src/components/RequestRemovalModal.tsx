@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trash2, X, AlertCircle } from 'lucide-react';
+import { removalRequestSchema, toSafeErrorMessage } from '@kerala-civic/shared';
 import {
   supabase,
   isSupabaseConfigured,
@@ -37,11 +38,12 @@ export function RequestRemovalModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = reason.trim();
-    if (trimmed.length < 3) {
-      setError('Please enter a brief reason (at least 3 characters).');
+    const parsed = removalRequestSchema.safeParse({ reportId, reason });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message || 'Please enter a valid reason.');
       return;
     }
+    const trimmed = parsed.data.reason;
 
     setSubmitting(true);
     setError(null);
@@ -75,11 +77,7 @@ export function RequestRemovalModal({
       onSubmitted(reportId);
       onClose();
     } catch (err) {
-      const msg =
-        err && typeof err === 'object' && 'message' in err
-          ? String((err as { message: unknown }).message)
-          : 'Failed to submit removal request';
-      setError(msg);
+      setError(toSafeErrorMessage(err, 'Failed to submit removal request. Please try again.'));
     } finally {
       setSubmitting(false);
     }

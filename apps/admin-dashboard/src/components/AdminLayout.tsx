@@ -25,9 +25,10 @@ export function AdminGuard() {
         return;
       }
 
-      const { data: sessionData } = await supabase.auth.getSession();
-      const user = sessionData.session?.user;
-      if (!user?.email) {
+      // Verify JWT server-side via getUser() rather than trusting cached session alone
+      const { data: userData, error: authErr } = await supabase.auth.getUser();
+      const user = userData.user;
+      if (authErr || !user?.email) {
         setAuthorized(false);
         setChecking(false);
         return;
