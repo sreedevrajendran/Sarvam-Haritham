@@ -200,7 +200,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-10">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-10">
         {children}
       </main>
 
@@ -212,46 +212,41 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Mobile-First Bottom Navigation */}
-      <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200"
-        aria-label="Primary Bottom Navigation"
-      >
-        <div className="grid grid-cols-5 h-16">
-          {mobileNavItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition ${
-                    isActive
-                      ? 'text-[#0F766E] font-semibold'
-                      : 'text-slate-500 hover:text-[#0F172A]'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {isActive && (
-                      <span className="absolute top-0 inset-x-3 h-0.5 bg-[#0F766E] rounded-b" />
+      {/* Mobile-First Floating Liquid Glass Pill Bottom Navigation */}
+      <div className="md:hidden fixed bottom-3 inset-x-3 z-30 pb-[env(safe-area-inset-bottom)] pointer-events-none">
+        <nav
+          className="pointer-events-auto mx-auto max-w-md rounded-full bg-white/70 backdrop-blur-xl backdrop-saturate-150 border border-white/80 ring-1 ring-slate-900/5 shadow-[0_10px_30px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] p-1.5"
+          aria-label="Primary Bottom Navigation"
+        >
+          <div className="grid grid-cols-5 items-center gap-0.5">
+            {mobileNavItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `relative flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-full text-[10px] font-medium transition-all duration-200 ${
+                      isActive
+                        ? 'bg-[#0F766E]/12 text-[#0F766E] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
+                        : 'text-slate-600 hover:text-[#0F172A] active:scale-95'
+                    }`
+                  }
+                >
+                  <div className="relative">
+                    <Icon className="w-5 h-5" />
+                    {item.to === '/my-reports' && notifCount > 0 && (
+                      <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#0F766E]" />
                     )}
-                    <div className="relative">
-                      <Icon className="w-5 h-5" />
-                      {item.to === '/my-reports' && notifCount > 0 && (
-                        <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#0F766E]" />
-                      )}
-                    </div>
-                    <span className="truncate max-w-[68px]">{item.label}</span>
-                  </>
-                )}
-              </NavLink>
-            );
-          })}
-        </div>
-      </nav>
+                  </div>
+                  <span className="truncate max-w-[60px] leading-tight">{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }
