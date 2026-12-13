@@ -9,6 +9,7 @@ import {
   UserCheck,
   LogOut,
   Globe2,
+  Lock,
 } from 'lucide-react';
 import { LSGD_WHATSAPP_DISPLAY, LSGD_WHATSAPP_NUMBER } from '@kerala-civic/shared';
 import { useLanguage } from '../lib/i18n';
@@ -145,14 +146,53 @@ export function SettingsPage() {
         </p>
       </div>
 
+      <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+        <div className="flex items-center gap-2">
+          <Lock className="w-5 h-5 text-[#0F766E]" />
+          <h2 className="text-sm font-bold text-[#0F172A]">
+            {lang === 'ml' ? 'ഡാറ്റ സുരക്ഷയും സ്വകാര്യതയും' : 'How Your Data Is Handled'}
+          </h2>
+        </div>
+        <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+          <li>
+            <strong>{lang === 'ml' ? 'അക്കൗണ്ട് വിവരങ്ങൾ:' : 'Account & Identity:'}</strong>{' '}
+            {lang === 'ml'
+              ? 'Google സൈൻ-ഇൻ വഴി ലഭിക്കുന്ന പേരും ഇമെയിലും നിങ്ങളുടെ റിപ്പോർട്ടുകളും നോട്ടിഫിക്കേഷനുകളും തിരിച്ചറിയാൻ മാത്രമാണ് ഉപയോഗിക്കുന്നത്. പൊതുവായ മാപ്പിൽ നിങ്ങളുടെ ഇമെയിൽ പ്രദർശിപ്പിക്കില്ല.'
+              : 'Your Google name and email are used only to link your submitted reports, removal requests, and early-access alerts. Your email is never shown publicly.'}
+          </li>
+          <li>
+            <strong>{lang === 'ml' ? 'ക്യാമറയും ലൊക്കേഷനും:' : 'Camera & GPS:'}</strong>{' '}
+            {lang === 'ml'
+              ? 'ഗാലറി അപ്‌ലോഡുകൾ അനുവദിക്കില്ല; ഫോട്ടോയിലെ EXIF വിവരങ്ങൾ നീക്കം ചെയ്ത് മാലിന്യം കിടക്കുന്ന സ്ഥലത്തിന്റെ GPS ഉം സമയവും മാത്രമാണ് രേഖപ്പെടുത്തുന്നത്.'
+              : 'Gallery uploads are disabled. EXIF metadata is stripped and only the dump site GPS coordinates and verified IST timestamp are stored.'}
+          </li>
+          <li>
+            <strong>{lang === 'ml' ? '7 ദിവസത്തെ ഓട്ടോ-ക്ലീനപ്പ്:' : '7-Day Retention After Cleanup:'}</strong>{' '}
+            {lang === 'ml'
+              ? 'വൃത്തിയാക്കിയ റിപ്പോർട്ടുകളുടെ ഫോട്ടോകൾ 7 ദിവസത്തിന് ശേഷം സ്വയമേവ നീക്കം ചെയ്യപ്പെടും; സ്ഥലവും തീയതിയും എണ്ണവും മാത്രമാണ് സൂക്ഷിക്കുക.'
+              : 'Cleared reports and photos are automatically removed 7 days after cleanup, retaining only the location, reported date/time, and cleared count.'}
+          </li>
+          <li>
+            <strong>{lang === 'ml' ? 'അധികാരികളും സൈൻ-ഔട്ടും:' : 'Authority Sharing & Sign-Out:'}</strong>{' '}
+            {lang === 'ml'
+              ? 'റിപ്പോർട്ട് വിവരങ്ങൾ ബന്ധപ്പെട്ട തദ്ദേശ സ്വയംഭരണ സ്ഥാപനത്തിന് കൈമാറും. സൈൻ ഔട്ട് ചെയ്യുമ്പോൾ ഈ ഉപകരണത്തിലെ ലോക്കൽ ഡാറ്റ പൂർണ്ണമായി മായ്ക്കപ്പെടും.'
+              : 'Verified dump evidence is shared with the relevant local body authority. Signing out clears your local report and notification state from this device.'}
+          </li>
+        </ul>
+      </div>
+
       <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-2">
         <div className="flex items-center gap-2">
           <Smartphone className="w-5 h-5 text-[#0F766E]" />
           <h2 className="text-sm font-bold text-[#0F172A]">Active Coverage</h2>
         </div>
         <p className="text-xs text-slate-600">
-          Currently active for <strong>Chengannur Taluk, Alappuzha District</strong> (Chengannur
-          Municipality + 11 Grama Panchayats).
+          Currently active across <strong>Alappuzha, Pathanamthitta, and Idukki Districts</strong>.
+          Other Kerala districts can be requested in{' '}
+          <Link to="/regions" className="text-[#0F766E] font-semibold hover:underline">
+            Kerala Districts &amp; Taluks
+          </Link>
+          .
         </p>
       </div>
     </div>
