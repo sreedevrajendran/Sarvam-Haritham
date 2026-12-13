@@ -471,7 +471,7 @@ export function ReportPage() {
           <p className="text-xs text-slate-600 mt-1">
             Detected location: <strong>{savedLocation.localBodyName}</strong>
             {savedLocation.detectedDistrictName ? ` (${savedLocation.detectedDistrictName})` : ''}.
-            Currently live across <strong>Alappuzha & Pathanamthitta Districts</strong>.
+            Currently live across <strong>Alappuzha, Pathanamthitta & Idukki Districts</strong>.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 justify-center">

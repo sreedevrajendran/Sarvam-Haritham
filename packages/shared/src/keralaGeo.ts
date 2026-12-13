@@ -196,6 +196,75 @@ export const THIRUVALLA_LOCAL_BODIES: StaticLocalBody[] = [
   { name: 'Thottappuzhassery Grama Panchayat', name_ml: 'തോട്ടപ്പുഴശ്ശേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'thottappuzhassery-gp', type: 'grama_panchayat', lat: 9.3565, lng: 76.6885 },
 ];
 
+export const DEVIKULAM_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Munnar Grama Panchayat', name_ml: 'മൂന്നാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'munnar-gp', type: 'grama_panchayat', lat: 10.0889, lng: 77.0595 },
+  { name: 'Adimali Grama Panchayat', name_ml: 'അടിമാലി ഗ്രാമപഞ്ചായത്ത്', slug: 'adimali-gp', type: 'grama_panchayat', lat: 10.0155, lng: 76.9525 },
+  { name: 'Bisonvalley Grama Panchayat', name_ml: 'ബൈസൺവാലി ഗ്രാമപഞ്ചായത്ത്', slug: 'bisonvalley-gp', type: 'grama_panchayat', lat: 9.9925, lng: 77.1245 },
+  { name: 'Chinnakanal Grama Panchayat', name_ml: 'ചിന്നക്കനാൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'chinnakanal-gp', type: 'grama_panchayat', lat: 10.0325, lng: 77.1755 },
+  { name: 'Devikulam Grama Panchayat', name_ml: 'ദേവികുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'devikulam-gp', type: 'grama_panchayat', lat: 10.0625, lng: 77.1055 },
+  { name: 'Edamalakkudy Grama Panchayat', name_ml: 'ഇടമലക്കുടി ഗ്രാമപഞ്ചായത്ത്', slug: 'edamalakkudy-gp', type: 'grama_panchayat', lat: 10.1745, lng: 77.0425 },
+  { name: 'Kanthalloor Grama Panchayat', name_ml: 'കാന്തല്ലൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kanthalloor-gp', type: 'grama_panchayat', lat: 10.2155, lng: 77.1955 },
+  { name: 'Mankulam Grama Panchayat', name_ml: 'മാങ്കുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'mankulam-gp', type: 'grama_panchayat', lat: 10.1155, lng: 76.9255 },
+  { name: 'Marayoor Grama Panchayat', name_ml: 'മറയൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'marayoor-gp', type: 'grama_panchayat', lat: 10.2755, lng: 77.1625 },
+  { name: 'Pallivasal Grama Panchayat', name_ml: 'പള്ളിവാസൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'pallivasal-gp', type: 'grama_panchayat', lat: 10.0455, lng: 77.0355 },
+  { name: 'Vattavada Grama Panchayat', name_ml: 'വട്ടവട ഗ്രാമപഞ്ചായത്ത്', slug: 'vattavada-gp', type: 'grama_panchayat', lat: 10.1755, lng: 77.2625 },
+  { name: 'Vellathooval Grama Panchayat', name_ml: 'വെള്ളത്തൂവൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'vellathooval-gp', type: 'grama_panchayat', lat: 9.9955, lng: 77.0155 },
+];
+
+export const PEERMADE_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Peermade Grama Panchayat', name_ml: 'പീരുമേട് ഗ്രാമപഞ്ചായത്ത്', slug: 'peermade-gp', type: 'grama_panchayat', lat: 9.5755, lng: 76.9855 },
+  { name: 'Elappara Grama Panchayat', name_ml: 'ഏലപ്പാറ ഗ്രാമപഞ്ചായത്ത്', slug: 'elappara-gp', type: 'grama_panchayat', lat: 9.6255, lng: 76.9825 },
+  { name: 'Kokkayar Grama Panchayat', name_ml: 'കൊക്കയാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kokkayar-gp', type: 'grama_panchayat', lat: 9.5455, lng: 76.8955 },
+  { name: 'Kumily Grama Panchayat', name_ml: 'കുമളി ഗ്രാമപഞ്ചായത്ത്', slug: 'kumily-gp', type: 'grama_panchayat', lat: 9.6055, lng: 77.1655 },
+  { name: 'Peruvanthanam Grama Panchayat', name_ml: 'പെരുവന്താനം ഗ്രാമപഞ്ചായത്ത്', slug: 'peruvanthanam-gp', type: 'grama_panchayat', lat: 9.5455, lng: 76.9255 },
+  { name: 'Upputhara Grama Panchayat', name_ml: 'ഉപ്പുതറ ഗ്രാമപഞ്ചായത്ത്', slug: 'upputhara-gp', type: 'grama_panchayat', lat: 9.6855, lng: 77.0255 },
+  { name: 'Vandiperiyar Grama Panchayat', name_ml: 'വണ്ടിപ്പെരിയാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'vandiperiyar-gp', type: 'grama_panchayat', lat: 9.5725, lng: 77.0955 },
+];
+
+export const THODUPUZHA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Thodupuzha Municipality', name_ml: 'തൊടുപുഴ നഗരസഭ', slug: 'thodupuzha-municipality', type: 'municipality', lat: 9.8959, lng: 76.7184 },
+  { name: 'Alakode Grama Panchayat', name_ml: 'ആലക്കോട് ഗ്രാമപഞ്ചായത്ത്', slug: 'alakode-idukki-gp', type: 'grama_panchayat', lat: 9.8525, lng: 76.7625 },
+  { name: 'Edavetty Grama Panchayat', name_ml: 'ഇടവെട്ടി ഗ്രാമപഞ്ചായത്ത്', slug: 'edavetty-gp', type: 'grama_panchayat', lat: 9.9055, lng: 76.7455 },
+  { name: 'Karimannoor Grama Panchayat', name_ml: 'കരിമണ്ണൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'karimannoor-gp', type: 'grama_panchayat', lat: 9.9355, lng: 76.7855 },
+  { name: 'Karimkunnam Grama Panchayat', name_ml: 'കരിങ്കുന്നം ഗ്രാമപഞ്ചായത്ത്', slug: 'karimkunnam-gp', type: 'grama_panchayat', lat: 9.8555, lng: 76.6955 },
+  { name: 'Kodikulam Grama Panchayat', name_ml: 'കോടിക്കുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'kodikulam-gp', type: 'grama_panchayat', lat: 9.9655, lng: 76.7755 },
+  { name: 'Kudayathoor Grama Panchayat', name_ml: 'കുടയത്തൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kudayathoor-gp', type: 'grama_panchayat', lat: 9.8255, lng: 76.8255 },
+  { name: 'Kumaramangalam Grama Panchayat', name_ml: 'കുമാരമംഗലം ഗ്രാമപഞ്ചായത്ത്', slug: 'kumaramangalam-gp', type: 'grama_panchayat', lat: 9.9255, lng: 76.6955 },
+  { name: 'Manakkad Grama Panchayat', name_ml: 'മണക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'manakkad-gp', type: 'grama_panchayat', lat: 9.8855, lng: 76.6855 },
+  { name: 'Muttom Grama Panchayat', name_ml: 'മുട്ടം ഗ്രാമപഞ്ചായത്ത്', slug: 'muttom-gp', type: 'grama_panchayat', lat: 9.8355, lng: 76.7355 },
+  { name: 'Purapuzha Grama Panchayat', name_ml: 'പുറപ്പുഴ ഗ്രാമപഞ്ചായത്ത്', slug: 'purapuzha-gp', type: 'grama_panchayat', lat: 9.8655, lng: 76.6555 },
+  { name: 'Udumbannoor Grama Panchayat', name_ml: 'ഉടുമ്പന്നൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'udumbannoor-gp', type: 'grama_panchayat', lat: 9.9555, lng: 76.8155 },
+  { name: 'Vannappuram Grama Panchayat', name_ml: 'വണ്ണപ്പുറം ഗ്രാമപഞ്ചായത്ത്', slug: 'vannappuram-gp', type: 'grama_panchayat', lat: 9.9855, lng: 76.8355 },
+  { name: 'Velliyamattom Grama Panchayat', name_ml: 'വെള്ളിയാമറ്റം ഗ്രാമപഞ്ചായത്ത്', slug: 'velliyamattom-gp', type: 'grama_panchayat', lat: 9.8755, lng: 76.8355 },
+];
+
+export const UDUMBANCHOLA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Kattappana Municipality', name_ml: 'കട്ടപ്പന നഗരസഭ', slug: 'kattappana-municipality', type: 'municipality', lat: 9.7555, lng: 77.1155 },
+  { name: 'Chakkupallam Grama Panchayat', name_ml: 'ചക്കുപള്ളം ഗ്രാമപഞ്ചായത്ത്', slug: 'chakkupallam-gp', type: 'grama_panchayat', lat: 9.6655, lng: 77.1555 },
+  { name: 'Erattayar Grama Panchayat', name_ml: 'ഇരട്ടയാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'erattayar-gp', type: 'grama_panchayat', lat: 9.8155, lng: 77.1155 },
+  { name: 'Karunapuram Grama Panchayat', name_ml: 'കരുണാപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'karunapuram-gp', type: 'grama_panchayat', lat: 9.7755, lng: 77.1955 },
+  { name: 'Nedumkandam Grama Panchayat', name_ml: 'നെടുങ്കണ്ടം ഗ്രാമപഞ്ചായത്ത്', slug: 'nedumkandam-gp', type: 'grama_panchayat', lat: 9.8455, lng: 77.1555 },
+  { name: 'Pampadumpara Grama Panchayat', name_ml: 'പാമ്പാടുംപാറ ഗ്രാമപഞ്ചായത്ത്', slug: 'pampadumpara-gp', type: 'grama_panchayat', lat: 9.8055, lng: 77.1655 },
+  { name: 'Rajakkad Grama Panchayat', name_ml: 'രാജാക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'rajakkad-gp', type: 'grama_panchayat', lat: 9.9455, lng: 77.1055 },
+  { name: 'Rajakumary Grama Panchayat', name_ml: 'രാജകുമാരി ഗ്രാമപഞ്ചായത്ത്', slug: 'rajakumary-gp', type: 'grama_panchayat', lat: 9.9255, lng: 77.1555 },
+  { name: 'Santhanpara Grama Panchayat', name_ml: 'ശാന്തൻപാറ ഗ്രാമപഞ്ചായത്ത്', slug: 'santhanpara-gp', type: 'grama_panchayat', lat: 9.9655, lng: 77.2155 },
+  { name: 'Senapathy Grama Panchayat', name_ml: 'സേനാപതി ഗ്രാമപഞ്ചായത്ത്', slug: 'senapathy-gp', type: 'grama_panchayat', lat: 9.9155, lng: 77.1855 },
+  { name: 'Udumbanchola Grama Panchayat', name_ml: 'ഉടുമ്പൻചോല ഗ്രാമപഞ്ചായത്ത്', slug: 'udumbanchola-gp', type: 'grama_panchayat', lat: 9.8855, lng: 77.2055 },
+  { name: 'Vandanmedu Grama Panchayat', name_ml: 'വണ്ടൻമേട് ഗ്രാമപഞ്ചായത്ത്', slug: 'vandanmedu-gp', type: 'grama_panchayat', lat: 9.7055, lng: 77.1655 },
+];
+
+export const IDUKKI_TALUK_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Vazhathope Grama Panchayat', name_ml: 'വാഴത്തോപ്പ് ഗ്രാമപഞ്ചായത്ത്', slug: 'vazhathope-gp', type: 'grama_panchayat', lat: 9.8455, lng: 76.9655 },
+  { name: 'Arakulam Grama Panchayat', name_ml: 'അറക്കുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'arakulam-gp', type: 'grama_panchayat', lat: 9.8055, lng: 76.8755 },
+  { name: 'Ayyappancoil Grama Panchayat', name_ml: 'അയ്യപ്പൻകോവിൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'ayyappancoil-gp', type: 'grama_panchayat', lat: 9.7055, lng: 77.0555 },
+  { name: 'Kamakshy Grama Panchayat', name_ml: 'കാമക്ഷി ഗ്രാമപഞ്ചായത്ത്', slug: 'kamakshy-gp', type: 'grama_panchayat', lat: 9.8455, lng: 77.0655 },
+  { name: 'Kanchiyar Grama Panchayat', name_ml: 'കാഞ്ചിയാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kanchiyar-gp', type: 'grama_panchayat', lat: 9.7555, lng: 77.0655 },
+  { name: 'Kanjikuzhy Grama Panchayat (Idukki)', name_ml: 'കഞ്ഞിക്കുഴി ഗ്രാമപഞ്ചായത്ത് (ഇടുക്കി)', slug: 'kanjikuzhy-idukki-gp', type: 'grama_panchayat', lat: 9.9355, lng: 76.9255 },
+  { name: 'Konnathady Grama Panchayat', name_ml: 'കൊന്നത്തടി ഗ്രാമപഞ്ചായത്ത്', slug: 'konnathady-gp', type: 'grama_panchayat', lat: 9.9755, lng: 77.0355 },
+  { name: 'Mariyapuram Grama Panchayat', name_ml: 'മരിയാപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'mariyapuram-gp', type: 'grama_panchayat', lat: 9.8655, lng: 77.0155 },
+  { name: 'Vathikudy Grama Panchayat', name_ml: 'വാത്തിക്കുടി ഗ്രാമപഞ്ചായത്ത്', slug: 'vathikudy-gp', type: 'grama_panchayat', lat: 9.9155, lng: 77.0455 },
+];
+
 export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
   ...CHENGANNUR_LOCAL_BODIES,
   ...KARTHIKAPPALLY_LOCAL_BODIES,
@@ -209,6 +278,11 @@ export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
   ...MALLAPPALLY_LOCAL_BODIES,
   ...RANNI_LOCAL_BODIES,
   ...THIRUVALLA_LOCAL_BODIES,
+  ...DEVIKULAM_LOCAL_BODIES,
+  ...PEERMADE_LOCAL_BODIES,
+  ...THODUPUZHA_LOCAL_BODIES,
+  ...UDUMBANCHOLA_LOCAL_BODIES,
+  ...IDUKKI_TALUK_LOCAL_BODIES,
 ];
 
 export const KERALA_DISTRICTS: StaticDistrict[] = [
@@ -321,13 +395,13 @@ export const KERALA_DISTRICTS: StaticDistrict[] = [
     name: 'Idukki',
     name_ml: 'ഇടുക്കി',
     slug: 'idukki',
-    is_live: false,
+    is_live: true,
     taluks: [
-      { name: 'Devikulam', name_ml: 'ദേവികുളം', slug: 'devikulam', is_live: false },
-      { name: 'Peermade', name_ml: 'പീരുമേട്', slug: 'peermade', is_live: false },
-      { name: 'Thodupuzha', name_ml: 'തൊടുപുഴ', slug: 'thodupuzha', is_live: false },
-      { name: 'Udumbanchola', name_ml: 'ഉടുമ്പൻചോല', slug: 'udumbanchola', is_live: false },
-      { name: 'Idukki', name_ml: 'ഇടുക്കി', slug: 'idukki-taluk', is_live: false },
+      { name: 'Devikulam', name_ml: 'ദേവികുളം', slug: 'devikulam', is_live: true, local_bodies: DEVIKULAM_LOCAL_BODIES },
+      { name: 'Peermade', name_ml: 'പീരുമേട്', slug: 'peermade', is_live: true, local_bodies: PEERMADE_LOCAL_BODIES },
+      { name: 'Thodupuzha', name_ml: 'തൊടുപുഴ', slug: 'thodupuzha', is_live: true, local_bodies: THODUPUZHA_LOCAL_BODIES },
+      { name: 'Udumbanchola', name_ml: 'ഉടുമ്പൻചോല', slug: 'udumbanchola', is_live: true, local_bodies: UDUMBANCHOLA_LOCAL_BODIES },
+      { name: 'Idukki', name_ml: 'ഇടുക്കി', slug: 'idukki-taluk', is_live: true, local_bodies: IDUKKI_TALUK_LOCAL_BODIES },
     ],
   },
   {
