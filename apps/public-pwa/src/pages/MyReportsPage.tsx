@@ -71,7 +71,24 @@ export function MyReportsPage() {
       .select('*')
       .eq('reporter_user_id', user.id)
       .order('created_at', { ascending: false });
-    setRemovalFeedback((reqData as ReportRemovalRequest[]) || []);
+    const fbRows = (reqData as ReportRemovalRequest[]) || [];
+    setRemovalFeedback(fbRows);
+
+    // Mark reviewed removal messages as read once user views My Submits
+    const reviewedIds = fbRows
+      .filter((r) => r.status === 'approved' || r.status === 'rejected')
+      .map((r) => `rem-${r.id}-${r.status}`);
+    if (reviewedIds.length > 0) {
+      try {
+        const raw = localStorage.getItem('gkg_seen_notif_ids');
+        const seen: string[] = raw ? JSON.parse(raw) : [];
+        const merged = Array.from(new Set([...seen, ...reviewedIds]));
+        localStorage.setItem('gkg_seen_notif_ids', JSON.stringify(merged));
+        window.dispatchEvent(new Event('gkg-notifs-updated'));
+      } catch {
+        // ignore storage errors
+      }
+    }
 
     // Load archived cleared cases (>7 days) for this user (location + reported date/time only)
     const { data: archData } = await supabase

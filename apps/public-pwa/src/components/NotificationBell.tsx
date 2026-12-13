@@ -193,6 +193,9 @@ export function NotificationBell() {
 
   useEffect(() => {
     loadNotifications();
+    const onSync = () => setSeenIds(getSeenIds());
+    window.addEventListener('gkg-notifs-updated', onSync);
+    return () => window.removeEventListener('gkg-notifs-updated', onSync);
   }, [user, location.pathname]);
 
   // Close popover on outside click
@@ -214,6 +217,7 @@ export function NotificationBell() {
     const next = Array.from(new Set([...seenIds, ...items.map((i) => i.id)]));
     setSeenIds(next);
     localStorage.setItem(SEEN_NOTIFS_KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event('gkg-notifs-updated'));
   };
 
   return (
@@ -267,6 +271,7 @@ export function NotificationBell() {
                       const next = Array.from(new Set([...seenIds, item.id]));
                       setSeenIds(next);
                       localStorage.setItem(SEEN_NOTIFS_KEY, JSON.stringify(next));
+                      window.dispatchEvent(new Event('gkg-notifs-updated'));
                       setOpen(false);
                       navigate(item.linkTo);
                     }}

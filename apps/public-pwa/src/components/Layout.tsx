@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
   Home,
   MapPin,
@@ -22,6 +22,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { lang, setLang, t } = useLanguage();
   const { user, userName } = useAuth();
   const { location, openLocationModal } = useLocationContext();
+  const routeLocation = useLocation();
   const [notifCount, setNotifCount] = useState(0);
   usePresenceAndTelemetry();
 
@@ -32,16 +33,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const { count } = await supabase
+      const { data } = await supabase
         .from('report_removal_requests')
-        .select('id', { count: 'exact', head: true })
+        .select('id, status')
         .in('status', ['approved', 'rejected'])
         .eq('reporter_user_id', user.id);
 
-      setNotifCount(count ?? 0);
+      let seenIds: string[] = [];
+      try {
+        const raw = localStorage.getItem('gkg_seen_notif_ids');
+        seenIds = raw ? JSON.parse(raw) : [];
+      } catch {
+        seenIds = [];
+      }
+
+      const unread = (data || []).filter(
+        (r: { id: string; status: string }) => !seenIds.includes(`rem-${r.id}-${r.status}`)
+      ).length;
+      setNotifCount(unread);
     }
+
     checkFeedback();
-  }, [user]);
+    const onSync = () => checkFeedback();
+    window.addEventListener('gkg-notifs-updated', onSync);
+    return () => window.removeEventListener('gkg-notifs-updated', onSync);
+  }, [user, routeLocation.pathname]);
 
   const mobileNavItems = [
     { to: '/', label: t('navHome'), icon: Home },
