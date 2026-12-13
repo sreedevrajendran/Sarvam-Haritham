@@ -6,7 +6,6 @@ import {
   Camera,
   Eye,
   Settings,
-  ShieldCheck,
   Globe2,
   ChevronDown,
   LogIn,
@@ -82,11 +81,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 shrink-0 min-w-0">
-            <Link
-              to="/"
-              className="w-8 h-8 rounded-md bg-[#0F766E] flex items-center justify-center text-white shadow-sm shrink-0"
-            >
-              <ShieldCheck className="w-4 h-4" />
+            <Link to="/" className="shrink-0" aria-label="Sarvam Haritham Home">
+              <img
+                src="/favicon.svg"
+                alt="Sarvam Haritham"
+                className="w-8 h-8 rounded-lg shadow-sm"
+              />
             </Link>
             <div className="min-w-0">
               <Link to="/" className="block text-sm font-bold tracking-tight text-[#0F172A] leading-tight">
