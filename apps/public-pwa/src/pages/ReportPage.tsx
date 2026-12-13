@@ -98,6 +98,7 @@ export function ReportPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [submittedCode, setSubmittedCode] = useState<string | null>(null);
 
   const stopCamera = () => {
     if (streamRef.current) {
@@ -356,6 +357,7 @@ export function ReportPage() {
         .select('id')
         .single();
 
+      let finalCode = trackingCode;
       // Fallback if reporter_user_id violates FK (23503) or tracking_code collides (23505)
       if (insertErr && insertErr.code === '23503') {
         const retry = await supabase
@@ -367,6 +369,7 @@ export function ReportPage() {
         insertErr = retry.error;
       } else if (insertErr && insertErr.code === '23505') {
         const nextCode = formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, maxSeq + 2);
+        finalCode = nextCode;
         const retry = await supabase
           .from('waste_reports')
           .insert({ ...reportPayload, tracking_code: nextCode })
@@ -380,6 +383,7 @@ export function ReportPage() {
 
       saveReportIdLocally(inserted.id);
       await logTelemetryEvent('report_submitted', '/report', lbData.id, { severity, category });
+      setSubmittedCode(finalCode);
       setSubmittedId(inserted.id);
     } catch (err) {
       const msg =
@@ -407,6 +411,12 @@ export function ReportPage() {
         <h1 className="text-lg font-bold text-[#0F172A]">
           {lang === 'ml' ? 'റിപ്പോർട്ട് വിജയകരമായി സമർപ്പിച്ചു!' : 'Verified Report Submitted!'}
         </h1>
+        {submittedCode && (
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs">
+            <span className="text-slate-500">Tracking Code:</span>
+            <span className="font-mono font-bold text-[#0F766E]">{submittedCode}</span>
+          </div>
+        )}
         <p className="text-sm text-slate-600">
           Your live-watermarked report has been saved and published to the Chengannur Taluk hotspot
           map.
@@ -631,7 +641,7 @@ export function ReportPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Area / Locality ({lbCodeConfig.localBodyCode}-{areaCode})
+                  Area / Locality
                 </label>
                 <select
                   value={areaCode}
@@ -640,36 +650,25 @@ export function ReportPage() {
                 >
                   {lbCodeConfig.areas.map((a) => (
                     <option key={a.code} value={a.code}>
-                      {lang === 'ml' ? `${a.name_ml} (${a.code})` : `${a.name} (${a.code})`}
+                      {lang === 'ml' ? a.name_ml : a.name}
                     </option>
                   ))}
                 </select>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Severity</label>
-                <select
-                  value={severity}
-                  onChange={(e) => setSeverity(e.target.value as ReportSeverity)}
-                  className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"
-                >
-                  <option value="low">Low — Small Litter</option>
-                  <option value="medium">Medium — Roadside Pile</option>
-                  <option value="high">High — Large Illegal Dump</option>
-                  <option value="critical">Critical — Hazardous / Waterbody</option>
-                </select>
-              </div>
-
-              <div className="flex items-end">
-                <div className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs flex items-center justify-between">
-                  <span className="text-slate-500">Code Format:</span>
-                  <span className="font-mono font-bold text-[#0F766E]">
-                    {formatTrackingCode(lbCodeConfig.localBodyCode, areaCode, 1)}
-                  </span>
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Severity</label>
+              <select
+                value={severity}
+                onChange={(e) => setSeverity(e.target.value as ReportSeverity)}
+                className="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white"
+              >
+                <option value="low">Low — Small Litter</option>
+                <option value="medium">Medium — Roadside Pile</option>
+                <option value="high">High — Large Illegal Dump</option>
+                <option value="critical">Critical — Hazardous / Waterbody</option>
+              </select>
             </div>
 
             <div>
