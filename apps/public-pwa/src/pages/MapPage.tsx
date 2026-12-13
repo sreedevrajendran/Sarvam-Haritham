@@ -7,6 +7,7 @@ import { Filter, ExternalLink, MapPin } from 'lucide-react';
 import { MOCK_WASTE_REPORTS, type WasteReport } from '@kerala-civic/shared';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
+import { useLocationContext } from '../lib/location';
 
 // Fix default Leaflet marker icons in Vite builds
 const activeIcon = new L.DivIcon({
@@ -27,6 +28,7 @@ const CHENGANNUR_CENTER: [number, number] = [9.3186, 76.6152];
 
 export function MapPage() {
   const { lang } = useLanguage();
+  const { location: selectedLocation } = useLocationContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const districtParam = searchParams.get('district') || 'all';
   const rangeParam = searchParams.get('range') || '7d';
@@ -136,7 +138,11 @@ export function MapPage() {
       {/* Leaflet Map */}
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden h-[62vh] min-h-[380px] relative">
         <MapContainer
-          center={CHENGANNUR_CENTER}
+          center={
+            selectedLocation
+              ? [selectedLocation.lat, selectedLocation.lng]
+              : CHENGANNUR_CENTER
+          }
           zoom={12}
           className="w-full h-full"
           scrollWheelZoom={true}
