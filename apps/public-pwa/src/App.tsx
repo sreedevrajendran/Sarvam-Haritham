@@ -12,6 +12,7 @@ import { MyReportsPage } from './pages/MyReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
 import { DistrictCasesPage } from './pages/DistrictCasesPage';
+import { SightingsPage } from './pages/SightingsPage';
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
                 <Route path="/regions" element={<RegionsPage />} />
                 <Route path="/my-reports" element={<MyReportsPage />} />
                 <Route path="/cases" element={<DistrictCasesPage />} />
+                <Route path="/sightings" element={<SightingsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/login" element={<LoginPage />} />
               </Routes>

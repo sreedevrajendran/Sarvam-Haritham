@@ -4,7 +4,7 @@ import {
   Home,
   MapPin,
   Camera,
-  FileText,
+  Eye,
   Settings,
   ShieldCheck,
   Globe2,
@@ -63,7 +63,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { to: '/', label: t('navHome'), icon: Home },
     { to: '/map', label: t('navMap'), icon: MapPin },
     { to: '/report', label: t('navReport'), icon: Camera },
-    { to: '/my-reports', label: t('navMySubmits'), icon: FileText },
+    { to: '/sightings', label: lang === 'ml' ? 'കാഴ്ചകൾ' : 'Sightings', icon: Eye },
     { to: '/settings', label: t('navSettings'), icon: Settings },
   ];
 
@@ -71,7 +71,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { to: '/', label: t('navHome'), icon: Home },
     { to: '/map', label: t('navMap'), icon: MapPin },
     { to: '/report', label: t('navReport'), icon: Camera },
-    { to: '/my-reports', label: t('navMySubmits'), icon: FileText },
+    { to: '/sightings', label: lang === 'ml' ? 'കാഴ്ചകൾ' : 'Sightings', icon: Eye },
     { to: '/regions', label: lang === 'ml' ? 'പ്രദേശങ്ങൾ' : 'Regions', icon: Globe2 },
     { to: '/settings', label: t('navSettings'), icon: Settings },
   ];
