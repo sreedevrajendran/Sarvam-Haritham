@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { MapPin, Crosshair, X, Search, Check, AlertCircle } from 'lucide-react';
 import { LIVE_LOCAL_BODIES } from '@kerala-civic/shared';
 import { reverseGeocodeNominatim } from './geoUtils';
@@ -155,6 +155,22 @@ function LocationPickerModal() {
     selectLocalBody,
   } = useLocationContext();
   const [query, setQuery] = useState('');
+  const [viewportHeight, setViewportHeight] = useState<number | null>(() =>
+    typeof window !== 'undefined' && window.visualViewport ? window.visualViewport.height : null
+  );
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => setViewportHeight(vv.height);
+    onResize();
+    vv.addEventListener('resize', onResize);
+    vv.addEventListener('scroll', onResize);
+    return () => {
+      vv.removeEventListener('resize', onResize);
+      vv.removeEventListener('scroll', onResize);
+    };
+  }, []);
 
   const filtered = LIVE_LOCAL_BODIES.filter((lb) => {
     if (!query.trim()) return true;
@@ -164,11 +180,14 @@ function LocationPickerModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-start sm:items-center justify-center pt-3 px-2.5 sm:p-4"
       onClick={closeLocationModal}
     >
       <div
-        className="bg-white w-full sm:max-w-md rounded-t-xl sm:rounded-xl border border-slate-200 overflow-hidden shadow-xl max-h-[85vh] flex flex-col"
+        className="bg-white w-full sm:max-w-md rounded-xl border border-slate-200 overflow-hidden shadow-xl flex flex-col"
+        style={{
+          maxHeight: viewportHeight ? `${Math.max(260, viewportHeight - 24)}px` : '85dvh',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -221,6 +240,7 @@ function LocationPickerModal() {
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
+              enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
@@ -228,7 +248,7 @@ function LocationPickerModal() {
                   ? 'പഞ്ചായത്ത് / നഗരസഭ തിരയുക...'
                   : 'Search Panchayat or Municipality...'
               }
-              className="w-full pl-8 pr-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:outline-none focus:border-[#0F766E]"
+              className="w-full pl-8 pr-3 py-2 text-base sm:text-xs border border-slate-300 rounded-md bg-white focus:outline-none focus:border-[#0F766E]"
             />
           </div>
         </div>
