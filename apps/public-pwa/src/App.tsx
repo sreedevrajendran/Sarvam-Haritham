@@ -11,6 +11,7 @@ import { ReportDetailPage } from './pages/ReportDetailPage';
 import { MyReportsPage } from './pages/MyReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
+import { DistrictCasesPage } from './pages/DistrictCasesPage';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
                 <Route path="/segregate" element={<Navigate to="/" replace />} />
                 <Route path="/regions" element={<RegionsPage />} />
                 <Route path="/my-reports" element={<MyReportsPage />} />
+                <Route path="/cases" element={<DistrictCasesPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="/login" element={<LoginPage />} />
               </Routes>

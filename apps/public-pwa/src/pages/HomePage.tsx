@@ -268,13 +268,13 @@ export function HomePage() {
             return (
               <section
                 onClick={() => {
-                  navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
+                  navigate(`/cases?district=${dailyTop?.district_slug || 'alappuzha'}&mode=polluted`);
                 }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
-                    navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
+                    navigate(`/cases?district=${dailyTop?.district_slug || 'alappuzha'}&mode=polluted`);
                   }
                 }}
                 className={`border border-l-4 rounded-lg p-4 cursor-pointer transition ${theme.card}`}
@@ -302,7 +302,7 @@ export function HomePage() {
                   </div>
                 ) : (
                   <div className="mt-2 text-xs text-slate-700">
-                    {loading ? 'Loading IST daily ranking...' : 'Alappuzha — Tap to view 24h map'}
+                    {loading ? 'Loading IST daily ranking...' : 'Alappuzha — Tap to view reported areas'}
                   </div>
                 )}
               </section>
@@ -312,13 +312,13 @@ export function HomePage() {
           {/* Most Cleaned District Tag / Card */}
           <section
             onClick={() => {
-              navigate(`/map?district=${mostCleanedDist?.slug || 'alappuzha'}`);
+              navigate(`/cases?district=${mostCleanedDist?.slug || 'alappuzha'}&mode=cleaned`);
             }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
-                navigate(`/map?district=${mostCleanedDist?.slug || 'alappuzha'}`);
+                navigate(`/cases?district=${mostCleanedDist?.slug || 'alappuzha'}&mode=cleaned`);
               }
             }}
             className="bg-white border border-slate-200 border-l-4 border-l-[#15803D] rounded-lg p-4 cursor-pointer hover:bg-slate-50/70 transition"
