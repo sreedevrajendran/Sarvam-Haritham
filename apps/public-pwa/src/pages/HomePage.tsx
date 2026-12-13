@@ -7,7 +7,6 @@ import {
   MapPin,
   ArrowUpRight,
   Clock,
-  LogIn,
   CheckCircle2,
 } from 'lucide-react';
 import {
@@ -22,6 +21,7 @@ import {
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
+import { GoogleLogo } from '../components/GoogleSignInButton';
 
 function formatRelativeTime(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -183,9 +183,9 @@ export function HomePage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold transition"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white hover:bg-slate-50 active:bg-slate-100 text-[#1F1F1F] border border-slate-300 shadow-sm text-xs font-semibold transition"
             >
-              <LogIn className="w-3.5 h-3.5" />
+              <GoogleLogo className="w-4 h-4 shrink-0" />
               <span>Continue with Google</span>
             </Link>
           </div>
