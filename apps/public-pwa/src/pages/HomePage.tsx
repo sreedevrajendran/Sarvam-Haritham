@@ -256,12 +256,6 @@ export function HomePage() {
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                 {t('dailyTopBannerTitle')}
               </span>
-              <span
-                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200"
-                title="Resets daily at 12:00 AM IST"
-              >
-                IST 00:00 RESET
-              </span>
             </div>
 
             {dailyTop ? (
@@ -303,9 +297,6 @@ export function HomePage() {
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
                 {lang === 'ml' ? 'ഏറ്റവും കൂടുതൽ വൃത്തിയാക്കിയ ജില്ല' : 'Most Cleaned District'}
-              </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-[#15803D] border border-emerald-200 font-semibold">
-                CLEANUP LEADER
               </span>
             </div>
 
