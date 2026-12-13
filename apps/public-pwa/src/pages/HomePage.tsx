@@ -34,7 +34,7 @@ function formatRelativeTime(iso: string): string {
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const { user, loading: authLoading } = useAuth();
+  const { user, userName, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [dailyTop, setDailyTop] = useState<DailyTopDistrict | null>(null);
   const [mostCleanedDist, setMostCleanedDist] = useState<{
@@ -197,6 +197,11 @@ export function HomePage() {
         {/* 1st Card: Strictly Active vs Cleaned Status & Report Button */}
         <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
+            {user && userName && (
+              <div className="text-xs font-semibold text-[#15803D] truncate">
+                {lang === 'ml' ? `സ്വാഗതം, ${userName}` : `Welcome, ${userName}`}
+              </div>
+            )}
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-4 tabular-nums">
                 <span>

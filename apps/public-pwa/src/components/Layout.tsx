@@ -89,16 +89,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ShieldCheck className="w-4 h-4" />
             </Link>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 min-w-0">
-                <Link to="/" className="block text-sm font-bold tracking-tight text-[#0F172A] leading-tight shrink-0">
-                  {t('appTitle')}
-                </Link>
-                {user && userName && (
-                  <span className="text-[11px] font-semibold text-[#15803D] truncate max-w-[140px] sm:max-w-[200px]">
-                    • {lang === 'ml' ? `സ്വാഗതം, ${userName}` : `Welcome, ${userName}`}
-                  </span>
-                )}
-              </div>
+              <Link to="/" className="block text-sm font-bold tracking-tight text-[#0F172A] leading-tight">
+                {t('appTitle')}
+              </Link>
               <button
                 type="button"
                 onClick={openLocationModal}
