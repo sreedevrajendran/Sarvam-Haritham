@@ -78,24 +78,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       {/* Top Civic Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 shrink-0 min-w-0">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          {/* Left: Brand + Location Pill */}
+          <div className="flex items-center gap-2.5 min-w-0">
             <Link to="/" className="shrink-0" aria-label="Sarvam Haritham Home">
               <img
                 src="/favicon.svg"
                 alt="Sarvam Haritham"
-                className="w-8 h-8 rounded-lg shadow-sm"
+                className="w-8 h-8 rounded-lg ring-1 ring-slate-200/80 shadow-sm"
               />
             </Link>
             <div className="min-w-0">
-              <Link to="/" className="block text-sm font-bold tracking-tight text-[#0F172A] leading-tight">
+              <Link
+                to="/"
+                className="block text-sm font-bold tracking-tight text-[#0F172A] leading-none"
+              >
                 {t('appTitle')}
               </Link>
               <button
                 type="button"
                 onClick={openLocationModal}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0F766E] hover:underline leading-tight max-w-[190px] sm:max-w-[240px]"
+                className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100/90 hover:bg-slate-200/70 text-[11px] font-medium text-[#0F766E] transition max-w-[180px] sm:max-w-[230px]"
               >
                 <MapPin className="w-3 h-3 shrink-0" />
                 <span className="truncate">
@@ -107,13 +111,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       ? 'സ്ഥലം തിരഞ്ഞെടുക്കുക'
                       : 'Select Location'}
                 </span>
-                <ChevronDown className="w-3 h-3 shrink-0" />
+                <ChevronDown className="w-3 h-3 shrink-0 opacity-70" />
               </button>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 h-full" aria-label="Desktop Navigation">
+          {/* Center: Desktop Pill Navigation */}
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 p-1 rounded-lg border border-slate-200/70" aria-label="Desktop Navigation">
             {desktopNavItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -122,10 +126,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `h-full inline-flex items-center gap-1.5 px-3 text-xs font-semibold border-b-2 transition ${
+                    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition ${
                       isActive
-                        ? 'border-[#0F766E] text-[#0F766E]'
-                        : 'border-transparent text-slate-600 hover:text-[#0F172A] hover:border-slate-300'
+                        ? 'bg-white text-[#0F766E] font-semibold shadow-sm'
+                        : 'text-slate-600 hover:text-[#0F172A]'
                     }`
                   }
                 >
@@ -141,13 +145,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Right Controls: Notification Bell + OAuth User + Language Switch */}
+          {/* Right: Bell + User/Sign-In + Language Segmented Control */}
           <div className="flex items-center gap-2 shrink-0">
             <NotificationBell />
             {user ? (
               <Link
                 to="/settings"
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-[#0F172A] max-w-[130px]"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-50/80 hover:bg-emerald-100/70 border border-emerald-200/80 text-[11px] font-semibold text-[#0F172A] max-w-[130px] transition"
                 title={userName || 'Signed in'}
               >
                 <span className="w-2 h-2 rounded-full bg-[#15803D] shrink-0" />
@@ -156,7 +160,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ) : (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-semibold text-[#0F172A] transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[11px] font-semibold text-[#0F172A] shadow-sm transition"
               >
                 <LogIn className="w-3.5 h-3.5 text-[#0F766E]" />
                 <span>{lang === 'ml' ? 'സൈൻ ഇൻ' : 'Sign In'}</span>
@@ -164,33 +168,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
             )}
 
             <div
-              className="inline-flex items-center rounded-md bg-slate-100 p-0.5 border border-slate-200 shrink-0"
+              className="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200/80 shrink-0"
               role="group"
               aria-label="Language Switch"
             >
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`px-2 py-1 rounded text-[11px] font-semibold transition ${
-                lang === 'en'
-                  ? 'bg-white text-[#0F172A] shadow-sm'
-                  : 'text-slate-600 hover:text-[#0F172A]'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('ml')}
-              className={`px-2 py-1 rounded text-[11px] font-semibold transition ${
-                lang === 'ml'
-                  ? 'bg-white text-[#0F172A] shadow-sm'
-                  : 'text-slate-600 hover:text-[#0F172A]'
-              }`}
-            >
-              മലയാളം
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold transition ${
+                  lang === 'en'
+                    ? 'bg-white text-[#0F172A] shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ml')}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold transition ${
+                  lang === 'ml'
+                    ? 'bg-white text-[#0F172A] shadow-sm'
+                    : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
+              >
+                മലയാളം
+              </button>
+            </div>
           </div>
         </div>
       </header>
