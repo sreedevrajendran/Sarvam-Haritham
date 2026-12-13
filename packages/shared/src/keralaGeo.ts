@@ -59,9 +59,75 @@ export const KARTHIKAPPALLY_LOCAL_BODIES: StaticLocalBody[] = [
   { name: 'Veeyapuram Grama Panchayat', name_ml: 'വീയപുരം ഗ്രാമപഞ്ചായത്ത്', slug: 'veeyapuram-gp', type: 'grama_panchayat', lat: 9.3214, lng: 76.4912 },
 ];
 
+export const CHERTHALA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Cherthala Municipality', name_ml: 'ചേർത്തല നഗരസഭ', slug: 'cherthala-municipality', type: 'municipality', lat: 9.6838, lng: 76.3361 },
+  { name: 'Arookutty Grama Panchayat', name_ml: 'അരൂക്കുറ്റി ഗ്രാമപഞ്ചായത്ത്', slug: 'arookutty-gp', type: 'grama_panchayat', lat: 9.8256, lng: 76.3536 },
+  { name: 'Aroor Grama Panchayat', name_ml: 'അരൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'aroor-gp', type: 'grama_panchayat', lat: 9.8732, lng: 76.3069 },
+  { name: 'Chennam Pallippuram Grama Panchayat', name_ml: 'ചേന്നം പള്ളിപ്പുറം ഗ്രാമപഞ്ചായത്ത്', slug: 'chennam-pallippuram-gp', type: 'grama_panchayat', lat: 9.7385, lng: 76.3489 },
+  { name: 'Cherthala South Grama Panchayat', name_ml: 'ചേർത്തല സൗത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'cherthala-south-gp', type: 'grama_panchayat', lat: 9.6562, lng: 76.3274 },
+  { name: 'Ezhupunna Grama Panchayat', name_ml: 'എഴുപുന്ന ഗ്രാമപഞ്ചായത്ത്', slug: 'ezhupunna-gp', type: 'grama_panchayat', lat: 9.8142, lng: 76.3106 },
+  { name: 'Kadakkarappally Grama Panchayat', name_ml: 'കടക്കരപ്പള്ളി ഗ്രാമപഞ്ചായത്ത്', slug: 'kadakkarappally-gp', type: 'grama_panchayat', lat: 9.6921, lng: 76.3025 },
+  { name: 'Kanjikkuzhy Grama Panchayat', name_ml: 'കഞ്ഞിക്കുഴി ഗ്രാമപഞ്ചായത്ത്', slug: 'kanjikkuzhy-gp', type: 'grama_panchayat', lat: 9.6226, lng: 76.3396 },
+  { name: 'Kodamthuruth Grama Panchayat', name_ml: 'കോടംതുരുത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'kodamthuruth-gp', type: 'grama_panchayat', lat: 9.7972, lng: 76.3168 },
+  { name: 'Kuthiathode Grama Panchayat', name_ml: 'കുത്തിയതോട് ഗ്രാമപഞ്ചായത്ത്', slug: 'kuthiathode-gp', type: 'grama_panchayat', lat: 9.7824, lng: 76.3145 },
+  { name: 'Mararikulam North Grama Panchayat', name_ml: 'മാരാരിക്കുളം നോർത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'mararikulam-north-gp', type: 'grama_panchayat', lat: 9.6054, lng: 76.3148 },
+  { name: 'Panavally Grama Panchayat', name_ml: 'പാണാവള്ളി ഗ്രാമപഞ്ചായത്ത്', slug: 'panavally-gp', type: 'grama_panchayat', lat: 9.8058, lng: 76.3452 },
+  { name: 'Pattanakkad Grama Panchayat', name_ml: 'പട്ടണക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'pattanakkad-gp', type: 'grama_panchayat', lat: 9.7336, lng: 76.3175 },
+  { name: 'Perumbalam Grama Panchayat', name_ml: 'പെരുമ്പളം ഗ്രാമപഞ്ചായത്ത്', slug: 'perumbalam-gp', type: 'grama_panchayat', lat: 9.8472, lng: 76.3578 },
+  { name: 'Thaikattussery Grama Panchayat', name_ml: 'തൈക്കാട്ടുശ്ശേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'thaikattussery-gp', type: 'grama_panchayat', lat: 9.7545, lng: 76.3472 },
+  { name: 'Thanneermukkom Grama Panchayat', name_ml: 'തണ്ണീർമുക്കം ഗ്രാമപഞ്ചായത്ത്', slug: 'thanneermukkom-gp', type: 'grama_panchayat', lat: 9.6738, lng: 76.3869 },
+  { name: 'Thuravoor Grama Panchayat', name_ml: 'തുറവൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'thuravoor-gp', type: 'grama_panchayat', lat: 9.7618, lng: 76.3156 },
+  { name: 'Vayalar Grama Panchayat', name_ml: 'വയലാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'vayalar-gp', type: 'grama_panchayat', lat: 9.7118, lng: 76.3274 },
+];
+
+export const AMBALAPPUZHA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Alappuzha Municipality', name_ml: 'ആലപ്പുഴ നഗരസഭ', slug: 'alappuzha-municipality', type: 'municipality', lat: 9.4981, lng: 76.3388 },
+  { name: 'Ambalappuzha North Grama Panchayat', name_ml: 'അമ്പലപ്പുഴ നോർത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'ambalappuzha-north-gp', type: 'grama_panchayat', lat: 9.3895, lng: 76.3642 },
+  { name: 'Ambalappuzha South Grama Panchayat', name_ml: 'അമ്പലപ്പുഴ സൗത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'ambalappuzha-south-gp', type: 'grama_panchayat', lat: 9.3738, lng: 76.3678 },
+  { name: 'Aryad Grama Panchayat', name_ml: 'ആര്യാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'aryad-gp', type: 'grama_panchayat', lat: 9.5342, lng: 76.3352 },
+  { name: 'Mannanchery Grama Panchayat', name_ml: 'മണ്ണഞ്ചേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'mannanchery-gp', type: 'grama_panchayat', lat: 9.5724, lng: 76.3575 },
+  { name: 'Mararikulam South Grama Panchayat', name_ml: 'മാരാരിക്കുളം സൗത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'mararikulam-south-gp', type: 'grama_panchayat', lat: 9.5668, lng: 76.3182 },
+  { name: 'Punnapra North Grama Panchayat', name_ml: 'പുന്നപ്ര നോർത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'punnapra-north-gp', type: 'grama_panchayat', lat: 9.4422, lng: 76.3492 },
+  { name: 'Punnapra South Grama Panchayat', name_ml: 'പുന്നപ്ര സൗത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'punnapra-south-gp', type: 'grama_panchayat', lat: 9.4235, lng: 76.3548 },
+  { name: 'Purakkad Grama Panchayat', name_ml: 'പുറക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'purakkad-gp', type: 'grama_panchayat', lat: 9.3542, lng: 76.3742 },
+];
+
+export const KUTTANAD_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Champakulam Grama Panchayat', name_ml: 'ചമ്പക്കുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'champakulam-gp', type: 'grama_panchayat', lat: 9.4138, lng: 76.4106 },
+  { name: 'Edathua Grama Panchayat', name_ml: 'എടത്വ ഗ്രാമപഞ്ചായത്ത്', slug: 'edathua-gp', type: 'grama_panchayat', lat: 9.3642, lng: 76.4692 },
+  { name: 'Kainakary Grama Panchayat', name_ml: 'കൈനകരി ഗ്രാമപഞ്ചായത്ത്', slug: 'kainakary-gp', type: 'grama_panchayat', lat: 9.4902, lng: 76.3865 },
+  { name: 'Kavalam Grama Panchayat', name_ml: 'കാവാലം ഗ്രാമപഞ്ചായത്ത്', slug: 'kavalam-gp', type: 'grama_panchayat', lat: 9.4612, lng: 76.4732 },
+  { name: 'Muttar Grama Panchayat', name_ml: 'മുട്ടാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'muttar-gp', type: 'grama_panchayat', lat: 9.3924, lng: 76.4658 },
+  { name: 'Nedumudi Grama Panchayat', name_ml: 'നെടുമുടി ഗ്രാമപഞ്ചായത്ത്', slug: 'nedumudi-gp', type: 'grama_panchayat', lat: 9.4392, lng: 76.4285 },
+  { name: 'Neelamperoor Grama Panchayat', name_ml: 'നീലംപേരൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'neelamperoor-gp', type: 'grama_panchayat', lat: 9.4978, lng: 76.4945 },
+  { name: 'Pulincunnoo Grama Panchayat', name_ml: 'പുളിങ്കുന്ന് ഗ്രാമപഞ്ചായത്ത്', slug: 'pulincunnoo-gp', type: 'grama_panchayat', lat: 9.4432, lng: 76.4472 },
+  { name: 'Ramankary Grama Panchayat', name_ml: 'രാമങ്കരി ഗ്രാമപഞ്ചായത്ത്', slug: 'ramankary-gp', type: 'grama_panchayat', lat: 9.4132, lng: 76.4648 },
+  { name: 'Thakazhy Grama Panchayat', name_ml: 'തകഴി ഗ്രാമപഞ്ചായത്ത്', slug: 'thakazhy-gp', type: 'grama_panchayat', lat: 9.3802, lng: 76.4252 },
+  { name: 'Thalavady Grama Panchayat', name_ml: 'തലവടി ഗ്രാമപഞ്ചായത്ത്', slug: 'thalavady-gp', type: 'grama_panchayat', lat: 9.3568, lng: 76.5015 },
+  { name: 'Veliyanad Grama Panchayat', name_ml: 'വെളിയനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'veliyanad-gp', type: 'grama_panchayat', lat: 9.4418, lng: 76.4892 },
+];
+
+export const MAVELIKKARA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Mavelikkara Municipality', name_ml: 'മാവേലിക്കര നഗരസഭ', slug: 'mavelikkara-municipality', type: 'municipality', lat: 9.2458, lng: 76.5442 },
+  { name: 'Bharanikkavu Grama Panchayat', name_ml: 'ഭരണിക്കാവ് ഗ്രാമപഞ്ചായത്ത്', slug: 'bharanikkavu-gp', type: 'grama_panchayat', lat: 9.1815, lng: 76.5782 },
+  { name: 'Chettikulangara Grama Panchayat', name_ml: 'ചെട്ടികുളങ്ങര ഗ്രാമപഞ്ചായത്ത്', slug: 'chettikulangara-gp', type: 'grama_panchayat', lat: 9.2368, lng: 76.5205 },
+  { name: 'Chennithala Thriperumthura Grama Panchayat', name_ml: 'ചെന്നിത്തല തൃപ്പെരുന്തുറ ഗ്രാമപഞ്ചായത്ത്', slug: 'chennithala-gp', type: 'grama_panchayat', lat: 9.2775, lng: 76.5432 },
+  { name: 'Chunakkara Grama Panchayat', name_ml: 'ചുനക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'chunakkara-gp', type: 'grama_panchayat', lat: 9.1892, lng: 76.6205 },
+  { name: 'Mavelikkara Thamarakulam Grama Panchayat', name_ml: 'മാവേലിക്കര താമരക്കുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'thamarakulam-gp', type: 'grama_panchayat', lat: 9.1462, lng: 76.5978 },
+  { name: 'Mavelikkara Thekkekkara Grama Panchayat', name_ml: 'മാവേലിക്കര തെക്കേക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'thekkekkara-gp', type: 'grama_panchayat', lat: 9.2185, lng: 76.5642 },
+  { name: 'Nooranad Grama Panchayat', name_ml: 'നൂറനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'nooranad-gp', type: 'grama_panchayat', lat: 9.1885, lng: 76.6525 },
+  { name: 'Palamel Grama Panchayat', name_ml: 'പാലമേൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'palamel-gp', type: 'grama_panchayat', lat: 9.1528, lng: 76.6422 },
+  { name: 'Thazhakara Grama Panchayat', name_ml: 'തഴക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'thazhakara-gp', type: 'grama_panchayat', lat: 9.2405, lng: 76.5712 },
+  { name: 'Vallikunnam Grama Panchayat', name_ml: 'വള്ളികുന്നം ഗ്രാമപഞ്ചായത്ത്', slug: 'vallikunnam-gp', type: 'grama_panchayat', lat: 9.1268, lng: 76.5572 },
+];
+
 export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
   ...CHENGANNUR_LOCAL_BODIES,
   ...KARTHIKAPPALLY_LOCAL_BODIES,
+  ...CHERTHALA_LOCAL_BODIES,
+  ...AMBALAPPUZHA_LOCAL_BODIES,
+  ...KUTTANAD_LOCAL_BODIES,
+  ...MAVELIKKARA_LOCAL_BODIES,
 ];
 
 export const KERALA_DISTRICTS: StaticDistrict[] = [
@@ -120,8 +186,20 @@ export const KERALA_DISTRICTS: StaticDistrict[] = [
         is_live: true,
         local_bodies: CHENGANNUR_LOCAL_BODIES,
       },
-      { name: 'Ambalappuzha', name_ml: 'അമ്പലപ്പുഴ', slug: 'ambalappuzha', is_live: false },
-      { name: 'Cherthala', name_ml: 'ചേർത്തല', slug: 'cherthala', is_live: false },
+      {
+        name: 'Ambalappuzha',
+        name_ml: 'അമ്പലപ്പുഴ',
+        slug: 'ambalappuzha',
+        is_live: true,
+        local_bodies: AMBALAPPUZHA_LOCAL_BODIES,
+      },
+      {
+        name: 'Cherthala',
+        name_ml: 'ചേർത്തല',
+        slug: 'cherthala',
+        is_live: true,
+        local_bodies: CHERTHALA_LOCAL_BODIES,
+      },
       {
         name: 'Karthikappally',
         name_ml: 'കാർത്തികപ്പള്ളി',
@@ -129,8 +207,20 @@ export const KERALA_DISTRICTS: StaticDistrict[] = [
         is_live: true,
         local_bodies: KARTHIKAPPALLY_LOCAL_BODIES,
       },
-      { name: 'Kuttanad', name_ml: 'കുട്ടനാട്', slug: 'kuttanad', is_live: false },
-      { name: 'Mavelikkara', name_ml: 'മാവേലിക്കര', slug: 'mavelikkara', is_live: false },
+      {
+        name: 'Kuttanad',
+        name_ml: 'കുട്ടനാട്',
+        slug: 'kuttanad',
+        is_live: true,
+        local_bodies: KUTTANAD_LOCAL_BODIES,
+      },
+      {
+        name: 'Mavelikkara',
+        name_ml: 'മാവേലിക്കര',
+        slug: 'mavelikkara',
+        is_live: true,
+        local_bodies: MAVELIKKARA_LOCAL_BODIES,
+      },
     ],
   },
   {

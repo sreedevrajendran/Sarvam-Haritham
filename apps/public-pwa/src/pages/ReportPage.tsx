@@ -471,7 +471,7 @@ export function ReportPage() {
           <p className="text-xs text-slate-600 mt-1">
             Detected location: <strong>{savedLocation.localBodyName}</strong>
             {savedLocation.detectedDistrictName ? ` (${savedLocation.detectedDistrictName})` : ''}.
-            Currently live in <strong>Chengannur Taluk, Alappuzha</strong>.
+            Currently live across <strong>Alappuzha District (All 6 Taluks)</strong>.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 justify-center">

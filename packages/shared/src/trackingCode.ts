@@ -1116,6 +1116,514 @@ export const AREA_CODE_REGISTRY: LocalBodyCodeConfig[] = [
       { code: 'MLV', name: 'Melpadom', name_ml: 'മേൽപാടം' },
     ],
   },
+  // Cherthala Taluk (18 Live Local Bodies)
+  {
+    slug: 'cherthala-municipality',
+    localBodyName: 'Cherthala Municipality',
+    localBodyNameMl: 'ചേർത്തല നഗരസഭ',
+    localBodyCode: 'CTL',
+    areas: [
+      { code: 'CTL', name: 'Cherthala Town', name_ml: 'ചേർത്തല ടൗൺ' },
+      { code: 'XRY', name: 'X-Ray Junction', name_ml: 'എക്സ്-റേ ജംഗ്ഷൻ' },
+      { code: 'MTP', name: 'Muttom', name_ml: 'മുട്ടം' },
+    ],
+  },
+  {
+    slug: 'arookutty-gp',
+    localBodyName: 'Arookutty Grama Panchayat',
+    localBodyNameMl: 'അരൂക്കുറ്റി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'ARK',
+    areas: [
+      { code: 'ARK', name: 'Arookutty Center', name_ml: 'അരൂക്കുറ്റി സെന്റർ' },
+      { code: 'VDL', name: 'Vaduthala', name_ml: 'വടുതല' },
+    ],
+  },
+  {
+    slug: 'aroor-gp',
+    localBodyName: 'Aroor Grama Panchayat',
+    localBodyNameMl: 'അരൂർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'ARO',
+    areas: [
+      { code: 'ARO', name: 'Aroor Junction', name_ml: 'അരൂർ ജംഗ്ഷൻ' },
+      { code: 'CDR', name: 'Chandiroor', name_ml: 'ചന്ദിരൂർ' },
+    ],
+  },
+  {
+    slug: 'chennam-pallippuram-gp',
+    localBodyName: 'Chennam Pallippuram Grama Panchayat',
+    localBodyNameMl: 'ചേന്നം പള്ളിപ്പുറം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CNP',
+    areas: [
+      { code: 'CNP', name: 'Pallippuram Center', name_ml: 'പള്ളിപ്പുറം സെന്റർ' },
+      { code: 'TRN', name: 'Thirunalloor', name_ml: 'തിരുനല്ലൂർ' },
+    ],
+  },
+  {
+    slug: 'cherthala-south-gp',
+    localBodyName: 'Cherthala South Grama Panchayat',
+    localBodyNameMl: 'ചേർത്തല സൗത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CTS',
+    areas: [
+      { code: 'CTS', name: 'Cherthala South', name_ml: 'ചേർത്തല സൗത്ത്' },
+      { code: 'ART', name: 'Arthunkal', name_ml: 'അർത്തുങ്കൽ' },
+    ],
+  },
+  {
+    slug: 'ezhupunna-gp',
+    localBodyName: 'Ezhupunna Grama Panchayat',
+    localBodyNameMl: 'എഴുപുന്ന ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'EZP',
+    areas: [
+      { code: 'EZP', name: 'Ezhupunna Center', name_ml: 'എഴുപുന്ന സെന്റർ' },
+      { code: 'NRK', name: 'Neendakara', name_ml: 'നീണ്ടകര' },
+    ],
+  },
+  {
+    slug: 'kadakkarappally-gp',
+    localBodyName: 'Kadakkarappally Grama Panchayat',
+    localBodyNameMl: 'കടക്കരപ്പള്ളി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KDK',
+    areas: [
+      { code: 'KDK', name: 'Kadakkarappally Center', name_ml: 'കടക്കരപ്പള്ളി സെന്റർ' },
+      { code: 'THK', name: 'Thankey', name_ml: 'തങ്കി' },
+    ],
+  },
+  {
+    slug: 'kanjikkuzhy-gp',
+    localBodyName: 'Kanjikkuzhy Grama Panchayat',
+    localBodyNameMl: 'കഞ്ഞിക്കുഴി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KJK',
+    areas: [
+      { code: 'KJK', name: 'Kanjikkuzhy Center', name_ml: 'കഞ്ഞിക്കുഴി സെന്റർ' },
+      { code: 'SLK', name: 'S.L. Puram', name_ml: 'എസ്.എൽ. പുരം' },
+    ],
+  },
+  {
+    slug: 'kodamthuruth-gp',
+    localBodyName: 'Kodamthuruth Grama Panchayat',
+    localBodyNameMl: 'കോടംതുരുത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KDT',
+    areas: [
+      { code: 'KDT', name: 'Kodamthuruth Center', name_ml: 'കോടംതുരുത്ത് സെന്റർ' },
+      { code: 'KTD', name: 'Kuthiathode East', name_ml: 'കുത്തിയതോട് ഈസ്റ്റ്' },
+    ],
+  },
+  {
+    slug: 'kuthiathode-gp',
+    localBodyName: 'Kuthiathode Grama Panchayat',
+    localBodyNameMl: 'കുത്തിയതോട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KUT',
+    areas: [
+      { code: 'KUT', name: 'Kuthiathode Center', name_ml: 'കുത്തിയതോട് സെന്റർ' },
+      { code: 'PTD', name: 'Parayakad', name_ml: 'പറയകാട്' },
+    ],
+  },
+  {
+    slug: 'mararikulam-north-gp',
+    localBodyName: 'Mararikulam North Grama Panchayat',
+    localBodyNameMl: 'മാരാരിക്കുളം നോർത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'MRN',
+    areas: [
+      { code: 'MRN', name: 'Mararikulam North', name_ml: 'മാരാരിക്കുളം നോർത്ത്' },
+      { code: 'CHV', name: 'Chethi', name_ml: 'ചെത്തി' },
+    ],
+  },
+  {
+    slug: 'panavally-gp',
+    localBodyName: 'Panavally Grama Panchayat',
+    localBodyNameMl: 'പാണാവള്ളി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PNV',
+    areas: [
+      { code: 'PNV', name: 'Panavally Center', name_ml: 'പാണാവള്ളി സെന്റർ' },
+      { code: 'POO', name: 'Poochakkal', name_ml: 'പൂച്ചാക്കൽ' },
+    ],
+  },
+  {
+    slug: 'pattanakkad-gp',
+    localBodyName: 'Pattanakkad Grama Panchayat',
+    localBodyNameMl: 'പട്ടണക്കാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PTK',
+    areas: [
+      { code: 'PTK', name: 'Pattanakkad Center', name_ml: 'പട്ടണക്കാട് സെന്റർ' },
+      { code: 'AND', name: 'Andhakaranazhi', name_ml: 'അന്ധകാരനഴി' },
+    ],
+  },
+  {
+    slug: 'perumbalam-gp',
+    localBodyName: 'Perumbalam Grama Panchayat',
+    localBodyNameMl: 'പെരുമ്പളം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PBL',
+    areas: [
+      { code: 'PBL', name: 'Perumbalam Center', name_ml: 'പെരുമ്പളം സെന്റർ' },
+      { code: 'PBL', name: 'Perumbalam Jetty', name_ml: 'പെരുമ്പളം ജെട്ടി' },
+    ],
+  },
+  {
+    slug: 'thaikattussery-gp',
+    localBodyName: 'Thaikattussery Grama Panchayat',
+    localBodyNameMl: 'തൈക്കാട്ടുശ്ശേരി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TKS',
+    areas: [
+      { code: 'TKS', name: 'Thaikattussery Center', name_ml: 'തൈക്കാട്ടുശ്ശേരി സെന്റർ' },
+      { code: 'ULV', name: 'Ulavaypu', name_ml: 'ഉളവയ്പ്' },
+    ],
+  },
+  {
+    slug: 'thanneermukkom-gp',
+    localBodyName: 'Thanneermukkom Grama Panchayat',
+    localBodyNameMl: 'തണ്ണീർമുക്കം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TNM',
+    areas: [
+      { code: 'TNM', name: 'Thanneermukkom Bund', name_ml: 'തണ്ണീർമുക്കം ബണ്ട്' },
+      { code: 'VRM', name: 'Varanam', name_ml: 'വാരണം' },
+    ],
+  },
+  {
+    slug: 'thuravoor-gp',
+    localBodyName: 'Thuravoor Grama Panchayat',
+    localBodyNameMl: 'തുറവൂർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TRV',
+    areas: [
+      { code: 'TRV', name: 'Thuravoor Junction', name_ml: 'തുറവൂർ ജംഗ്ഷൻ' },
+      { code: 'VLR', name: 'Valamangalam', name_ml: 'വളമംഗലം' },
+    ],
+  },
+  {
+    slug: 'vayalar-gp',
+    localBodyName: 'Vayalar Grama Panchayat',
+    localBodyNameMl: 'വയലാർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'VYL',
+    areas: [
+      { code: 'VYL', name: 'Vayalar Center', name_ml: 'വയലാർ സെന്റർ' },
+      { code: 'KLN', name: 'Kalavamkodam', name_ml: 'കളവംകോടം' },
+    ],
+  },
+  // Ambalappuzha Taluk (9 Live Local Bodies)
+  {
+    slug: 'alappuzha-municipality',
+    localBodyName: 'Alappuzha Municipality',
+    localBodyNameMl: 'ആലപ്പുഴ നഗരസഭ',
+    localBodyCode: 'ALP',
+    areas: [
+      { code: 'ALP', name: 'Alappuzha Town / Boat Jetty', name_ml: 'ആലപ്പുഴ ടൗൺ' },
+      { code: 'BCH', name: 'Alappuzha Beach', name_ml: 'ആലപ്പുഴ ബീച്ച്' },
+      { code: 'MLL', name: 'Mullakkal', name_ml: 'മുല്ലയ്ക്കൽ' },
+      { code: 'ZLM', name: 'Zillah Court Ward', name_ml: 'ജില്ലാ കോടതി വാർഡ്' },
+    ],
+  },
+  {
+    slug: 'ambalappuzha-north-gp',
+    localBodyName: 'Ambalappuzha North Grama Panchayat',
+    localBodyNameMl: 'അമ്പലപ്പുഴ നോർത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'AMN',
+    areas: [
+      { code: 'AMN', name: 'Ambalappuzha North', name_ml: 'അമ്പലപ്പുഴ നോർത്ത്' },
+      { code: 'KMC', name: 'Kakkazham', name_ml: 'കക്കാഴം' },
+    ],
+  },
+  {
+    slug: 'ambalappuzha-south-gp',
+    localBodyName: 'Ambalappuzha South Grama Panchayat',
+    localBodyNameMl: 'അമ്പലപ്പുഴ സൗത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'AMS',
+    areas: [
+      { code: 'AMS', name: 'Ambalappuzha Temple Jn', name_ml: 'അമ്പലപ്പുഴ ക്ഷേത്രം ജംഗ്ഷൻ' },
+      { code: 'KRD', name: 'Karumadi', name_ml: 'കരുമാടി' },
+    ],
+  },
+  {
+    slug: 'aryad-gp',
+    localBodyName: 'Aryad Grama Panchayat',
+    localBodyNameMl: 'ആര്യാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'ARY',
+    areas: [
+      { code: 'ARY', name: 'Aryad Center', name_ml: 'ആര്യാട് സെന്റർ' },
+      { code: 'KMD', name: 'Komalapuram', name_ml: 'കോമളപുരം' },
+    ],
+  },
+  {
+    slug: 'mannanchery-gp',
+    localBodyName: 'Mannanchery Grama Panchayat',
+    localBodyNameMl: 'മണ്ണഞ്ചേരി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'MNC',
+    areas: [
+      { code: 'MNC', name: 'Mannanchery Center', name_ml: 'മണ്ണഞ്ചേരി സെന്റർ' },
+      { code: 'KLV', name: 'Kalavoor', name_ml: 'കലവൂർ' },
+    ],
+  },
+  {
+    slug: 'mararikulam-south-gp',
+    localBodyName: 'Mararikulam South Grama Panchayat',
+    localBodyNameMl: 'മാരാരിക്കുളം സൗത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'MRS',
+    areas: [
+      { code: 'MRS', name: 'Marari Beach / South', name_ml: 'മാരാരി ബീച്ച്' },
+      { code: 'PTK', name: 'Pathirappally', name_ml: 'പാതിരപ്പള്ളി' },
+    ],
+  },
+  {
+    slug: 'punnapra-north-gp',
+    localBodyName: 'Punnapra North Grama Panchayat',
+    localBodyNameMl: 'പുന്നപ്ര നോർത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PPN',
+    areas: [
+      { code: 'PPN', name: 'Punnapra North', name_ml: 'പുന്നപ്ര നോർത്ത്' },
+      { code: 'VND', name: 'Vandanam Medical College', name_ml: 'വണ്ടാനം മെഡിക്കൽ കോളേജ്' },
+    ],
+  },
+  {
+    slug: 'punnapra-south-gp',
+    localBodyName: 'Punnapra South Grama Panchayat',
+    localBodyNameMl: 'പുന്നപ്ര സൗത്ത് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PPS',
+    areas: [
+      { code: 'PPS', name: 'Punnapra South', name_ml: 'പുന്നപ്ര സൗത്ത്' },
+      { code: 'ARV', name: 'Aravukad', name_ml: 'അറവുകാട്' },
+    ],
+  },
+  {
+    slug: 'purakkad-gp',
+    localBodyName: 'Purakkad Grama Panchayat',
+    localBodyNameMl: 'പുറക്കാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PRK',
+    areas: [
+      { code: 'PRK', name: 'Purakkad Center', name_ml: 'പുറക്കാട് സെന്റർ' },
+      { code: 'TTH', name: 'Thottappally', name_ml: 'തോട്ടപ്പള്ളി' },
+    ],
+  },
+  // Kuttanad Taluk (12 Live Local Bodies)
+  {
+    slug: 'champakulam-gp',
+    localBodyName: 'Champakulam Grama Panchayat',
+    localBodyNameMl: 'ചമ്പക്കുളം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CMK',
+    areas: [
+      { code: 'CMK', name: 'Champakulam Center', name_ml: 'ചമ്പക്കുളം സെന്റർ' },
+      { code: 'KND', name: 'Kandankary', name_ml: 'കണ്ടങ്കരി' },
+    ],
+  },
+  {
+    slug: 'edathua-gp',
+    localBodyName: 'Edathua Grama Panchayat',
+    localBodyNameMl: 'എടത്വ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'EDT',
+    areas: [
+      { code: 'EDT', name: 'Edathua Town', name_ml: 'എടത്വ ടൗൺ' },
+      { code: 'PCK', name: 'Pacha', name_ml: 'പച്ച' },
+    ],
+  },
+  {
+    slug: 'kainakary-gp',
+    localBodyName: 'Kainakary Grama Panchayat',
+    localBodyNameMl: 'കൈനകരി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KNK',
+    areas: [
+      { code: 'KNK', name: 'Kainakary Center', name_ml: 'കൈനകരി സെന്റർ' },
+      { code: 'KTM', name: 'Kuttamangalam', name_ml: 'കുട്ടമംഗലം' },
+    ],
+  },
+  {
+    slug: 'kavalam-gp',
+    localBodyName: 'Kavalam Grama Panchayat',
+    localBodyNameMl: 'കാവാലം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'KVL',
+    areas: [
+      { code: 'KVL', name: 'Kavalam Center', name_ml: 'കാവാലം സെന്റർ' },
+      { code: 'LSP', name: 'Lisieux / Kunnumma', name_ml: 'കുന്നുമ്മ' },
+    ],
+  },
+  {
+    slug: 'muttar-gp',
+    localBodyName: 'Muttar Grama Panchayat',
+    localBodyNameMl: 'മുട്ടാർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'MTR',
+    areas: [
+      { code: 'MTR', name: 'Muttar Center', name_ml: 'മുട്ടാർ സെന്റർ' },
+      { code: 'MTC', name: 'Mithrakary', name_ml: 'മിത്രക്കരി' },
+    ],
+  },
+  {
+    slug: 'nedumudi-gp',
+    localBodyName: 'Nedumudi Grama Panchayat',
+    localBodyNameMl: 'നെടുമുടി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'NDM',
+    areas: [
+      { code: 'NDM', name: 'Nedumudi Center', name_ml: 'നെടുമുടി സെന്റർ' },
+      { code: 'MNK', name: 'Mankombu', name_ml: 'മങ്കൊമ്പ്' },
+    ],
+  },
+  {
+    slug: 'neelamperoor-gp',
+    localBodyName: 'Neelamperoor Grama Panchayat',
+    localBodyNameMl: 'നീലംപേരൂർ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'NLP',
+    areas: [
+      { code: 'NLP', name: 'Neelamperoor Center', name_ml: 'നീലംപേരൂർ സെന്റർ' },
+      { code: 'ERB', name: 'Eara', name_ml: 'ഈര' },
+    ],
+  },
+  {
+    slug: 'pulincunnoo-gp',
+    localBodyName: 'Pulincunnoo Grama Panchayat',
+    localBodyNameMl: 'പുളിങ്കുന്ന് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PLC',
+    areas: [
+      { code: 'PLC', name: 'Pulincunnoo Center', name_ml: 'പുളിങ്കുന്ന് സെന്റർ' },
+      { code: 'KNR', name: 'Kannady', name_ml: 'കണ്ണാടി' },
+    ],
+  },
+  {
+    slug: 'ramankary-gp',
+    localBodyName: 'Ramankary Grama Panchayat',
+    localBodyNameMl: 'രാമങ്കരി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'RMK',
+    areas: [
+      { code: 'RMK', name: 'Ramankary Center', name_ml: 'രാമങ്കരി സെന്റർ' },
+      { code: 'MNP', name: 'Manalady', name_ml: 'മണലാടി' },
+    ],
+  },
+  {
+    slug: 'thakazhy-gp',
+    localBodyName: 'Thakazhy Grama Panchayat',
+    localBodyNameMl: 'തകഴി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TKZ',
+    areas: [
+      { code: 'TKZ', name: 'Thakazhy Center', name_ml: 'തകഴി സെന്റർ' },
+      { code: 'KLK', name: 'Kelamangalam', name_ml: 'കേളമംഗലം' },
+    ],
+  },
+  {
+    slug: 'thalavady-gp',
+    localBodyName: 'Thalavady Grama Panchayat',
+    localBodyNameMl: 'തലവടി ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TLV',
+    areas: [
+      { code: 'TLV', name: 'Thalavady Center', name_ml: 'തലവടി സെന്റർ' },
+      { code: 'NRN', name: 'Neerettupuram', name_ml: 'നീരേറ്റുപുരം' },
+    ],
+  },
+  {
+    slug: 'veliyanad-gp',
+    localBodyName: 'Veliyanad Grama Panchayat',
+    localBodyNameMl: 'വെളിയനാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'VLY',
+    areas: [
+      { code: 'VLY', name: 'Veliyanad Center', name_ml: 'വെളിയനാട് സെന്റർ' },
+      { code: 'KDM', name: 'Kidangara', name_ml: 'കിടങ്ങറ' },
+    ],
+  },
+  // Mavelikkara Taluk (11 Live Local Bodies)
+  {
+    slug: 'mavelikkara-municipality',
+    localBodyName: 'Mavelikkara Municipality',
+    localBodyNameMl: 'മാവേലിക്കര നഗരസഭ',
+    localBodyCode: 'MVK',
+    areas: [
+      { code: 'MVK', name: 'Mavelikkara Town', name_ml: 'മാവേലിക്കര ടൗൺ' },
+      { code: 'KND', name: 'Kandiyoor', name_ml: 'കണ്ടിയൂർ' },
+      { code: 'PTN', name: 'Punnammoodu', name_ml: 'പുന്നമ്മൂട്' },
+    ],
+  },
+  {
+    slug: 'bharanikkavu-gp',
+    localBodyName: 'Bharanikkavu Grama Panchayat',
+    localBodyNameMl: 'ഭരണിക്കാവ് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'BHK',
+    areas: [
+      { code: 'BHK', name: 'Bharanikkavu Center', name_ml: 'ഭരണിക്കാവ് സെന്റർ' },
+      { code: 'KTT', name: 'Kattanam', name_ml: 'കട്ടണം' },
+    ],
+  },
+  {
+    slug: 'chettikulangara-gp',
+    localBodyName: 'Chettikulangara Grama Panchayat',
+    localBodyNameMl: 'ചെട്ടികുളങ്ങര ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CTK',
+    areas: [
+      { code: 'CTK', name: 'Chettikulangara Center', name_ml: 'ചെട്ടികുളങ്ങര സെന്റർ' },
+      { code: 'ERM', name: 'Erezha', name_ml: 'ഇറഴ' },
+    ],
+  },
+  {
+    slug: 'chennithala-gp',
+    localBodyName: 'Chennithala Thriperumthura Grama Panchayat',
+    localBodyNameMl: 'ചെന്നിത്തല തൃപ്പെരുന്തുറ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CNT',
+    areas: [
+      { code: 'CNT', name: 'Chennithala Center', name_ml: 'ചെന്നിത്തല സെന്റർ' },
+      { code: 'TRP', name: 'Thriperumthura', name_ml: 'തൃപ്പെരുന്തുറ' },
+    ],
+  },
+  {
+    slug: 'chunakkara-gp',
+    localBodyName: 'Chunakkara Grama Panchayat',
+    localBodyNameMl: 'ചുനക്കര ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'CNK',
+    areas: [
+      { code: 'CNK', name: 'Chunakkara Center', name_ml: 'ചുനക്കര സെന്റർ' },
+      { code: 'KRM', name: 'Komalloor', name_ml: 'കോമല്ലൂർ' },
+    ],
+  },
+  {
+    slug: 'thamarakulam-gp',
+    localBodyName: 'Mavelikkara Thamarakulam Grama Panchayat',
+    localBodyNameMl: 'മാവേലിക്കര താമരക്കുളം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TMK',
+    areas: [
+      { code: 'TMK', name: 'Thamarakulam Center', name_ml: 'താമരക്കുളം സെന്റർ' },
+      { code: 'CVD', name: 'Chavady', name_ml: 'ചാവടി' },
+    ],
+  },
+  {
+    slug: 'thekkekkara-gp',
+    localBodyName: 'Mavelikkara Thekkekkara Grama Panchayat',
+    localBodyNameMl: 'മാവേലിക്കര തെക്കേക്കര ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TKK',
+    areas: [
+      { code: 'TKK', name: 'Thekkekkara Center', name_ml: 'തെക്കേക്കര സെന്റർ' },
+      { code: 'KRY', name: 'Kurathikad', name_ml: 'കുറത്തികാട്' },
+    ],
+  },
+  {
+    slug: 'nooranad-gp',
+    localBodyName: 'Nooranad Grama Panchayat',
+    localBodyNameMl: 'നൂറനാട് ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'NRD',
+    areas: [
+      { code: 'NRD', name: 'Nooranad / Padanilam', name_ml: 'നൂറനാട് / പടനിലം' },
+      { code: 'PLM', name: 'Pulimel', name_ml: 'പുലിമേൽ' },
+    ],
+  },
+  {
+    slug: 'palamel-gp',
+    localBodyName: 'Palamel Grama Panchayat',
+    localBodyNameMl: 'പാലമേൽ ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'PML',
+    areas: [
+      { code: 'PML', name: 'Palamel Center', name_ml: 'പാലമേൽ സെന്റർ' },
+      { code: 'KDK', name: 'Kudassanad', name_ml: 'കുടശ്ശനാട്' },
+    ],
+  },
+  {
+    slug: 'thazhakara-gp',
+    localBodyName: 'Thazhakara Grama Panchayat',
+    localBodyNameMl: 'തഴക്കര ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'TZK',
+    areas: [
+      { code: 'TZK', name: 'Thazhakara Center', name_ml: 'തഴക്കര സെന്റർ' },
+      { code: 'KLL', name: 'Kallimel West', name_ml: 'കല്ലിമേൽ വെസ്റ്റ്' },
+    ],
+  },
+  {
+    slug: 'vallikunnam-gp',
+    localBodyName: 'Vallikunnam Grama Panchayat',
+    localBodyNameMl: 'വള്ളികുന്നം ഗ്രാമപഞ്ചായത്ത്',
+    localBodyCode: 'VLK',
+    areas: [
+      { code: 'VLK', name: 'Vallikunnam Center', name_ml: 'വള്ളികുന്നം സെന്റർ' },
+      { code: 'KMB', name: 'Kambisserry', name_ml: 'കമ്പിശ്ശേരി' },
+    ],
+  },
 ];
 
 export function getLocalBodyCodeConfig(slug: string): LocalBodyCodeConfig {
