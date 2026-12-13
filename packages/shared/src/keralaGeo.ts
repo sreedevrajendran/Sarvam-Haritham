@@ -121,6 +121,81 @@ export const MAVELIKKARA_LOCAL_BODIES: StaticLocalBody[] = [
   { name: 'Vallikunnam Grama Panchayat', name_ml: 'വള്ളികുന്നം ഗ്രാമപഞ്ചായത്ത്', slug: 'vallikunnam-gp', type: 'grama_panchayat', lat: 9.1268, lng: 76.5572 },
 ];
 
+export const ADOOR_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Adoor Municipality', name_ml: 'അടൂർ നഗരസഭ', slug: 'adoor-municipality', type: 'municipality', lat: 9.1526, lng: 76.7358 },
+  { name: 'Pandalam Municipality', name_ml: 'പന്തളം നഗരസഭ', slug: 'pandalam-municipality', type: 'municipality', lat: 9.2254, lng: 76.6782 },
+  { name: 'Enadimangalam Grama Panchayat', name_ml: 'ഏനാദിമംഗലം ഗ്രാമപഞ്ചായത്ത്', slug: 'enadimangalam-gp', type: 'grama_panchayat', lat: 9.1225, lng: 76.8124 },
+  { name: 'Erathu Grama Panchayat', name_ml: 'ഏറത്ത് ഗ്രാമപഞ്ചായത്ത്', slug: 'erathu-gp', type: 'grama_panchayat', lat: 9.1362, lng: 76.7265 },
+  { name: 'Ezhamkulam Grama Panchayat', name_ml: 'ഏഴംകുളം ഗ്രാമപഞ്ചായത്ത്', slug: 'ezhamkulam-gp', type: 'grama_panchayat', lat: 9.1635, lng: 76.7745 },
+  { name: 'Kadampanad Grama Panchayat', name_ml: 'കടമ്പനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'kadampanad-gp', type: 'grama_panchayat', lat: 9.0928, lng: 76.6952 },
+  { name: 'Kodumon Grama Panchayat', name_ml: 'കൊടുമൺ ഗ്രാമപഞ്ചായത്ത്', slug: 'kodumon-gp', type: 'grama_panchayat', lat: 9.1924, lng: 76.7728 },
+  { name: 'Pallickal Grama Panchayat', name_ml: 'പള്ളിക്കൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'pallickal-gp', type: 'grama_panchayat', lat: 9.1462, lng: 76.6738 },
+  { name: 'Pandalam Thekkekkara Grama Panchayat', name_ml: 'പന്തളം തെക്കേക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'pandalam-thekkekkara-gp', type: 'grama_panchayat', lat: 9.2054, lng: 76.6924 },
+];
+
+export const KONNI_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Konni Grama Panchayat', name_ml: 'കോന്നി ഗ്രാമപഞ്ചായത്ത്', slug: 'konni-gp', type: 'grama_panchayat', lat: 9.2292, lng: 76.8492 },
+  { name: 'Aruvappulam Grama Panchayat', name_ml: 'അരുവാപ്പുലം ഗ്രാമപഞ്ചായത്ത്', slug: 'aruvappulam-gp', type: 'grama_panchayat', lat: 9.2215, lng: 76.8758 },
+  { name: 'Chittar Grama Panchayat', name_ml: 'ചിറ്റാർ ഗ്രാമപഞ്ചായത്ത്', slug: 'chittar-gp', type: 'grama_panchayat', lat: 9.3365, lng: 76.9428 },
+  { name: 'Kalanjoor Grama Panchayat', name_ml: 'കലഞ്ഞൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kalanjoor-gp', type: 'grama_panchayat', lat: 9.1452, lng: 76.8495 },
+  { name: 'Malayalapuzha Grama Panchayat', name_ml: 'മലയാലപ്പുഴ ഗ്രാമപഞ്ചായത്ത്', slug: 'malayalapuzha-gp', type: 'grama_panchayat', lat: 9.2615, lng: 76.8352 },
+  { name: 'Mylapra Grama Panchayat', name_ml: 'മൈലപ്ര ഗ്രാമപഞ്ചായത്ത്', slug: 'mylapra-gp', type: 'grama_panchayat', lat: 9.2598, lng: 76.8092 },
+  { name: 'Pramadom Grama Panchayat', name_ml: 'പ്രമാടം ഗ്രാമപഞ്ചായത്ത്', slug: 'pramadom-gp', type: 'grama_panchayat', lat: 9.2165, lng: 76.8125 },
+  { name: 'Seethathodu Grama Panchayat', name_ml: 'സീതത്തോട് ഗ്രാമപഞ്ചായത്ത്', slug: 'seethathodu-gp', type: 'grama_panchayat', lat: 9.3185, lng: 76.9825 },
+  { name: 'Thannithodu Grama Panchayat', name_ml: 'തണ്ണിത്തോട് ഗ്രാമപഞ്ചായത്ത്', slug: 'thannithodu-gp', type: 'grama_panchayat', lat: 9.2562, lng: 76.9245 },
+  { name: 'Vallicode Grama Panchayat', name_ml: 'വള്ളിക്കോട് ഗ്രാമപഞ്ചായത്ത്', slug: 'vallicode-gp', type: 'grama_panchayat', lat: 9.2185, lng: 76.7792 },
+];
+
+export const KOZHENCHERRY_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Pathanamthitta Municipality', name_ml: 'പത്തനംതിട്ട നഗരസഭ', slug: 'pathanamthitta-municipality', type: 'municipality', lat: 9.2648, lng: 76.7870 },
+  { name: 'Aranmula Grama Panchayat', name_ml: 'ആറന്മുള ഗ്രാമപഞ്ചായത്ത്', slug: 'aranmula-gp', type: 'grama_panchayat', lat: 9.3278, lng: 76.6882 },
+  { name: 'Chenneerkara Grama Panchayat', name_ml: 'ചെന്നീർക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'chenneerkara-gp', type: 'grama_panchayat', lat: 9.2422, lng: 76.7325 },
+  { name: 'Elanthoor Grama Panchayat', name_ml: 'ഇലന്തൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'elanthoor-gp', type: 'grama_panchayat', lat: 9.2952, lng: 76.7425 },
+  { name: 'Kozhencherry Grama Panchayat', name_ml: 'കോഴഞ്ചേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'kozhencherry-gp', type: 'grama_panchayat', lat: 9.3362, lng: 76.7115 },
+  { name: 'Kulanada Grama Panchayat', name_ml: 'കുളനട ഗ്രാമപഞ്ചായത്ത്', slug: 'kulanada-gp', type: 'grama_panchayat', lat: 9.2485, lng: 76.6885 },
+  { name: 'Mallapuzhassery Grama Panchayat', name_ml: 'മല്ലപ്പുഴശ്ശേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'mallapuzhassery-gp', type: 'grama_panchayat', lat: 9.3215, lng: 76.7275 },
+  { name: 'Mezhuveli Grama Panchayat', name_ml: 'മെഴുവേലി ഗ്രാമപഞ്ചായത്ത്', slug: 'mezhuveli-gp', type: 'grama_panchayat', lat: 9.2915, lng: 76.6782 },
+  { name: 'Naranganam Grama Panchayat', name_ml: 'നാരങ്ങാനം ഗ്രാമപഞ്ചായത്ത്', slug: 'naranganam-gp', type: 'grama_panchayat', lat: 9.3285, lng: 76.7625 },
+  { name: 'Omalloor Grama Panchayat', name_ml: 'ഓമല്ലൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'omalloor-gp', type: 'grama_panchayat', lat: 9.2425, lng: 76.7685 },
+];
+
+export const MALLAPPALLY_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Mallappally Grama Panchayat', name_ml: 'മല്ലപ്പള്ളി ഗ്രാമപഞ്ചായത്ത്', slug: 'mallappally-gp', type: 'grama_panchayat', lat: 9.4495, lng: 76.6525 },
+  { name: 'Anicadu Grama Panchayat', name_ml: 'ആനിക്കാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'anicadu-gp', type: 'grama_panchayat', lat: 9.4765, lng: 76.6712 },
+  { name: 'Ezhumattoor Grama Panchayat', name_ml: 'എഴുമറ്റൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'ezhumattoor-gp', type: 'grama_panchayat', lat: 9.4065, lng: 76.6852 },
+  { name: 'Kallooppara Grama Panchayat', name_ml: 'കല്ലൂപ്പാറ ഗ്രാമപഞ്ചായത്ത്', slug: 'kallooppara-gp', type: 'grama_panchayat', lat: 9.4135, lng: 76.6425 },
+  { name: 'Kottanad Grama Panchayat', name_ml: 'കൊറ്റനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'kottanad-gp', type: 'grama_panchayat', lat: 9.4235, lng: 76.7425 },
+  { name: 'Kottangal Grama Panchayat', name_ml: 'കോട്ടാങ്ങൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'kottangal-gp', type: 'grama_panchayat', lat: 9.4615, lng: 76.7295 },
+  { name: 'Kunnamthanam Grama Panchayat', name_ml: 'കുന്നന്താനം ഗ്രാമപഞ്ചായത്ത്', slug: 'kunnamthanam-gp', type: 'grama_panchayat', lat: 9.4395, lng: 76.6095 },
+  { name: 'Puramattom Grama Panchayat', name_ml: 'പുറമറ്റം ഗ്രാമപഞ്ചായത്ത്', slug: 'puramattom-gp', type: 'grama_panchayat', lat: 9.3665, lng: 76.6625 },
+  { name: 'Thelliyoor Grama Panchayat', name_ml: 'തെള്ളിയൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'thelliyoor-gp', type: 'grama_panchayat', lat: 9.3925, lng: 76.7125 },
+];
+
+export const RANNI_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Ranni Grama Panchayat', name_ml: 'റാന്നി ഗ്രാമപഞ്ചായത്ത്', slug: 'ranni-gp', type: 'grama_panchayat', lat: 9.3865, lng: 76.7852 },
+  { name: 'Ayroor Grama Panchayat', name_ml: 'അയിരൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'ayroor-gp', type: 'grama_panchayat', lat: 9.3545, lng: 76.7195 },
+  { name: 'Cherukole Grama Panchayat', name_ml: 'ചെറുകോൽ ഗ്രാമപഞ്ചായത്ത്', slug: 'cherukole-gp', type: 'grama_panchayat', lat: 9.3565, lng: 76.7525 },
+  { name: 'Naranammoozhy Grama Panchayat', name_ml: 'നാറാണംമൂഴി ഗ്രാമപഞ്ചായത്ത്', slug: 'naranammoozhy-gp', type: 'grama_panchayat', lat: 9.3725, lng: 76.8495 },
+  { name: 'Ranni Angadi Grama Panchayat', name_ml: 'റാന്നി അങ്ങാടി ഗ്രാമപഞ്ചായത്ത്', slug: 'ranni-angadi-gp', type: 'grama_panchayat', lat: 9.3945, lng: 76.7745 },
+  { name: 'Ranni Pazhavangadi Grama Panchayat', name_ml: 'റാന്നി പഴവങ്ങാടി ഗ്രാമപഞ്ചായത്ത്', slug: 'ranni-pazhavangadi-gp', type: 'grama_panchayat', lat: 9.3895, lng: 76.8125 },
+  { name: 'Ranni Perunad Grama Panchayat', name_ml: 'റാന്നി പെരുനാട് ഗ്രാമപഞ്ചായത്ത്', slug: 'ranni-perunad-gp', type: 'grama_panchayat', lat: 9.3555, lng: 76.8795 },
+  { name: 'Vadasserikkara Grama Panchayat', name_ml: 'വടശ്ശേരിക്കര ഗ്രാമപഞ്ചായത്ത്', slug: 'vadasserikkara-gp', type: 'grama_panchayat', lat: 9.3295, lng: 76.8355 },
+  { name: 'Vechoochira Grama Panchayat', name_ml: 'വെച്ചൂച്ചിറ ഗ്രാമപഞ്ചായത്ത്', slug: 'vechoochira-gp', type: 'grama_panchayat', lat: 9.4245, lng: 76.8545 },
+];
+
+export const THIRUVALLA_LOCAL_BODIES: StaticLocalBody[] = [
+  { name: 'Thiruvalla Municipality', name_ml: 'തിരുവല്ല നഗരസഭ', slug: 'thiruvalla-municipality', type: 'municipality', lat: 9.3853, lng: 76.5750 },
+  { name: 'Eraviperoor Grama Panchayat', name_ml: 'ഇരവിപേരൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'eraviperoor-gp', type: 'grama_panchayat', lat: 9.3735, lng: 76.6315 },
+  { name: 'Kadapra Grama Panchayat', name_ml: 'കടപ്ര ഗ്രാമപഞ്ചായത്ത്', slug: 'kadapra-gp', type: 'grama_panchayat', lat: 9.3495, lng: 76.5355 },
+  { name: 'Kaviyoor Grama Panchayat', name_ml: 'കവിയൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kaviyoor-gp', type: 'grama_panchayat', lat: 9.3925, lng: 76.6125 },
+  { name: 'Koipuram Grama Panchayat', name_ml: 'കോയിപ്രം ഗ്രാമപഞ്ചായത്ത്', slug: 'koipuram-gp', type: 'grama_panchayat', lat: 9.3535, lng: 76.6625 },
+  { name: 'Kuttoor Grama Panchayat', name_ml: 'കുറ്റൂർ ഗ്രാമപഞ്ചായത്ത്', slug: 'kuttoor-gp', type: 'grama_panchayat', lat: 9.3485, lng: 76.5795 },
+  { name: 'Nedumpuram Grama Panchayat', name_ml: 'നെടുമ്പുറം ഗ്രാമപഞ്ചായത്ത്', slug: 'nedumpuram-gp', type: 'grama_panchayat', lat: 9.3825, lng: 76.5325 },
+  { name: 'Niranam Grama Panchayat', name_ml: 'നിരണം ഗ്രാമപഞ്ചായത്ത്', slug: 'niranam-gp', type: 'grama_panchayat', lat: 9.3425, lng: 76.5125 },
+  { name: 'Peringara Grama Panchayat', name_ml: 'പെരിങ്ങര ഗ്രാമപഞ്ചായത്ത്', slug: 'peringara-gp', type: 'grama_panchayat', lat: 9.3835, lng: 76.5515 },
+  { name: 'Thottappuzhassery Grama Panchayat', name_ml: 'തോട്ടപ്പുഴശ്ശേരി ഗ്രാമപഞ്ചായത്ത്', slug: 'thottappuzhassery-gp', type: 'grama_panchayat', lat: 9.3565, lng: 76.6885 },
+];
+
 export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
   ...CHENGANNUR_LOCAL_BODIES,
   ...KARTHIKAPPALLY_LOCAL_BODIES,
@@ -128,6 +203,12 @@ export const LIVE_LOCAL_BODIES: StaticLocalBody[] = [
   ...AMBALAPPUZHA_LOCAL_BODIES,
   ...KUTTANAD_LOCAL_BODIES,
   ...MAVELIKKARA_LOCAL_BODIES,
+  ...ADOOR_LOCAL_BODIES,
+  ...KONNI_LOCAL_BODIES,
+  ...KOZHENCHERRY_LOCAL_BODIES,
+  ...MALLAPPALLY_LOCAL_BODIES,
+  ...RANNI_LOCAL_BODIES,
+  ...THIRUVALLA_LOCAL_BODIES,
 ];
 
 export const KERALA_DISTRICTS: StaticDistrict[] = [
@@ -163,14 +244,14 @@ export const KERALA_DISTRICTS: StaticDistrict[] = [
     name: 'Pathanamthitta',
     name_ml: 'പത്തനംതിട്ട',
     slug: 'pathanamthitta',
-    is_live: false,
+    is_live: true,
     taluks: [
-      { name: 'Adoor', name_ml: 'അടൂർ', slug: 'adoor', is_live: false },
-      { name: 'Kozhencherry', name_ml: 'കോഴഞ്ചേരി', slug: 'kozhencherry', is_live: false },
-      { name: 'Mallappally', name_ml: 'മല്ലപ്പള്ളി', slug: 'mallappally', is_live: false },
-      { name: 'Ranni', name_ml: 'റാന്നി', slug: 'ranni', is_live: false },
-      { name: 'Thiruvalla', name_ml: 'തിരുവല്ല', slug: 'thiruvalla', is_live: false },
-      { name: 'Konni', name_ml: 'കോന്നി', slug: 'konni', is_live: false },
+      { name: 'Adoor', name_ml: 'അടൂർ', slug: 'adoor', is_live: true, local_bodies: ADOOR_LOCAL_BODIES },
+      { name: 'Kozhencherry', name_ml: 'കോഴഞ്ചേരി', slug: 'kozhencherry', is_live: true, local_bodies: KOZHENCHERRY_LOCAL_BODIES },
+      { name: 'Mallappally', name_ml: 'മല്ലപ്പള്ളി', slug: 'mallappally', is_live: true, local_bodies: MALLAPPALLY_LOCAL_BODIES },
+      { name: 'Ranni', name_ml: 'റാന്നി', slug: 'ranni', is_live: true, local_bodies: RANNI_LOCAL_BODIES },
+      { name: 'Thiruvalla', name_ml: 'തിരുവല്ല', slug: 'thiruvalla', is_live: true, local_bodies: THIRUVALLA_LOCAL_BODIES },
+      { name: 'Konni', name_ml: 'കോന്നി', slug: 'konni', is_live: true, local_bodies: KONNI_LOCAL_BODIES },
     ],
   },
   {

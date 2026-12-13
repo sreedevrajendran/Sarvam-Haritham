@@ -177,7 +177,7 @@ function LocationPickerModal() {
             <h2 className="text-sm font-bold text-[#0F172A]">
               {lang === 'ml' ? 'നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞെടുക്കുക' : 'Select Your Location'}
             </h2>
-            <p className="text-[11px] text-slate-500">Alappuzha District (All 6 Taluks)</p>
+            <p className="text-[11px] text-slate-500">Alappuzha & Pathanamthitta Districts</p>
           </div>
           <button
             type="button"
