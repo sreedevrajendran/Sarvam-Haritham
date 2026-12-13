@@ -1,0 +1,25 @@
+name: Auto-Remove Cleaned Reports (7 Days)
+
+on:
+  schedule:
+    # Runs daily at 18:30 UTC (12:00 AM IST) to purge cleared cases older than 7 days
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  purge-cleaned:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call purge_old_cleaned_reports RPC
+        run: |
+          response=$(curl -s -w "\nHTTP:%{http_code}" -X POST \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/purge_old_cleaned_reports" \
+            -d '{}')
+          echo "$response"
+          status=$(echo "$response" | grep "HTTP:" | cut -d: -f2)
+          if [ "$status" -ge 400 ]; then
+            exit 1
+          fi

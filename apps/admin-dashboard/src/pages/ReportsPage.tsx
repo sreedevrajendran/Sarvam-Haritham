@@ -16,6 +16,7 @@ export function ReportsPage() {
   const [statusFilter, setStatusFilter] = useState<'all' | ReportStatus>('all');
   const [previewPhoto, setPreviewPhoto] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [purgeMsg, setPurgeMsg] = useState<string | null>(null);
 
   const loadReports = async () => {
     setLoading(true);
@@ -124,6 +125,18 @@ export function ReportsPage() {
     setRemovalRequests((prev) => prev.filter((item) => item.id !== req.id));
   };
 
+  const handlePurgeCleaned = async () => {
+    if (!isSupabaseConfigured) return;
+    const { data, error } = await supabase.rpc('purge_old_cleaned_reports');
+    if (error) {
+      setPurgeMsg(`Purge error: ${error.message}`);
+      return;
+    }
+    const count = (data as { deleted_count?: number } | null)?.deleted_count ?? 0;
+    setPurgeMsg(`Removed ${count} cleared report(s) older than 7 days.`);
+    await loadReports();
+  };
+
   const filtered = reports.filter((r) => {
     if (!search.trim()) return true;
     const q = search.toLowerCase();
@@ -211,8 +224,20 @@ export function ReportsPage() {
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h1 className="text-xl font-bold text-[#0F172A]">All Waste Reports</h1>
-        <div className="flex items-center gap-2">
+        <div>
+          <h1 className="text-xl font-bold text-[#0F172A]">All Waste Reports</h1>
+          <p className="text-[11px] text-slate-500">
+            Cleared cases & photos are automatically removed after 7 days to save storage.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handlePurgeCleaned}
+            className="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700"
+          >
+            Purge Cleaned (&gt;7d)
+          </button>
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -235,6 +260,12 @@ export function ReportsPage() {
           </select>
         </div>
       </div>
+
+      {purgeMsg && (
+        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-[#15803D] font-medium">
+          {purgeMsg}
+        </div>
+      )}
 
       <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
