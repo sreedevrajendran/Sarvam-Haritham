@@ -192,16 +192,25 @@ export function HomePage() {
         </div>
       )}
 
+      {/* Clean Developer-Style Welcome Header when signed in */}
+      {user && userName && (
+        <div className="flex items-center justify-between gap-3 px-0.5">
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              {lang === 'ml' ? 'സ്വാഗതം' : 'Welcome back'}
+            </p>
+            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[#0F172A] truncate">
+              {userName}
+            </h1>
+          </div>
+        </div>
+      )}
+
       {/* Top Row: 1st Card (Active vs Cleaned + Report Button) + District Banners */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* 1st Card: Strictly Active vs Cleaned Status & Report Button */}
         <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
-            {user && userName && (
-              <div className="text-xs font-semibold text-[#15803D] truncate">
-                {lang === 'ml' ? `സ്വാഗതം, ${userName}` : `Welcome, ${userName}`}
-              </div>
-            )}
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-4 tabular-nums">
                 <span>
