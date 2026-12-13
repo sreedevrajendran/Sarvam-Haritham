@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   UserCheck,
   LogOut,
+  Globe2,
 } from 'lucide-react';
 import { LSGD_WHATSAPP_DISPLAY, LSGD_WHATSAPP_NUMBER } from '@kerala-civic/shared';
 import { useLanguage } from '../lib/i18n';
@@ -85,8 +86,22 @@ export function SettingsPage() {
         </div>
       </div>
 
-      {/* Moved from Home: My Submitted Reports & LSGD WhatsApp */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {/* Moved from Home: Regions Directory, My Submitted Reports & LSGD WhatsApp */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <Link
+          to="/regions"
+          className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-lg hover:border-[#0F766E] transition"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <Globe2 className="w-5 h-5 text-[#0F766E] shrink-0" />
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-[#0F172A] truncate">{t('openRegions')}</div>
+              <div className="text-xs text-slate-500">14 Districts • Early Access</div>
+            </div>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
+        </Link>
+
         <Link
           to="/my-reports"
           className="flex items-center justify-between p-4 bg-white border border-slate-200 rounded-lg hover:border-[#0F766E] transition"
