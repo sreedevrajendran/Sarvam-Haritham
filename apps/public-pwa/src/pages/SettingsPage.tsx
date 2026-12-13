@@ -10,14 +10,18 @@ import {
   LogOut,
   Globe2,
   Lock,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { LSGD_WHATSAPP_DISPLAY, LSGD_WHATSAPP_NUMBER } from '@kerala-civic/shared';
 import { useLanguage } from '../lib/i18n';
+import { useTheme } from '../lib/theme';
 import { useAuth } from '../lib/auth';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 
 export function SettingsPage() {
   const { lang, setLang, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   const { user, userName, userEmail, signOut } = useAuth();
 
   return (
@@ -83,6 +87,46 @@ export function SettingsPage() {
             }`}
           >
             മലയാളം
+          </button>
+        </div>
+      </div>
+
+      {/* Appearance / Theme Switch */}
+      <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+        <div className="flex items-center gap-2">
+          {theme === 'dark' ? (
+            <Moon className="w-5 h-5 text-[#0F766E]" />
+          ) : (
+            <Sun className="w-5 h-5 text-[#0F766E]" />
+          )}
+          <h2 className="text-base font-bold text-[#0F172A]">
+            {lang === 'ml' ? 'തീം / Appearance' : 'Theme / Appearance'}
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => setTheme('light')}
+            className={`py-2.5 rounded-md border text-sm font-semibold inline-flex items-center justify-center gap-2 transition ${
+              theme === 'light'
+                ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                : 'bg-[#F8FAFC] text-[#0F172A] border-slate-300'
+            }`}
+          >
+            <Sun className="w-4 h-4" />
+            <span>{lang === 'ml' ? 'ലൈറ്റ്' : 'Light'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme('dark')}
+            className={`py-2.5 rounded-md border text-sm font-semibold inline-flex items-center justify-center gap-2 transition ${
+              theme === 'dark'
+                ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                : 'bg-[#F8FAFC] text-[#0F172A] border-slate-300'
+            }`}
+          >
+            <Moon className="w-4 h-4" />
+            <span>{lang === 'ml' ? 'ഡാർക്ക്' : 'Dark'}</span>
           </button>
         </div>
       </div>
