@@ -21,6 +21,7 @@ import {
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
+import { useLocationContext } from '../lib/location';
 import { GoogleLogo } from '../components/GoogleSignInButton';
 
 function formatRelativeTime(iso: string): string {
@@ -35,6 +36,7 @@ function formatRelativeTime(iso: string): string {
 export function HomePage() {
   const { lang, t } = useLanguage();
   const { user, userName, loading: authLoading } = useAuth();
+  const { location: selectedLocation } = useLocationContext();
   const navigate = useNavigate();
   const [dailyTop, setDailyTop] = useState<DailyTopDistrict | null>(null);
   const [mostCleanedDist, setMostCleanedDist] = useState<{
@@ -73,22 +75,46 @@ export function HomePage() {
       }
       setLoading(true);
       try {
-        const [dailyRes, activeRes, cleanedRes, recentRes, cleanedRowsRes, archCleanedRes] = await Promise.all([
+        let localBodyId: string | null = null;
+        if (selectedLocation?.localBodySlug) {
+          const { data: lbRow } = await supabase
+            .from('local_bodies')
+            .select('id')
+            .eq('slug', selectedLocation.localBodySlug)
+            .maybeSingle();
+          localBodyId = lbRow?.id ?? null;
+        }
+
+        let activeQ = supabase
+          .from('waste_reports')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', 'active');
+        let cleanedQ = supabase
+          .from('waste_reports')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', 'cleaned');
+        let recentQ = supabase
+          .from('waste_reports')
+          .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
+          .neq('status', 'spam')
+          .order('created_at', { ascending: false })
+          .limit(15);
+        let archCountQ = supabase
+          .from('cleaned_reports_archive')
+          .select('id', { count: 'exact', head: true });
+
+        if (localBodyId) {
+          activeQ = activeQ.eq('local_body_id', localBodyId);
+          cleanedQ = cleanedQ.eq('local_body_id', localBodyId);
+          recentQ = recentQ.eq('local_body_id', localBodyId);
+          archCountQ = archCountQ.eq('local_body_id', localBodyId);
+        }
+
+        const [dailyRes, activeRes, cleanedRes, recentRes, cleanedRowsRes, archCleanedRes, archCountRes] = await Promise.all([
           supabase.rpc('get_daily_top_district'),
-          supabase
-            .from('waste_reports')
-            .select('id', { count: 'exact', head: true })
-            .eq('status', 'active'),
-          supabase
-            .from('waste_reports')
-            .select('id', { count: 'exact', head: true })
-            .eq('status', 'cleaned'),
-          supabase
-            .from('waste_reports')
-            .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
-            .neq('status', 'spam')
-            .order('created_at', { ascending: false })
-            .limit(15),
+          activeQ,
+          cleanedQ,
+          recentQ,
           supabase
             .from('waste_reports')
             .select('district_id, district:districts(name, name_ml, slug)')
@@ -96,6 +122,7 @@ export function HomePage() {
           supabase
             .from('cleaned_reports_archive')
             .select('district_id, district:districts(name, name_ml, slug)'),
+          archCountQ,
         ]);
 
         if (dailyRes.data && dailyRes.data.length > 0) {
@@ -135,14 +162,14 @@ export function HomePage() {
         }
         setStats({
           active: activeRes.count ?? 0,
-          cleaned: (cleanedRes.count ?? 0) + (archCleanedRes.data?.length ?? 0),
+          cleaned: (cleanedRes.count ?? 0) + (archCountRes.count ?? 0),
         });
       } finally {
         setLoading(false);
       }
     }
     loadHomeData();
-  }, []);
+  }, [selectedLocation?.localBodySlug]);
 
   useEffect(() => {
     async function loadRankings() {
@@ -452,10 +479,17 @@ export function HomePage() {
 
         {/* Recent Verified Sightings Feed (Latest 2 + See All) */}
         <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-            <h2 className="text-sm font-bold tracking-tight text-[#0F172A]">
-              {lang === 'ml' ? 'ഏറ്റവും പുതിയ റിപ്പോർട്ടുകൾ' : 'Recent Verified Sightings'}
-            </h2>
+          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <h2 className="text-sm font-bold tracking-tight text-[#0F172A] truncate">
+                {lang === 'ml' ? 'ഏറ്റവും പുതിയ റിപ്പോർട്ടുകൾ' : 'Recent Verified Sightings'}
+              </h2>
+              {selectedLocation && (
+                <span className="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[10px] font-semibold text-[#0F766E] truncate max-w-[140px]">
+                  {lang === 'ml' ? selectedLocation.localBodyNameMl : selectedLocation.localBodyName}
+                </span>
+              )}
+            </div>
             <Link
               to="/map"
               className="text-xs font-semibold text-[#0F766E] hover:underline inline-flex items-center gap-1"
