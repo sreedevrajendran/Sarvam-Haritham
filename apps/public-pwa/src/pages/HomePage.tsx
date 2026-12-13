@@ -73,7 +73,7 @@ export function HomePage() {
       }
       setLoading(true);
       try {
-        const [dailyRes, activeRes, cleanedRes, recentRes, cleanedRowsRes] = await Promise.all([
+        const [dailyRes, activeRes, cleanedRes, recentRes, cleanedRowsRes, archCleanedRes] = await Promise.all([
           supabase.rpc('get_daily_top_district'),
           supabase
             .from('waste_reports')
@@ -93,6 +93,9 @@ export function HomePage() {
             .from('waste_reports')
             .select('district_id, district:districts(name, name_ml, slug)')
             .eq('status', 'cleaned'),
+          supabase
+            .from('cleaned_reports_archive')
+            .select('district_id, district:districts(name, name_ml, slug)'),
         ]);
 
         if (dailyRes.data && dailyRes.data.length > 0) {
@@ -101,15 +104,23 @@ export function HomePage() {
         if (recentRes.data) {
           setRecentReports(recentRes.data as WasteReport[]);
         }
-        if (cleanedRowsRes.data && cleanedRowsRes.data.length > 0) {
+        const allCleanedRows = [
+          ...((cleanedRowsRes.data || []) as unknown as Array<{
+            district_id: string;
+            district: { name: string; name_ml: string; slug: string } | null;
+          }>),
+          ...((archCleanedRes.data || []) as unknown as Array<{
+            district_id: string;
+            district: { name: string; name_ml: string; slug: string } | null;
+          }>),
+        ];
+
+        if (allCleanedRows.length > 0) {
           const counts = new Map<
             string,
             { name: string; name_ml: string; slug: string; count: number }
           >();
-          for (const row of cleanedRowsRes.data as unknown as Array<{
-            district_id: string;
-            district: { name: string; name_ml: string; slug: string } | null;
-          }>) {
+          for (const row of allCleanedRows) {
             if (!row.district) continue;
             const prev = counts.get(row.district_id);
             counts.set(row.district_id, {
@@ -124,7 +135,7 @@ export function HomePage() {
         }
         setStats({
           active: activeRes.count ?? 0,
-          cleaned: cleanedRes.count ?? 0,
+          cleaned: (cleanedRes.count ?? 0) + (archCleanedRes.data?.length ?? 0),
         });
       } finally {
         setLoading(false);

@@ -9,6 +9,7 @@ import {
   Bell,
   CheckCircle2,
   XCircle,
+  MapPin,
 } from 'lucide-react';
 import {
   MOCK_WASTE_REPORTS,
@@ -30,6 +31,9 @@ export function MyReportsPage() {
   const { lang, t } = useLanguage();
   const { user } = useAuth();
   const [reports, setReports] = useState<WasteReport[]>([]);
+  const [clearedArchive, setClearedArchive] = useState<
+    Array<{ id: string; location_name: string; verified_ist_timestamp: string }>
+  >([]);
   const [removalFeedback, setRemovalFeedback] = useState<ReportRemovalRequest[]>([]);
   const [openedRegions, setOpenedRegions] = useState<string[]>([]);
   const [requestedIds, setRequestedIds] = useState<string[]>(() => getRemovalRequestedIds());
@@ -86,6 +90,20 @@ export function MyReportsPage() {
       if (reqData) setRemovalFeedback(reqData as ReportRemovalRequest[]);
     }
 
+    // Load archived cleared cases (>7 days) for this user (location + reported date/time only)
+    if (user) {
+      const { data: archData } = await supabase
+        .from('cleaned_reports_archive')
+        .select('id, location_name, verified_ist_timestamp')
+        .eq('reporter_user_id', user.id)
+        .order('reported_at', { ascending: false });
+      if (archData) {
+        setClearedArchive(
+          archData as Array<{ id: string; location_name: string; verified_ist_timestamp: string }>
+        );
+      }
+    }
+
     // Load newly opened regions for this user
     if (user) {
       const { data: eaData } = await supabase
@@ -121,6 +139,39 @@ export function MyReportsPage() {
             {openedRegions.join(', ')} is now open for waste reporting.
           </div>
         </div>
+      )}
+
+      {/* Cleared Cases Archive (>7 Days): Count + Location + Reported Date & Time Only */}
+      {clearedArchive.length > 0 && (
+        <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-slate-200 bg-emerald-50/70 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#15803D]">
+                Cleared Cases (&gt;7 Days)
+              </h2>
+            </div>
+            <span className="font-mono text-xs font-bold text-[#15803D]">
+              {clearedArchive.length} cleared
+            </span>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {clearedArchive.map((item) => (
+              <div
+                key={item.id}
+                className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
+              >
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F172A] truncate">
+                  <MapPin className="w-3.5 h-3.5 text-[#0F766E] shrink-0" />
+                  <span className="truncate">{item.location_name}</span>
+                </span>
+                <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                  {item.verified_ist_timestamp}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Removal Request Status & Admin Feedback Notifications */}
