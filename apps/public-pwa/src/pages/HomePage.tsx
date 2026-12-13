@@ -238,46 +238,76 @@ export function HomePage() {
         {/* Right Column: Daily Most Polluted District + Most Cleaned District */}
         <div className="lg:col-span-6 space-y-3">
           {/* Daily Most Polluted District Banner */}
-          <section
-            onClick={() => {
-              navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
-            }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
-              }
-            }}
-            className="bg-white border border-slate-200 border-l-4 border-l-amber-600 rounded-lg p-4 cursor-pointer hover:bg-slate-50/70 transition"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-800">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                {t('dailyTopBannerTitle')}
-              </span>
-            </div>
+          {(() => {
+            const dailyCount = dailyTop?.report_count ?? 0;
+            const theme =
+              dailyCount > 50
+                ? {
+                    card: 'bg-red-50 border-red-200 border-l-red-600 hover:bg-red-100/70',
+                    label: 'text-red-800',
+                    icon: 'text-red-600',
+                    count: 'text-red-700',
+                    arrow: 'text-red-700',
+                  }
+                : dailyCount >= 10
+                  ? {
+                      card: 'bg-orange-50 border-orange-200 border-l-orange-500 hover:bg-orange-100/70',
+                      label: 'text-orange-800',
+                      icon: 'text-orange-600',
+                      count: 'text-orange-700',
+                      arrow: 'text-orange-700',
+                    }
+                  : {
+                      card: 'bg-yellow-50 border-yellow-200 border-l-yellow-500 hover:bg-yellow-100/70',
+                      label: 'text-yellow-800',
+                      icon: 'text-yellow-600',
+                      count: 'text-yellow-800',
+                      arrow: 'text-yellow-700',
+                    };
 
-            {dailyTop ? (
-              <div className="mt-2 flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-lg font-bold tracking-tight text-[#0F172A]">
-                    {lang === 'ml' ? dailyTop.district_name_ml : dailyTop.district_name}
-                  </div>
-                  <div className="text-xs text-slate-600 tabular-nums">
-                    <strong className="text-amber-700">{dailyTop.report_count}</strong>{' '}
-                    {lang === 'ml' ? 'റിപ്പോർട്ടുകൾ' : 'reports'} •{' '}
-                    <strong className="text-red-700">{dailyTop.active_count}</strong> active
-                  </div>
+            return (
+              <section
+                onClick={() => {
+                  navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    navigate(`/map?district=${dailyTop?.district_slug || 'alappuzha'}&range=24h`);
+                  }
+                }}
+                className={`border border-l-4 rounded-lg p-4 cursor-pointer transition ${theme.card}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider ${theme.label}`}>
+                    <AlertTriangle className={`w-3.5 h-3.5 ${theme.icon}`} />
+                    {t('dailyTopBannerTitle')}
+                  </span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#0F766E] shrink-0" />
-              </div>
-            ) : (
-              <div className="mt-2 text-xs text-slate-600">
-                {loading ? 'Loading IST daily ranking...' : 'Alappuzha — Tap to view 24h map'}
-              </div>
-            )}
-          </section>
+
+                {dailyTop ? (
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-lg font-bold tracking-tight text-[#0F172A]">
+                        {lang === 'ml' ? dailyTop.district_name_ml : dailyTop.district_name}
+                      </div>
+                      <div className="text-xs text-slate-700 tabular-nums">
+                        <strong className={theme.count}>{dailyTop.report_count}</strong>{' '}
+                        {lang === 'ml' ? 'റിപ്പോർട്ടുകൾ' : 'reports'} •{' '}
+                        <strong className="text-red-700">{dailyTop.active_count}</strong> active
+                      </div>
+                    </div>
+                    <ArrowUpRight className={`w-4 h-4 shrink-0 ${theme.arrow}`} />
+                  </div>
+                ) : (
+                  <div className="mt-2 text-xs text-slate-700">
+                    {loading ? 'Loading IST daily ranking...' : 'Alappuzha — Tap to view 24h map'}
+                  </div>
+                )}
+              </section>
+            );
+          })()}
 
           {/* Most Cleaned District Tag / Card */}
           <section
