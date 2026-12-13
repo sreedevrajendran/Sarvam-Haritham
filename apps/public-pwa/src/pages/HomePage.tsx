@@ -34,7 +34,7 @@ function formatRelativeTime(iso: string): string {
 
 export function HomePage() {
   const { lang, t } = useLanguage();
-  const { user, loading: authLoading, signInWithGoogle } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [dailyTop, setDailyTop] = useState<DailyTopDistrict | null>(null);
   const [mostCleanedDist, setMostCleanedDist] = useState<{
@@ -181,14 +181,13 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={signInWithGoogle}
+            <Link
+              to="/login"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold transition"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Continue with Google</span>
-            </button>
+            </Link>
           </div>
         </div>
       )}
