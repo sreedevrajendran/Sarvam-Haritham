@@ -5,7 +5,6 @@ import type { ReportRemovalRequest } from '@kerala-civic/shared';
 import {
   supabase,
   isSupabaseConfigured,
-  getSavedRemovalRequestIds,
   getSavedEarlyAccessTargets,
 } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
@@ -14,7 +13,7 @@ const SEEN_NOTIFS_KEY = 'gkg_seen_notif_ids';
 
 interface NotificationItem {
   id: string;
-  kind: 'removal_approved' | 'removal_rejected' | 'removal_pending' | 'area_live';
+  kind: 'removal_approved' | 'removal_rejected' | 'removal_pending' | 'area_live' | 'report_cleaned';
   title: string;
   subtitle: string;
   createdAt: string;
@@ -42,29 +41,29 @@ export function NotificationBell() {
   const loadNotifications = async () => {
     if (!isSupabaseConfigured) return;
 
-    const reqIds = getSavedRemovalRequestIds();
     const eaTargets = getSavedEarlyAccessTargets();
     const nextItems: NotificationItem[] = [];
 
-    // 1. Removal request notifications (approved / rejected / pending)
-    if (user || reqIds.length > 0) {
-      let q = supabase
-        .from('report_removal_requests')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(15);
+    // 1. User-specific removal request & report cleaned updates (ONLY when signed in)
+    if (user) {
+      const [remRes, cleanedRes] = await Promise.all([
+        supabase
+          .from('report_removal_requests')
+          .select('*')
+          .eq('reporter_user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(15),
+        supabase
+          .from('waste_reports')
+          .select('id, tracking_code, cleaned_at, created_at, local_body:local_bodies(name)')
+          .eq('reporter_user_id', user.id)
+          .eq('status', 'cleaned')
+          .order('cleaned_at', { ascending: false })
+          .limit(10),
+      ]);
 
-      if (user && reqIds.length > 0) {
-        q = q.or(`reporter_user_id.eq.${user.id},id.in.(${reqIds.join(',')})`);
-      } else if (user) {
-        q = q.eq('reporter_user_id', user.id);
-      } else {
-        q = q.in('id', reqIds);
-      }
-
-      const { data: remRows } = await q;
-      if (remRows) {
-        for (const r of remRows as ReportRemovalRequest[]) {
+      if (remRes.data) {
+        for (const r of remRes.data as ReportRemovalRequest[]) {
           const code = r.tracking_code || r.report_id?.slice(0, 8) || 'Report';
           if (r.status === 'approved') {
             nextItems.push({
@@ -96,39 +95,74 @@ export function NotificationBell() {
           }
         }
       }
+
+      if (cleanedRes.data) {
+        for (const rep of cleanedRes.data as unknown as Array<{
+          id: string;
+          tracking_code: string;
+          cleaned_at: string | null;
+          created_at: string;
+          local_body: { name: string } | null;
+        }>) {
+          nextItems.push({
+            id: `cleaned-${rep.id}`,
+            kind: 'report_cleaned',
+            title: `${rep.tracking_code} — Marked Cleaned!`,
+            subtitle: rep.local_body?.name
+              ? `Hotspot in ${rep.local_body.name} has been cleaned.`
+              : 'Your reported hotspot has been marked cleaned.',
+            createdAt: rep.cleaned_at || rep.created_at,
+            linkTo: `/report/${rep.id}`,
+          });
+        }
+      }
     }
 
-    // 2. Early access area-live notifications (from DB user_id or localStorage target IDs)
+    // 2. Early access area-live notifications (check BOTH DB subscribers AND local targets)
+    const seenTargetKeys = new Set<string>();
+    const allTargetIds = new Set<string>(eaTargets);
+
     if (user) {
       const { data: eaRows } = await supabase
         .from('early_access_subscribers')
-        .select('id, target_name, notified_at, created_at')
-        .eq('user_id', user.id)
-        .eq('status', 'notified');
+        .select('id, target_type, target_id, target_name, status, notified_at, created_at')
+        .eq('user_id', user.id);
 
       if (eaRows) {
         for (const row of eaRows as Array<{
           id: string;
+          target_type: string;
+          target_id: string;
           target_name: string;
+          status: string;
           notified_at: string | null;
           created_at: string;
         }>) {
-          nextItems.push({
-            id: `ea-${row.id}`,
-            kind: 'area_live',
-            title: `${row.target_name} is now LIVE!`,
-            subtitle: 'Early access opened — you can now submit reports here.',
-            createdAt: row.notified_at || row.created_at,
-            linkTo: '/report',
-          });
+          allTargetIds.add(row.target_id);
+          if (row.status === 'notified') {
+            seenTargetKeys.add(row.target_id);
+            nextItems.push({
+              id: `ea-${row.target_id}`,
+              kind: 'area_live',
+              title: `${row.target_name} is now LIVE!`,
+              subtitle: 'Early access opened — you can now submit reports here.',
+              createdAt: row.notified_at || row.created_at,
+              linkTo: '/report',
+            });
+          }
         }
       }
-    } else if (eaTargets.length > 0) {
+    }
+
+    const targetIdList = Array.from(allTargetIds);
+    if (targetIdList.length > 0) {
       const [dRes, tRes] = await Promise.all([
-        supabase.from('districts').select('id, name').in('id', eaTargets).eq('is_live', true),
-        supabase.from('taluks').select('id, name').in('id', eaTargets).eq('is_live', true),
+        supabase.from('districts').select('id, name').in('id', targetIdList).eq('is_live', true),
+        supabase.from('taluks').select('id, name').in('id', targetIdList).eq('is_live', true),
       ]);
       for (const d of (dRes.data || []) as Array<{ id: string; name: string }>) {
+        if (seenTargetKeys.has(d.id)) continue;
+        seenTargetKeys.add(d.id);
         nextItems.push({
           id: `ea-dist-${d.id}`,
           kind: 'area_live',
@@ -139,6 +173,8 @@ export function NotificationBell() {
         });
       }
       for (const tk of (tRes.data || []) as Array<{ id: string; name: string }>) {
+        if (seenTargetKeys.has(tk.id)) continue;
+        seenTargetKeys.add(tk.id);
         nextItems.push({
           id: `ea-taluk-${tk.id}`,
           kind: 'area_live',
@@ -152,6 +188,7 @@ export function NotificationBell() {
 
     nextItems.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     setItems(nextItems);
+    setSeenIds(getSeenIds());
   };
 
   useEffect(() => {
@@ -237,7 +274,7 @@ export function NotificationBell() {
                       isUnread ? 'bg-teal-50/40' : ''
                     }`}
                   >
-                    {item.kind === 'removal_approved' ? (
+                    {item.kind === 'removal_approved' || item.kind === 'report_cleaned' ? (
                       <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     ) : item.kind === 'removal_rejected' ? (
                       <XCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />

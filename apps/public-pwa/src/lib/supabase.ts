@@ -99,3 +99,11 @@ export function saveReportIdLocally(reportId: string): void {
     localStorage.setItem(MY_REPORTS_KEY, JSON.stringify([reportId, ...existing].slice(0, 50)));
   }
 }
+
+export function clearUserLocalData(): void {
+  localStorage.removeItem(MY_REPORTS_KEY);
+  localStorage.removeItem(REMOVAL_REQ_KEY);
+  localStorage.removeItem(REMOVAL_REQ_IDS_KEY);
+  localStorage.removeItem(EARLY_ACCESS_KEY);
+  localStorage.removeItem('gkg_seen_notif_ids');
+}

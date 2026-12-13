@@ -21,7 +21,6 @@ import {
   isSupabaseConfigured,
   getSavedReportIds,
   getRemovalRequestedIds,
-  getSavedRemovalRequestIds,
 } from '../lib/supabase';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../lib/i18n';
@@ -42,7 +41,6 @@ export function MyReportsPage() {
 
   const loadData = async () => {
     const localIds = getSavedReportIds();
-    const reqIds = getSavedRemovalRequestIds();
 
     if (!isSupabaseConfigured) {
       setReports(MOCK_WASTE_REPORTS.filter((r) => localIds.includes(r.id)));
@@ -50,70 +48,70 @@ export function MyReportsPage() {
       return;
     }
 
-    // Load user's reports
-    if (user || localIds.length > 0) {
-      let query = supabase
-        .from('waste_reports')
-        .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
-        .order('created_at', { ascending: false });
-
-      if (user && localIds.length > 0) {
-        query = query.or(`reporter_user_id.eq.${user.id},id.in.(${localIds.join(',')})`);
-      } else if (user) {
-        query = query.eq('reporter_user_id', user.id);
-      } else {
-        query = query.in('id', localIds);
-      }
-
-      const { data } = await query;
-      if (data) setReports(data as WasteReport[]);
-    } else {
+    if (!user) {
       setReports([]);
+      setRemovalFeedback([]);
+      setClearedArchive([]);
+      setOpenedRegions([]);
+      setLoading(false);
+      return;
     }
 
-    // Load removal request notifications / feedback
-    if (user || reqIds.length > 0) {
-      let reqQuery = supabase
-        .from('report_removal_requests')
-        .select('*')
-        .order('created_at', { ascending: false });
+    // Load user's reports strictly by authenticated user ID
+    const { data } = await supabase
+      .from('waste_reports')
+      .select('*, local_body:local_bodies(id, name, name_ml, type, slug)')
+      .eq('reporter_user_id', user.id)
+      .order('created_at', { ascending: false });
+    if (data) setReports(data as WasteReport[]);
 
-      if (user && reqIds.length > 0) {
-        reqQuery = reqQuery.or(`reporter_user_id.eq.${user.id},id.in.(${reqIds.join(',')})`);
-      } else if (user) {
-        reqQuery = reqQuery.eq('reporter_user_id', user.id);
-      } else {
-        reqQuery = reqQuery.in('id', reqIds);
-      }
-
-      const { data: reqData } = await reqQuery;
-      if (reqData) setRemovalFeedback(reqData as ReportRemovalRequest[]);
-    }
+    // Load removal request notifications / feedback strictly for this user
+    const { data: reqData } = await supabase
+      .from('report_removal_requests')
+      .select('*')
+      .eq('reporter_user_id', user.id)
+      .order('created_at', { ascending: false });
+    setRemovalFeedback((reqData as ReportRemovalRequest[]) || []);
 
     // Load archived cleared cases (>7 days) for this user (location + reported date/time only)
-    if (user) {
-      const { data: archData } = await supabase
-        .from('cleaned_reports_archive')
-        .select('id, location_name, verified_ist_timestamp')
-        .eq('reporter_user_id', user.id)
-        .order('reported_at', { ascending: false });
-      if (archData) {
-        setClearedArchive(
-          archData as Array<{ id: string; location_name: string; verified_ist_timestamp: string }>
-        );
-      }
+    const { data: archData } = await supabase
+      .from('cleaned_reports_archive')
+      .select('id, location_name, verified_ist_timestamp')
+      .eq('reporter_user_id', user.id)
+      .order('reported_at', { ascending: false });
+    if (archData) {
+      setClearedArchive(
+        archData as Array<{ id: string; location_name: string; verified_ist_timestamp: string }>
+      );
     }
 
-    // Load newly opened regions for this user
-    if (user) {
-      const { data: eaData } = await supabase
-        .from('early_access_subscribers')
-        .select('target_name')
-        .eq('user_id', user.id)
-        .eq('status', 'notified');
-      if (eaData) {
-        setOpenedRegions(eaData.map((r: { target_name: string }) => r.target_name));
-      }
+    // Load newly opened regions for this user (status='notified' OR target district/taluk is now live)
+    const { data: eaData } = await supabase
+      .from('early_access_subscribers')
+      .select('target_type, target_id, target_name, status')
+      .eq('user_id', user.id);
+
+    if (eaData && eaData.length > 0) {
+      const distIds = eaData.filter((r) => r.target_type === 'district').map((r) => r.target_id);
+      const talukIds = eaData.filter((r) => r.target_type === 'taluk').map((r) => r.target_id);
+      const [liveDists, liveTaluks] = await Promise.all([
+        distIds.length > 0
+          ? supabase.from('districts').select('id').in('id', distIds).eq('is_live', true)
+          : Promise.resolve({ data: [] }),
+        talukIds.length > 0
+          ? supabase.from('taluks').select('id').in('id', talukIds).eq('is_live', true)
+          : Promise.resolve({ data: [] }),
+      ]);
+      const liveSet = new Set([
+        ...((liveDists.data || []) as Array<{ id: string }>).map((d) => d.id),
+        ...((liveTaluks.data || []) as Array<{ id: string }>).map((tk) => tk.id),
+      ]);
+      const opened = eaData
+        .filter((r) => r.status === 'notified' || liveSet.has(r.target_id))
+        .map((r) => r.target_name);
+      setOpenedRegions(Array.from(new Set(opened)));
+    } else {
+      setOpenedRegions([]);
     }
 
     setLoading(false);

@@ -15,7 +15,7 @@ import { useLanguage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { useLocationContext } from '../lib/location';
 import { NotificationBell } from './NotificationBell';
-import { supabase, isSupabaseConfigured, getSavedRemovalRequestIds } from '../lib/supabase';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { usePresenceAndTelemetry } from '../hooks/usePresenceAndTelemetry';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -27,24 +27,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     async function checkFeedback() {
-      if (!isSupabaseConfigured) return;
-      const reqIds = getSavedRemovalRequestIds();
-      if (!user && reqIds.length === 0) return;
-
-      let q = supabase
-        .from('report_removal_requests')
-        .select('id', { count: 'exact', head: true })
-        .in('status', ['approved', 'rejected']);
-
-      if (user && reqIds.length > 0) {
-        q = q.or(`reporter_user_id.eq.${user.id},id.in.(${reqIds.join(',')})`);
-      } else if (user) {
-        q = q.eq('reporter_user_id', user.id);
-      } else {
-        q = q.in('id', reqIds);
+      if (!isSupabaseConfigured || !user) {
+        setNotifCount(0);
+        return;
       }
 
-      const { count } = await q;
+      const { count } = await supabase
+        .from('report_removal_requests')
+        .select('id', { count: 'exact', head: true })
+        .in('status', ['approved', 'rejected'])
+        .eq('reporter_user_id', user.id);
+
       setNotifCount(count ?? 0);
     }
     checkFeedback();
