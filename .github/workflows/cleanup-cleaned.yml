@@ -10,16 +10,42 @@ jobs:
   purge-cleaned:
     runs-on: ubuntu-latest
     steps:
-      - name: Call purge_old_cleaned_reports RPC
+      - name: Call purge_old_cleaned_reports RPC and remove photos via Storage API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          api_key="${SUPABASE_SERVICE_ROLE_KEY:-$SUPABASE_ANON_KEY}"
           response=$(curl -s -w "\nHTTP:%{http_code}" -X POST \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "apikey: $api_key" \
+            -H "Authorization: Bearer $api_key" \
             -H "Content-Type: application/json" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/rpc/purge_old_cleaned_reports" \
+            "$SUPABASE_URL/rest/v1/rpc/purge_old_cleaned_reports" \
             -d '{}')
           echo "$response"
-          status=$(echo "$response" | grep "HTTP:" | cut -d: -f2)
-          if [ "$status" -ge 400 ]; then
+          status=$(echo "$response" | grep "^HTTP:" | cut -d: -f2)
+          body=$(echo "$response" | sed '/^HTTP:/d')
+          if [ -z "$status" ] || [ "$status" -ge 400 ]; then
             exit 1
+          fi
+
+          photo_paths=$(echo "$body" | jq -c '.photo_paths // []')
+          photo_count=$(echo "$photo_paths" | jq 'length')
+          if [ "$photo_count" -gt 0 ]; then
+            if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+              echo "::warning::SUPABASE_SERVICE_ROLE_KEY secret is not set; skipped deleting $photo_count photo(s) from Storage."
+              exit 0
+            fi
+            storage_res=$(curl -s -w "\nHTTP:%{http_code}" -X DELETE \
+              -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+              -H "Content-Type: application/json" \
+              "$SUPABASE_URL/storage/v1/object/waste-photos" \
+              -d "{\"prefixes\": $photo_paths}")
+            echo "$storage_res"
+            storage_status=$(echo "$storage_res" | grep "^HTTP:" | cut -d: -f2)
+            if [ -z "$storage_status" ] || [ "$storage_status" -ge 400 ]; then
+              exit 1
+            fi
           fi

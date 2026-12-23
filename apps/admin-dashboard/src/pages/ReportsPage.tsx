@@ -132,7 +132,21 @@ export function ReportsPage() {
       setPurgeMsg(`Purge error: ${error.message}`);
       return;
     }
-    const count = (data as { deleted_count?: number } | null)?.deleted_count ?? 0;
+    const result = data as { deleted_count?: number; photo_paths?: string[] } | null;
+    const count = result?.deleted_count ?? 0;
+    const photoPaths = result?.photo_paths ?? [];
+    if (photoPaths.length > 0) {
+      const { error: storageError } = await supabase.storage
+        .from('waste-photos')
+        .remove(photoPaths);
+      if (storageError) {
+        setPurgeMsg(
+          `Removed ${count} cleared report(s), but photo cleanup failed: ${storageError.message}`
+        );
+        await loadReports();
+        return;
+      }
+    }
     setPurgeMsg(`Removed ${count} cleared report(s) older than 7 days.`);
     await loadReports();
   };
